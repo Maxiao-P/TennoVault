@@ -1,0 +1,13 @@
+# Default text handling
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+
+# Keep verified HTML bundles byte-exact (must stay after wildcard rules to not be overridden)
+dist/index.html -text -eol

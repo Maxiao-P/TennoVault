@@ -1,0 +1,28 @@
+[package]
+name = "tenno-build-vault"
+version = "8.3.0"
+description = "Tenno Build Vault — Warframe U45 Tau 离线战甲与武器配卡技术档案"
+authors = ["Tenno Build Vault"]
+edition = "2021"
+
+[lib]
+name = "tenno_build_vault_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "TennoBuildVault"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "^2.10.3", features = [] }
+tauri-plugin-opener = "2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

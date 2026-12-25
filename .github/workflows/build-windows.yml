@@ -1,0 +1,46 @@
+name: Build Windows EXE (Tauri v2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install prebuilt Tauri CLI v2
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-tauri
+
+      - name: Build Windows Release EXE & NSIS Installer
+        run: cargo tauri build
+
+      - name: Upload Portable Single-File EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: TennoVault-Portable-Windows
+          path: src-tauri/target/release/TennoBuildVault.exe
+          if-no-files-found: error
+
+      - name: Upload NSIS Installer EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: TennoVault-Installer-Windows
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: warn

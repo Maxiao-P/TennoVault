@@ -1,0 +1,25 @@
+/src-tauri/target
+/src-tauri/gen
+/dist-android
+*.log
+*.miora
+.DS_Store
+Thumbs.db
+
+# Local workspace memory & QA scratch artifacts (keep only top-level QA scripts)
+.workbuddy/
+/qa_v7_report/
+/release-artifacts/
+/qa-v6.5/*
+!/qa-v6.5/apply_android_overlay.py
+!/qa-v6.5/build_android_frontend.py
+!/qa-v6.5/sign_and_verify_apk.py
+!/qa-v6.5/verify_v8_3.mjs
+!/qa-v6.5/verify_android_bridge.mjs
+
+# Local Android SDK & signing secrets (never commit)
+local.properties
+keystore.properties
+signing.properties
+*.jks
+*.keystore
