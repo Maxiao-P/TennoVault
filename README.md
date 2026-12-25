@@ -14,7 +14,7 @@
 
 ### Windows 10 / 11
 - **`TennoVault-V8.3.exe`**（推荐）：绿色单文件版，下载后双击即用（约 13.5 MiB）。
-- 如需开始菜单 / 桌面快捷方式，也可下载 Releases 中附带的 NSIS 安装包 `Tenno Build Vault_*_x64-setup.exe`。
+- 如需开始菜单 / 桌面快捷方式，也可下载 Releases 中附带的 NSIS 安装包 `TennoVault-V8.3.0-Setup.exe`（或对应版本的 `TennoVault-*-Setup.exe`）。
 - **关于 SmartScreen 蓝色提示**：本软件为个人编译、未购买商业代码签名证书，首次运行若弹出「Windows 已保护你的电脑」，点击 **「更多信息」→「仍要运行」** 即可。
 - **运行依赖**：复用系统自带的 Edge WebView2（Windows 10/11 一般已预装）。窗口默认最大化，冷启动带 3D 金莲花开屏（点击或按 `Esc` 跳过）。
 - **数据继承与备份**：收藏、自定义配卡与联动台配置保存在本机 WebView2 `localStorage` 中（主键 `tenno_build_vault_v6_5_1_u45_data`，同机升级新版本直接继承）。更换电脑前建议在应用内使用「完整备份」导出 JSON 保存。

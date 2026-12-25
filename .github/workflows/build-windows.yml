@@ -26,7 +26,7 @@ jobs:
       - name: Install prebuilt Tauri CLI v2
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-tauri
+          tool: tauri-cli@2.13.1
 
       - name: Build Windows Release EXE & NSIS Installer
         run: cargo tauri build
