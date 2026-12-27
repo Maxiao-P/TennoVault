@@ -1,0 +1,16 @@
+{
+  "version": "8.6.0",
+  "tag": "v8.6.0",
+  "date": "2026-12-27",
+  "title": "TennoVault v8.6.0 · 多配置系统 / 游戏内 Mod 悬停 / 穹神年度榜全覆盖 / 站内检查更新",
+  "releasesUrl": "https://github.com/Maxiao-P/TennoVault/releases",
+  "latestReleaseUrl": "https://github.com/Maxiao-P/TennoVault/releases/latest",
+  "highlights": [
+    "新增站内「检查更新」：并行支持 GitHub Releases API 与 jsDelivr 国内高速镜像，支持 24 小时静默检测与一键直达下载",
+    "新增单装备多套配置（配置 A / B / C / ＋）：全库 96 套装备均可一键扩展多流派方案，首批内置刀哥 Prime（Kullervo Prime）5 套实机配置",
+    "补齐 B站 穹即是空 2026-2027 年度主/副手 TOP10 全部 7 把缺失武器（96 套配卡 / 320 张离线 Mod / 96 张离线肖像），校准塞多/拉特昂/低音爆囊/微波枪梯度并内置五档定档标尺",
+    "Mod 悬停全面还原 Warframe 游戏内完整竖卡展开（含 3D 视差反光、真实发光蓝钻 Rank Pips 与兼容分类）",
+    "取消点击 Mod 二级弹窗，点击任意 Mod 及战甲/武器/同伴肖像图标一键直达灰机 Wiki",
+    "全库 320 张 Mod 极性与满级容量经 WFCD 官方数据 0 误差校验"
+  ]
+}

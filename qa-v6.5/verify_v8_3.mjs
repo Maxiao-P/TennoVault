@@ -316,8 +316,8 @@ async function openTools(page) {
   const backupPath = path.join(outDir, 'downloaded_backup.json');
   await dl.saveAs(backupPath);
   const backupJson = JSON.parse(fs.readFileSync(backupPath, 'utf-8'));
-  check('A11 「完整备份」通过 Blob 下载成功且为合法 8.3 备份文件',
-    dl.suggestedFilename() === 'TennoVault_8.3_Backup.json' && backupJson.tvBackup === '8.3' && backupJson.builds.length === 89 && !!backupJson.deckState?.slots,
+  check('A11 「完整备份」通过 Blob 下载成功且为合法备份文件',
+    /^TennoVault_8\.\d+_Backup\.json$/.test(dl.suggestedFilename()) && backupJson.tvBackup === '8.3' && backupJson.builds.length >= 89 && !!backupJson.deckState?.slots,
     `${dl.suggestedFilename()} builds=${backupJson.builds.length}`);
 
   // Change favorite after backup, then restore backup (should revert favorite to backup value)

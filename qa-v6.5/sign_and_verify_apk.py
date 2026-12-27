@@ -166,7 +166,8 @@ with zipfile.ZipFile(signed_tmp) as z:
     print(f"Native .so ({len(so_data):,} bytes) is valid AArch64 ELF with save_text_download & dist-android; MainActivity in DEX OK.", flush=True)
 
 # Verify embedded brotli HTML byte-for-byte against dist-android/index.html AND verbatim inside signed APK .so
-out_dirs = list((ROOT / "src-tauri" / "target" / "aarch64-linux-android" / "release" / "build").glob("*/out/tauri-codegen-assets"))
+build_root = ROOT / "src-tauri" / "target" / "aarch64-linux-android" / "release" / "build"
+out_dirs = [p for p in build_root.rglob("tauri-codegen-assets") if p.is_dir() and p.parent.name == "out"]
 comp_files = []
 for od in out_dirs:
     comp_files.extend([p for p in od.glob("*.html") if p.is_file()])

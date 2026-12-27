@@ -189,8 +189,8 @@ const savedValid = await page.evaluate(() => {
   } catch (e) { return false; }
 });
 check('B11 手机端「完整备份」调用原生 save_text_download 写入文件而非 Blob 下载/剪贴板',
-  dlMock.ipc.length === 1 && dlMock.ipc[0].name === 'TennoVault_8.3_Backup.json' && savedValid && dlMock.clip.length === 0, JSON.stringify({ count: dlMock.ipc.length, clip: dlMock.clip }));
-check('B12 备份保存后弹出中文保存路径提示 Toast', dlMock.toast.includes('已保存到手机') && dlMock.toast.includes('TennoVault_8.3_Backup.json'), dlMock.toast.slice(0, 80));
+  dlMock.ipc.length === 1 && /^TennoVault_8\.\d+_Backup\.json$/.test(dlMock.ipc[0].name || '') && savedValid && dlMock.clip.length === 0, JSON.stringify({ count: dlMock.ipc.length, name: dlMock.ipc[0]?.name }));
+check('B12 备份保存后弹出中文保存路径提示 Toast', dlMock.toast.includes('已保存到手机') && /^.*TennoVault_8\.\d+_Backup\.json.*$/s.test(dlMock.toast), dlMock.toast.slice(0, 80));
 
 // Roundtrip restore via native file.text() bridge (works with Android WebView onShowFileChooser)
 const backupLocal = path.join(outDir, 'android_saved_backup.json');

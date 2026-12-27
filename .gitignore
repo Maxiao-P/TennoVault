@@ -7,6 +7,7 @@
 Thumbs.db
 
 # Local workspace memory & QA scratch artifacts (keep only top-level QA scripts)
+.local/
 .workbuddy/
 /qa_v7_report/
 /release-artifacts/
