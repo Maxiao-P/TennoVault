@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 8.6 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 8.6.1 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
  <style>
  :root {
  --bg-canvas: #f2f2ee;
@@ -7109,54 +7109,53 @@ button.read82[data-info82]:focus-visible{outline:2px solid #bc8935;outline-offse
 .mod-effect-drawer { display: none !important; }
 .mod-card { cursor: pointer; }
 
+/* MGP motion 8.6.2 */
+@media (hover:hover) and (pointer:fine) {
+ .mod-card[data-mod-name]:hover {
+  translate:none!important; border-color:var(--mod-outer);
+ }
+ .mod-slot-host .mod-card[data-mod-name] {
+  transition:none!important;
+  box-shadow:0 4px 12px #0e263322,inset 0 0 0 1px var(--mod-inner)!important;
+ }
+ .mod-card[data-mod-name]:hover .mod-art-img {transform:none}
+}
+.mod-card.is-mgp-origin {opacity:0!important;transition:none!important}
 #modGamePreview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 244px;
-  z-index: 680;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 0, 0) scale(0.92);
-  transform-origin: center center;
-  transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out), visibility 0s linear 120ms;
-  will-change: transform, opacity;
+ position:fixed;top:0;left:0;z-index:680;
+ pointer-events:none;
 }
-#modGamePreview.is-open {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 165ms var(--ease-out), transform 165ms var(--ease-out), visibility 0s linear 0ms;
+#modGamePreview [hidden] {display:none!important}
+.mgp-stage {
+ position:absolute;left:0;top:0;width:248px;
+ transform-origin:0 0;visibility:hidden;contain:layout style;
 }
-#modGamePreview.is-tilting {
-  transition: opacity 165ms var(--ease-out), visibility 0s linear 0ms;
+.mgp-fold {overflow:hidden;border-radius:9px;transform-origin:0 0}
+.mgp-shadow {
+ position:absolute;inset:0;border-radius:9px;transform-origin:top;
+ box-shadow:0 16px 32px #07122285,0 0 14px color-mix(in srgb,var(--mod-outer) 30%,transparent);
+}                                                                                                                                            
+.ld-wiki-btn86 {
+  color: #124858;
+  border-color: #b7cfd6;
 }
 .mgp-shell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border-radius: 7px;
-  background: var(--mod-base, #11151b);
-  border: 2px solid var(--mod-outer, #c89d42);
-  box-shadow:
-    0 22px 46px rgba(8, 14, 22, 0.56),
-    0 0 0 1px rgba(0, 0, 0, 0.55),
-    0 0 22px color-mix(in srgb, var(--mod-outer, #c89d42) 34%, transparent),
-    inset 0 0 0 1px var(--mod-inner, rgba(255,255,255,0.45)),
-    inset 0 1px 0 0 var(--mod-hi, rgba(255,255,255,0.5));
-  overflow: hidden;
-  color: var(--mod-title, #f5dfa8);
-  isolation: isolate;
+ position:relative;display:flex;flex-direction:column;
+ background:var(--mod-base,#11151b);
+ color:var(--mod-title,#f5dfa8);
+ border:2px solid var(--mod-outer,#c89d42);
+ border-radius:8px;overflow:hidden;isolation:isolate;
 }
+.mgp-face,.mgp-art-wrap {transform-origin:top left}
 .mgp-glint {
-  position: absolute;
-  inset: -40%;
-  z-index: 9;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 250, 232, 0.24) 0%, rgba(255, 245, 210, 0.08) 32%, transparent 62%);
-  opacity: 0.72;
-  transform: translate3d(0, 0, 0);
+ position:absolute;inset:-22%;z-index:9;
+ background:linear-gradient(112deg,transparent 35%,#fff6d521 47%,#fffff436 50%,transparent 63%);
 }
+.mgp-tilt,.mgp-face,.mgp-glint,.mgp-fold {will-change:transform}
+.mgp-stage:not(.live) * {will-change:auto}
+.mgp-art-wrap {z-index:1}
+.mgp-body,.mgp-footer,.mgp-bottom-bar {z-index:2}
+.mgp-art-img {object-position:center 28%!important}                                                                                                                                                        
 .mgp-art-wrap {
   position: relative;
   width: 100%;
@@ -7389,32 +7388,7 @@ button.read82[data-info82]:focus-visible{outline:2px solid #bc8935;outline-offse
 #headArt.head-art-wiki:active { transform: scale(0.97); }
 #headArt.head-art-wiki:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
-.rackArt.rack-art-wiki {
-  cursor: pointer;
-  pointer-events: auto;
-}
-.rackArt.rack-art-wiki::after {
-  content: "Wiki ↗";
-  position: absolute;
-  left: 4px;
-  bottom: 4px;
-  z-index: 5;
-  padding: 1px 5px;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #fffdf7;
-  background: rgba(14, 34, 48, 0.88);
-  border: 1px solid rgba(206, 170, 96, 0.65);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 140ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .rackArt.rack-art-wiki:hover::after { opacity: 1; }
-  .rackArt.rack-art-wiki:hover img { transform: scale(1.06); }
-}
+/* v8.6.1: Loadout Deck .rackArt restored to build selection; Wiki button moved to pane header */
 
 .helminth-wiki-icon {
   cursor: pointer;
@@ -7482,14 +7456,7 @@ button.read82[data-info82]:focus-visible{outline:2px solid #bc8935;outline-offse
 .rubric85-badge.is-t0 { background: #b03d1d; }
 
 @media (prefers-reduced-motion: reduce) {
-  #modGamePreview,
-  #modGamePreview.is-open,
-  #modGamePreview.is-tilting {
-    transition: opacity 110ms var(--ease-out), visibility 0s linear 110ms !important;
-  }
-  #modGamePreview.is-open {
-    transition: opacity 110ms var(--ease-out), visibility 0s linear 0ms !important;
-  }
+  .mgp-stage * {will-change:auto!important}                                                                                                                                                                                                                                                                                       
   .mgp-glint { display: none !important; }
 }
 </style>
@@ -9931,93 +9898,62 @@ write82("tv82_recent",recentBuildIds);
  else setTimeout(() => pump(null), 120);
  }
 
- /* Emil Kowalski Pattern: Intent-Buffered Consecutive Mod Drawer (110ms first entry -> 0ms consecutive handoff) */
+ // Both layouts delegate to the same interruptible preview controller.
  function attachModDrawerIntent(container) {
  if (!container || container.dataset.intentBound === "1") return;
  container.dataset.intentBound = "1";
- let openTimer = 0;
- let coolTimer = 0;
- let isWarm = false;
- let activeCard = null;
-
- function closeActive() {
- if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
- if (activeCard) {
- activeCard.classList.remove("is-drawer-open");
- activeCard = null;
- }
+ bindModMotion85(container, ".mod-card[data-mod-name]:not(.mod-card-ghost):not(.mod-tier-empty)");
  }
 
+ function bindModMotion85(container, selector) {
+ const mouse = e => hoverFineMQ.matches && (!e.pointerType || e.pointerType === "mouse");
+ const find = e => e.target.closest?.(selector);
  container.addEventListener("pointerover", e => {
- if (!hoverFineMQ.matches) return;
- if (e.pointerType && e.pointerType !== "mouse") return;
- const card = e.target.closest(".mod-card");
- if (!card || card.classList.contains("mod-tier-empty") || card.classList.contains("mod-card-ghost") || !container.contains(card)) return;
- if (e.relatedTarget && card.contains(e.relatedTarget)) return;
-
- if (coolTimer) { clearTimeout(coolTimer); coolTimer = 0; }
- if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
-
- const openNow = () => {
- openTimer = 0;
- isWarm = true;
- activeCard = card;
- showModGamePreview85(card, e);
- };
-
- if (isWarm || reduceMotionMQ.matches) {
- openNow();
- } else {
- openTimer = setTimeout(openNow, 110);
- }
+  if (!mouse(e)) return;
+  const card = find(e);
+  if (card && !card.contains(e.relatedTarget)) showModGamePreview85(card, e);
  });
-
  container.addEventListener("pointermove", e => {
- if (!activeCard || reduceMotionMQ.matches) return;
- if (e.pointerType && e.pointerType !== "mouse") return;
- tiltModGamePreview85(activeCard, e);
- }, { passive: true });
-
+  if (mouse(e) && activeMgp85?.pointer && activeMgp85.container===container) tiltModGamePreview85(activeMgp85.card, e);
+ }, {passive:true});
  container.addEventListener("pointerout", e => {
- const card = e.target.closest(".mod-card");
- if (!card || !container.contains(card)) return;
- if (e.relatedTarget && card.contains(e.relatedTarget)) return;
- if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
- if (activeCard === card) {
- activeCard = null;
- hideModGamePreview85();
- }
-
- const nextCard = e.relatedTarget ? e.relatedTarget.closest?.(".mod-card") : null;
- if (!nextCard || !container.contains(nextCard)) {
- if (coolTimer) clearTimeout(coolTimer);
- coolTimer = setTimeout(() => {
- isWarm = false;
- coolTimer = 0;
- }, 360);
- }
+  const card = find(e);
+  if (card && card === activeMgp85?.card && !card.contains(e.relatedTarget)) hideModGamePreview85();
  });
-
- container.addEventListener("pointerleave", () => {
- if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
- activeCard = null;
- hideModGamePreview85();
- if (coolTimer) clearTimeout(coolTimer);
- coolTimer = setTimeout(() => {
- isWarm = false;
- coolTimer = 0;
- }, 240);
- });
-
  container.addEventListener("focusin", e => {
- const card = e.target.closest(".mod-card");
- if (!card || card.classList.contains("mod-tier-empty")) return;
- if (card.matches(":focus-visible")) showModGamePreview85(card, null);
+  const card = find(e);
+  if (card?.matches(":focus-visible")) showModGamePreview85(card, null);
  });
- container.addEventListener("focusout", () => {
- if (!activeCard) hideModGamePreview85();
+ container.addEventListener("focusout", e => {
+  if (activeMgp85 && !activeMgp85.pointer && activeMgp85.card === find(e)) hideModGamePreview85();
  });
  }
+
+ // Keep decorations without reparsing effect markup or replacing its container.
+ function setMgpEffect85(v, value) {
+ if (v.effect === value) return;
+ v.effect = value;
+ const box = v.get("effect");
+ let index = 0;
+ for (const part of value.split(ELEMENT_TOKEN_RE)) {
+  if (!part) continue;
+  let span = box.children[index++];
+  if (!span) {
+   span = document.createElement("span");
+   span.append(document.createElement("span"),document.createTextNode(""));
+   span.firstChild.className = "wf-mask-icon wf-el-icon";
+   span.firstChild.setAttribute("aria-hidden","true");
+   box.append(span);
+  }
+  const uri = OFFICIAL_ICONS.elements[ELEMENT_TOKEN_MAP[part]];
+  span.hidden = false;
+  span.className = uri ? "wf-inline-token" : "";
+  span.firstChild.hidden = !uri;
+  if (uri) span.firstChild.style.cssText = wfMaskStyle(uri);
+  span.lastChild.data = part;
+ }
+ for (;index < box.children.length;index++) box.children[index].hidden = true;
+ }                                                                                                                                                                                                                                                                                                                                                                                                                                     
 
  function clearCopySuccessState() {
  if (copyResetTimer) {
@@ -15506,6 +15442,7 @@ return null;
  </div>
  </div>
  <div class="ld-head-actions">
+ ${getBuildHuijiUrl85(b) ? `<button type="button" class="ld-mini-btn ld-wiki-btn86" data-wiki-url="${escapeHtml(getBuildHuijiUrl85(b))}" title="前往灰机 Wiki 查看「${escapeHtml(b.itemZh || b.item)}」↗">Wiki ↗</button>` : ""}
  <button type="button" class="ld-mini-btn" data-ld-action="open-archive" data-build-id="${escapeHtml(b.id)}">档案 ↗</button>
  <button type="button" class="ld-mini-btn" data-ld-action="fav" data-build-id="${escapeHtml(b.id)}" aria-pressed="${b.favorite ? "true" : "false"}" title="收藏 / 取消收藏">${b.favorite ? "★" : "☆"}</button>
  <button type="button" class="ld-mini-btn" data-ld-action="copy" data-build-id="${escapeHtml(b.id)}" title="复制此装备配卡清单">复制</button>
@@ -15622,7 +15559,7 @@ const typeZh = def.key==='companion'?'同伴':b?b.type:def.zh;
 
  return `
  <div class="ld-slot-card ${stateCls} ${rec?'suggest83':''} ${b&&leftBuild!==b&&getMatchedSynergyNote(leftBuild,b)?'connected83':''}" data-ld-slot-card="${def.key}" tabindex="0" aria-label="${escapeHtml(typeZh)} · ${escapeHtml(deckName83(b)||'未装配')}">
- <span class="rackArt${(b||rec)&&getBuildHuijiUrl85(b||rec)?' rack-art-wiki':''}" ${(b||rec)&&getBuildHuijiUrl85(b||rec)?`data-wiki-url="${escapeHtml(getBuildHuijiUrl85(b||rec))}" title="点击查看「${escapeHtml((b||rec).itemZh||(b||rec).item)}」灰机 Wiki ↗"`:""}>${b||rec?portrait(b||rec):"◇"}</span>
+ <span class="rackArt">${b||rec?portrait(b||rec):"◇"}</span>
  <div class="ld-slot-top">
  <span class="ld-slot-top-left">
 
@@ -16198,7 +16135,7 @@ function partner82(b){
  const p=plan82(b);
  return `<article data-ld-pane="R" class="ld-pane ld-pane-right partner82" data-build82="${esc82(b.id)}"><div class="ld-pane-body">
  <div class="ld-pane-head"><div><div class="paneType">搭档　/　${esc82(b.type)}</div><div class="ld-item-title">${esc82(deckName83(b))}</div></div>
- <button class="ld-mini-btn" data-ld-action="open-archive" data-build-id="${esc82(b.id)}">档案 ↗</button></div>
+ <div class="ld-head-actions">${getBuildHuijiUrl85(b) ? `<button type="button" class="ld-mini-btn ld-wiki-btn86" data-wiki-url="${esc82(getBuildHuijiUrl85(b))}" title="前往灰机 Wiki 查看「${esc82(b.itemZh || b.item)}」↗">Wiki ↗</button>` : ""}<button class="ld-mini-btn" data-ld-action="open-archive" data-build-id="${esc82(b.id)}">档案 ↗</button></div></div>
  <section class="paper82"><div class="cap82"><b>容量 ${prefs.showPolarizedDrain?p.postDrain:p.rawDrain}/${p.maxCap}</b>　${forma83(esc82(parseFormaSpec(b.forma).head))}<button data-ld-action="swap" data-slot="${deckState.rightSlot}">换装 ▾</button></div>
  ${summary82(b,true)}
  <div class="special82">${esc82([b.aura?.name?'光环 / 架势　'+b.aura.name:'',b.exilus?.name?'功能槽　'+b.exilus.name:''].filter(Boolean).join('　·　'))}</div>
@@ -16369,20 +16306,29 @@ function openTierRubric85() {
  panel82("五档梯度定档标尺 · U45 Tau", htmlBody);
 }
 
-let modPreviewEl85 = null;
-let modPreviewPos85 = { x: 0, y: 0 };
-let modPreviewTarget85 = null;
+let activeMgp85 = null, frameMgp85 = 0;
+const poolMgp85 = [];
+const clampMgp85 = t => Math.min(1,Math.max(0,t));
+const smoothMgp85 = t => (t=clampMgp85(t), t*t*(3-2*t));
 
-function ensureModPreviewEl85() {
- if (modPreviewEl85 && modPreviewEl85.isConnected) return modPreviewEl85;
- const el = document.createElement("div");
- el.id = "modGamePreview";
- el.setAttribute("aria-hidden", "true");
- document.body.appendChild(el);
- modPreviewEl85 = el;
- return el;
+function imageMgp85(img, url) {
+ img.hidden = !url;
+ if (url && img.getAttribute("src") !== url) img.src = url;
 }
 
+function tiltModGamePreview85(card, e) {
+ const v = activeMgp85;
+ if (!v || card !== v.card || v.reduced || !e) return;
+ const r = v.rect;
+ v.last ||= performance.now();
+ v.tx = 2*clampMgp85((e.clientX-r.left)/r.width)-1;
+ v.ty = 2*clampMgp85((e.clientY-r.top)/r.height)-1;
+ wakeMgp85();
+}
+
+function wakeMgp85() {
+ if (!frameMgp85) frameMgp85 = requestAnimationFrame(stepMgp85);
+}                                                                                                                                                                                              
 function buildModCrestSvg85(tier) {
  if (tier === "umbra") return `<div class="mod-top-crest" aria-hidden="true"><svg width="48" height="16" viewBox="0 0 44 16" fill="none"><path d="M2 1H42L36 7L29 5L22 14L15 5L8 7L2 1Z" fill="#14181d" stroke="#d5dde3" stroke-width="1.2"/><path d="M17 3L22 10.5L27 3" stroke="#f4f7f9" stroke-width="1.3"/><circle cx="22" cy="4.2" r="1.6" fill="#eef3f7"/></svg></div>`;
  if (tier === "archon") return `<div class="mod-top-crest" aria-hidden="true"><svg width="52" height="15" viewBox="0 0 48 14" fill="none"><path d="M2 1H46L39 7H31L24 12.5L17 7H9L2 1Z" fill="#2a0c0a" stroke="#e2ae52" stroke-width="1.2"/><path d="M13 3H35L24 9.5L13 3Z" fill="#c8372d" stroke="#f5dfa8" stroke-width="0.9"/></svg></div>`;
@@ -16420,116 +16366,213 @@ function showModGamePreview85(cardEl, pointerEvt) {
  const maxRank = Number.isInteger(m.maxRank) ? m.maxRank : (m.tier === "prime" || m.tier === "umbra" || m.tier === "archon" || m.tier === "galvanized" ? 10 : 5);
  const curRank = (rankRaw !== undefined && rankRaw !== "" && !isNaN(Number(rankRaw))) ? Math.max(0, Math.min(maxRank, Number(rankRaw))) : maxRank;
  const pipsCount = Math.max(1, Math.min(10, maxRank));
- const pipsHtml = Array.from({ length: pipsCount }, (_, i) => `<span class="mgp-pip${i < curRank ? " is-lit" : ""}"></span>`).join("");
+ const v = acquireMgp85(cardEl, pointerEvt);
+ if (!v || v.ready) return;
+ const {stage,get} = v;
+ stage.className = "mgp-stage live mod-tier-" + m.tier;
+ const put = (key,val) => {
+  const node = get(key);
+  if (node.textContent !== val) node.textContent = val;
+ };
+ put("slot-pill",slotCode || "MOD");
+ const drain = drainPlain || (m.drain !== "" ? String(Math.abs(Number(m.drain))) : "·");
+ get("drain-pill").className = "mgp-drain-pill " + drainCls;
+ put("drain-orig",drainOrig);
+ get("drain-orig").hidden = !drainOrig;
+ put("cost",drainOrig ? drain.split(" ")[0] : drain);
+ imageMgp85(get("icon"),pol.icon);
+ imageMgp85(get("art-img"),m.image);
+ for (const crest of v.crests) crest.hidden = crest.dataset.tier !== m.tier;
+ put("title",m.name);
+ put("en",m.en || "");
+ get("en").hidden = !m.en;
+ setMgpEffect85(v,String(m.effect || rankNote || "点击前往灰机 Wiki 查看完整词条"));
+ const note = rankNote && rankNote !== m.effect ? rankNote : (isFlex ? "弹性可换槽位" : "");
+ get("note").hidden = !note;
+ get("flex-badge").hidden = !isFlex;
+ put("detail",note);
+ const tier = TIER_CODE_MAP[m.tier] || "MOD";
+ put("meta",(m.compat || tier) + " · " + tier);
+ get("pips").setAttribute("aria-label",`等级 ${curRank} / ${maxRank}`);
+ v.pips.forEach((pip,i)=>{
+  pip.hidden = i >= pipsCount;
+  pip.classList.toggle("is-lit",i < curRank);
+ });
+ // Observe after writes. Even equal-height replacements get an initial callback.
+ v.observer.observe(stage);
+}
 
- const dispDrain = drainPlain || (m.drain !== "" ? String(Math.abs(Number(m.drain))) : "·");
- const drainInner = drainOrig
-  ? `<span class="mgp-drain-orig">${escapeHtml(drainOrig)}</span><span>${escapeHtml(dispDrain.split(" ")[0])}</span>`
-  : `<span>${escapeHtml(dispDrain)}</span>`;
-
- const compatLbl = m.compat || TIER_CODE_MAP[m.tier] || "MOD";
- const effectHtml = decorateElementsSafe(m.effect || rankNote || "点击前往灰机 Wiki 查看完整词条");
- const noteHtml = (rankNote && rankNote !== m.effect)
-  ? `<div class="mgp-note">${isFlex ? '<span class="mgp-flex-badge">FLEX</span>' : ""}${escapeHtml(rankNote)}</div>`
-  : (isFlex ? `<div class="mgp-note"><span class="mgp-flex-badge">FLEX</span>弹性可换槽位</div>` : "");
-
- const el = ensureModPreviewEl85();
- el.className = `mod-tier-${escapeHtml(m.tier)}`;
- el.innerHTML = `
-  <div class="mgp-shell">
-   <div class="mgp-glint" aria-hidden="true"></div>
-   ${buildModCrestSvg85(m.tier)}
+function makeMgp85() {
+ let root = document.getElementById("modGamePreview");
+ if (!root) {
+  root = document.createElement("div");
+  root.id = "modGamePreview";
+  root.setAttribute("aria-hidden","true");
+  document.body.append(root);
+ }
+ const stage = document.createElement("div");
+ // Static markup, parsed once per pool slot. No user data enters this template.
+ stage.innerHTML = `<div class="mgp-tilt">
+  <div class="mgp-shadow"></div>
+  <div class="mgp-fold"><div class="mgp-face"><div class="mgp-shell">
+   <div class="mgp-glint"></div>
+   ${["prime","umbra","archon"].map(t=>`<div class="mgp-crest" data-tier="${t}">${buildModCrestSvg85(t)}</div>`).join("")}
    <div class="mgp-art-wrap">
-    ${m.image ? `<img class="mgp-art-img" src="${escapeHtml(m.image)}" alt="" />` : ""}
-    <div class="mgp-art-vignette" aria-hidden="true"></div>
+    <img class="mgp-art-img" alt="">
+    <div class="mgp-art-vignette"></div>
     <div class="mgp-top-bar">
-     <span class="mgp-slot-pill">${escapeHtml(slotCode || "MOD")}</span>
-     <span class="mgp-drain-pill ${escapeHtml(drainCls)}">${drainInner}${pol.icon ? `<img src="${pol.icon}" alt="" />` : ""}</span>
+     <span class="mgp-slot-pill"></span>
+     <span class="mgp-drain-pill"><span class="mgp-drain-orig"></span><span class="mgp-cost"></span><img class="mgp-icon" alt=""></span>
     </div>
    </div>
    <div class="mgp-body">
-    <div class="mgp-title">${escapeHtml(m.name)}</div>
-    ${m.en ? `<div class="mgp-en" translate="no">${escapeHtml(m.en)}</div>` : ""}
-    <div class="mgp-divider" aria-hidden="true"></div>
-    <div class="mgp-effect">${effectHtml}</div>
-    ${noteHtml}
+    <div class="mgp-title"></div><div class="mgp-en" translate="no"></div>
+    <div class="mgp-divider"></div><div class="mgp-effect"></div>
+    <div class="mgp-note"><span class="mgp-flex-badge">FLEX</span><span class="mgp-detail"></span></div>
    </div>
    <div class="mgp-footer">
-    <div class="mgp-footer-meta">
-     <span>${escapeHtml(compatLbl)} · ${escapeHtml(TIER_CODE_MAP[m.tier] || "MOD")}</span>
-     <span class="mgp-wiki-hint">点击直达 Wiki ↗</span>
-    </div>
-    <div class="mgp-pips" aria-label="等级 ${curRank} / ${maxRank}">${pipsHtml}</div>
+    <div class="mgp-footer-meta"><span class="mgp-meta"></span><span class="mgp-wiki-hint">点击直达 Wiki ↗</span></div>
+    <div class="mgp-pips">${'<span class="mgp-pip"></span>'.repeat(10)}</div>
    </div>
-   <div class="mgp-bottom-bar" aria-hidden="true"></div>
-  </div>
- `;
+   <div class="mgp-bottom-bar"></div>
+  </div></div></div>
+ </div>`;
+ root.append(stage);
+ const refs = new Map();
+ const get = name => {
+  if (!refs.has(name)) refs.set(name,stage.querySelector(".mgp-"+name));
+  return refs.get(name);
+ };
+ const v = {stage,get,pips:stage.querySelectorAll(".mgp-pip"),crests:stage.querySelectorAll(".mgp-crest")};
+ v.observer = new ResizeObserver(([entry])=>{
+  if (!v.card || !entry) return;
+  const {width:w,height:h} = entry.contentRect;
+  if (!w || !h) return;
+  const r = v.rect, pad = 14;
+  const scale = Math.min((innerWidth-2*pad)/w,(innerHeight-v.top-pad)/h,
+   v.compact ? Math.max(224,Math.min(336,r.width*1.035))/w : 1);
+  if (scale <= 0) return releaseMgp85(v);
+  const left = v.compact ? r.left+(r.width-w*scale)/2 :
+   (r.left > w*scale+24 ? r.left-w*scale-12 : r.right+12);
+  const x = Math.max(pad,Math.min(innerWidth-w*scale-pad,left));
+  const y = Math.max(v.top,Math.min(innerHeight-h*scale-pad,r.top+(r.height-h*scale)/2-5));
+  Object.assign(v,{w,h,scale,x,y,ready:true,drawn:-1});
+  wakeMgp85();
+ });
+ poolMgp85.push(v);
+ return v;
+}
 
- const rect = cardEl.getBoundingClientRect();
- const pw = 244;
- const ph = el.offsetHeight || 352;
- const topbarEl = document.getElementById("topbar");
- const minTop = (topbarEl ? topbarEl.getBoundingClientRect().bottom : 54) + 10;
- const cx = rect.left + rect.width / 2 - pw / 2;
- const cy = rect.top + rect.height / 2 - ph / 2 - 8;
- const x = Math.round(Math.max(12, Math.min(window.innerWidth - pw - 12, cx)));
- const y = Math.round(Math.max(minTop, Math.min(window.innerHeight - ph - 12, cy)));
- modPreviewPos85 = { x, y };
- modPreviewTarget85 = cardEl;
+function acquireMgp85(card,e) {
+ let v = poolMgp85.find(a=>a.card===card);
+ if (activeMgp85 && activeMgp85!==v) hideModGamePreview85();
+ if (!v) {
+  const rect = card.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const top = (document.getElementById("topbar")?.getBoundingClientRect().bottom || 54)+12;
+  v = poolMgp85.find(a=>!a.card);
+  if (!v && poolMgp85.length<4) v = makeMgp85();
+  if (!v) {
+   v = poolMgp85.reduce((a,b)=>a.t<b.t?a:b);
+   releaseMgp85(v);
+  }
+  const compact = card.matches(".mod-card");
+  Object.assign(v,{card,rect,top,compact,container:compact?card.closest("[data-intent-bound]"):document,reduced:reduceMotionMQ.matches,
+   t:0,last:0,tx:0,ty:0,rx:0,ry:0,ready:false,title:card.getAttribute("title")});
+  if (v.title) card.removeAttribute("title");
+ }
+ activeMgp85 = v;
+ v.stage.style.zIndex = "2";
+ v.last ||= performance.now();
+ v.pointer = !!e;
+ tiltModGamePreview85(card,e);
+ if (v.ready) wakeMgp85();
+ return v;
+}
 
- el.classList.remove("is-tilting");
- el.style.transform = reduceMotionMQ.matches
-  ? `translate3d(${x}px, ${y}px, 0)`
-  : `translate3d(${x}px, ${y}px, 0) perspective(720px) scale(0.92)`;
- void el.offsetWidth;
- el.classList.add("is-open");
- el.style.transform = reduceMotionMQ.matches
-  ? `translate3d(${x}px, ${y}px, 0)`
-  : `translate3d(${x}px, ${y}px, 0) perspective(720px) scale(1)`;
- if (pointerEvt && !reduceMotionMQ.matches) {
-  tiltModGamePreview85(cardEl, pointerEvt);
+function releaseMgp85(v) {
+ if (activeMgp85===v) activeMgp85 = null;
+ v.observer.disconnect();
+ v.card.classList.remove("is-mgp-origin");
+ if (v.title) v.card.setAttribute("title",v.title);
+ v.stage.style.visibility = "hidden";
+ v.stage.classList.remove("live");
+ v.card = null;
+}
+
+function hideModGamePreview85(immediate=false) {
+ const old = activeMgp85;
+ activeMgp85 = null;
+ if (immediate) {
+  if (frameMgp85) cancelAnimationFrame(frameMgp85);
+  frameMgp85 = 0;
+  for (const v of poolMgp85) if (v.card) releaseMgp85(v);
+ } else if (old) {
+  old.stage.style.zIndex = "1";
+  old.last ||= performance.now();
+  if (!old.t) releaseMgp85(old);
+  else wakeMgp85();
  }
 }
 
-function tiltModGamePreview85(cardEl, e) {
- if (!modPreviewEl85 || !modPreviewEl85.classList.contains("is-open") || modPreviewTarget85 !== cardEl) return;
- const r = cardEl.getBoundingClientRect();
- if (!r.width || !r.height) return;
- const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
- const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
- const rotY = (nx * 6.5).toFixed(2);
- const rotX = (-ny * 6.5).toFixed(2);
- modPreviewEl85.classList.add("is-tilting");
- modPreviewEl85.style.transform = `translate3d(${modPreviewPos85.x}px, ${modPreviewPos85.y}px, 0) perspective(720px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1)`;
- const glint = modPreviewEl85.querySelector(".mgp-glint");
- if (glint) {
-  glint.style.transform = `translate3d(${(nx * 24).toFixed(1)}%, ${(ny * 20).toFixed(1)}%, 0)`;
+function stepMgp85(now) {
+ frameMgp85 = 0;
+ for (const v of poolMgp85) {
+  if (!v.card || !v.ready) continue;
+  if (!v.card.isConnected) { releaseMgp85(v); continue; }
+  const opening = v===activeMgp85;
+  const dt = v.last ? Math.min(34,Math.max(0,now-v.last)) : 0;
+  v.last = now;
+  v.t = clampMgp85(v.t + (opening?1:-1)*dt/(v.reduced?95:opening?220:175));
+  if (!opening && !v.t) { releaseMgp85(v); continue; }
+  const k = 1-Math.exp(-dt/54);
+  v.rx += (v.tx-v.rx)*k;
+  v.ry += (v.ty-v.ry)*k;
+  drawMgp85(v);
+  if (v.t<1 || !opening || Math.abs(v.tx-v.rx)+Math.abs(v.ty-v.ry)>.002) wakeMgp85();
+  else v.last = 0;
  }
 }
 
-function hideModGamePreview85() {
- modPreviewTarget85 = null;
- if (!modPreviewEl85) return;
- modPreviewEl85.classList.remove("is-open", "is-tilting");
- if (!reduceMotionMQ.matches) {
-  modPreviewEl85.style.transform = `translate3d(${modPreviewPos85.x}px, ${modPreviewPos85.y}px, 0) perspective(720px) scale(0.94)`;
- }
+function drawMgp85(v) {
+ const {stage,get,rect:r,w,h,scale,compact,reduced,t} = v;
+ const p = reduced ? 1 : smoothMgp85(t);
+ const mix = (a,b)=>a+(b-a)*p;
+ const sx = mix(compact?r.width/w:scale*.94,scale);
+ const sy = mix(compact?r.height/h:scale*.94,scale);
+ const x = mix(compact?r.left:v.x+w*scale*.03,v.x);
+ const y = mix(compact?r.top:v.y+h*scale*.03,v.y);
+ const lift = reduced ? 0 : smoothMgp85((t-.23)/.77);
+ const glint = get("glint");
+ get("tilt").style.transform = `perspective(920px) rotateX(${-3.2*v.ry*lift}deg) rotateY(${3.6*v.rx*lift}deg)`;
+ glint.style.transform = `translate3d(${(lift-1)*56+v.rx*19}%,${v.ry*12}%,0)`;
+ if (v.drawn===1 && t===1) return;
+ v.drawn = t;
+ // Only the artwork blends at the seam. The origin is fully opaque for
+ // every translucent frame. Restore it before hiding the stage.
+ const alpha = reduced || !compact ? smoothMgp85(t) : smoothMgp85(t/.23);
+ v.card.classList.toggle("is-mgp-origin",compact && alpha===1);
+ stage.style.visibility = "visible";
+ stage.style.opacity = alpha;
+ stage.style.transform = `translate3d(${x}px,${y}px,0) scale(${sx})`;
+ get("fold").style.transform = `scaleY(${sy/sx})`;
+ get("face").style.transform = `scaleY(${sx/sy})`;
+ get("art-wrap").style.transform = `scaleY(${mix(compact?(r.height*w/r.width-4)/150:1,1)})`;
+ const detail = compact && !reduced ? smoothMgp85((t-.22)/.42) : 1;
+ for (const key of ["body","footer","bottom-bar","top-bar"]) get(key).style.opacity = detail;
+ get("shadow").style.transform = get("fold").style.transform;
+ get("shadow").style.opacity = reduced ? 1 : lift;
+ glint.style.opacity = lift*.65;
 }
 
-// Also wire hover preview for compact .line82 rows in Loadout Deck + clean dismiss on scroll/esc
-document.addEventListener("pointerover", e => {
- if (!hoverFineMQ.matches || (e.pointerType && e.pointerType !== "mouse")) return;
- const row = e.target.closest(".line82:not(:disabled)");
- if (row) showModGamePreview85(row, e);
-});
-document.addEventListener("pointerout", e => {
- const row = e.target.closest(".line82");
- if (row && modPreviewTarget85 === row) hideModGamePreview85();
-});
-window.addEventListener("wheel", hideModGamePreview85, { passive: true });
-window.addEventListener("resize", hideModGamePreview85, { passive: true });
-document.addEventListener("keydown", e => { if (e.key === "Escape") hideModGamePreview85(); }, true);
-
+bindModMotion85(document,".line82:not(:disabled)");
+const dismissMgp85 = () => hideModGamePreview85(true);
+for (const type of ["wheel","resize","scroll","pointerdown","pointercancel","click"])
+ window.addEventListener(type,dismissMgp85,{capture:true,passive:true});
+window.addEventListener("blur",dismissMgp85);
+window.addEventListener("keydown",e=>{if(e.key==="Escape") dismissMgp85();},true);
+document.addEventListener("visibilitychange",dismissMgp85);
+reduceMotionMQ.addEventListener?.("change",dismissMgp85);
 
 /* ===================== v8.6 MULTI-CONFIG PER BUILD (CONFIG A / B / C / +) ===================== */
 const CONFIG_FIELDS_86 = [
@@ -16684,7 +16727,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "8.6.0";
+const TV_APP_VERSION_86 = "8.6.1";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
