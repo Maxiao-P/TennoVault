@@ -1,6 +1,6 @@
 [package]
 name = "tenno-build-vault"
-version = "8.6.1"
+version = "9.0.0"
 description = "Tenno Build Vault — Warframe U45 Tau 离线战甲与武器配卡技术档案"
 authors = ["Tenno Build Vault"]
 edition = "2021"
@@ -19,6 +19,13 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "^2.10.3", features = [] }
 tauri-plugin-opener = "2"
+
+[target.'cfg(windows)'.dependencies]
+base64 = "0.23.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls-no-alpn", "system-proxy", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
 
 [profile.release]
 panic = "abort"
