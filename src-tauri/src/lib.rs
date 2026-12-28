@@ -4,6 +4,8 @@ use tauri::window::Color;
 use tauri::{Manager, Theme, Url, WebviewUrl, WebviewWindowBuilder};
 
 #[cfg(all(desktop, target_os = "windows"))]
+mod updater;
+#[cfg(all(desktop, target_os = "windows"))]
 mod wfm_ocr;
 #[cfg(all(desktop, target_os = "windows"))]
 mod worldstate;
@@ -66,7 +68,9 @@ pub fn run() {
             wfm_ocr::ocr_image_base64,
             wfm_ocr::ocr_capture_screen,
             wfm_ocr::set_window_pinned,
-            worldstate::worldstate_fetch
+            worldstate::worldstate_fetch,
+            updater::app_check_update,
+            updater::app_install_update
         ]);
     #[cfg(not(all(desktop, target_os = "windows")))]
     let app = app.invoke_handler(tauri::generate_handler![save_text_download]);

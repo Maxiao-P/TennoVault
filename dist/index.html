@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 9.0 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 9.1 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
 <style id="agendaPalette87">
 #agenda87 button:disabled{opacity:.55;cursor:default}
 #agenda87 :focus-visible,#topbar #btnAgenda87:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -7627,117 +7627,40 @@ button.read82[data-info82]:focus-visible{outline:2px solid #bc8935;outline-offse
 }
 </style>
 <style id="v86UpdaterStyles">
-/* ===================== v8.6 CHECK FOR UPDATES UI ===================== */
-#more { position: relative; }
-.more-upd-dot86 {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #c84b28;
-  box-shadow: 0 0 0 2px #fbfbf9;
-  pointer-events: none;
+#more {position:relative}
+#moreUpdDot86 {position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#e3ac43;box-shadow:0 0 0 2px #fff,0 0 8px #ddaa46;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #moreUpdDot86 {animation:tvGold91 2.6s ease alternate infinite}
+ @keyframes tvGold91 {from{opacity:.58}to{opacity:1}}
+ #update91 .fill91 {transition:transform 230ms cubic-bezier(.2,.7,.3,1)}
 }
-.more-upd-dot86[hidden] { display: none; }
-#checkUpdate86 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.upd-badge86 {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: #b03d1d;
-  color: #fff;
-}
-.upd-badge86[hidden] { display: none; }
-.upd86-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #f1f6f7;
-  border: 1px solid #cfe0e4;
-  margin-bottom: 10px;
-}
-.upd86-banner.has-new {
-  background: #fff6f2;
-  border-color: #e6b29f;
-}
-.upd86-ver {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 800;
-  color: #133845;
-}
-.upd86-banner.has-new .upd86-ver { color: #b03d1d; }
-.upd86-meta {
-  font-size: 12px;
-  color: #556f77;
-  margin-top: 2px;
-}
-.upd86-list {
-  margin: 6px 0 12px 18px;
-  padding: 0;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #213e47;
-}
-.upd86-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0;
-}
-.upd86-btn {
-  appearance: none;
-  border: 1px solid #bfd2d7;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #183d4a;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 12px;
-  cursor: pointer;
-  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 100ms var(--ease-out);
-}
-.upd86-btn-primary {
-  background: #123743;
-  border-color: #123743;
-  color: #ffffff;
-}
-@media (hover: hover) and (pointer: fine) {
-  .upd86-btn:hover { background: #f2f7f8; border-color: #88abb5; }
-  .upd86-btn-primary:hover { background: #1c4d5d; border-color: #1c4d5d; }
-}
-.upd86-btn:active { transform: scale(0.97); }
-.upd86-toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #d9e5e8;
-  font-size: 12px;
-  color: #4d6770;
-}
-.upd86-toggle-row label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
+#moreUpdDot86[hidden],#updBadge86[hidden],#update91 [hidden]{display:none!important}
+#tools #checkUpdate86:has(.upd-badge86:not([hidden])){color:#926517;font-weight:700}
+#update91 {width:560px;padding:0;background:#fcfcf9;color:#12363c;border:1px solid #bda473;border-radius:8px}
+#update91 header {padding:14px 24px;background:#fcfcf9;border-bottom:1px solid #deded4}
+#update91 .diaBody82 {padding:0;display:block}
+#update91 .hero91 {position:relative;overflow:hidden;padding:22px 28px;background:linear-gradient(110deg,#09282f,#12464a);color:#fff;border-bottom:2px solid #c7a363}
+#update91 .hero91 svg {position:absolute;right:7px;top:50%;transform:translateY(-50%);width:144px;color:#e8c98a}
+#update91 .hero91 small {display:block;color:#eaca88;letter-spacing:.16em;font:600 11px/1.5 var(--font-mono)}
+#update91 .hero91 strong {display:block;font:600 25px/1.6 var(--font-mono);margin:4px 0;letter-spacing:.02em}
+#update91 .hero91 span {display:block;color:#d3e8e6;font-size:13px;max-width:360px;overflow-wrap:anywhere}
+#update91 .content91 {padding:22px 28px;font:14px/1.6 var(--font-sans)}
+#update91 .notes91 {max-height:177px;overflow:auto;margin:8px 0 20px;padding:0;list-style:none}
+#update91 .notes91 li {padding:6px 10px 6px 19px;position:relative;overflow-wrap:anywhere}
+#update91 .notes91 li:before {content:"";width:6px;height:6px;position:absolute;left:2px;top:14px;background:#bc944a;transform:rotate(45deg)}
+#update91 .meter91 {padding:16px;background:#edf4f1;border:1px solid #d4e3df;border-radius:5px;font-weight:600;font-variant-numeric:tabular-nums}
+#update91 .track91 {height:7px;background:#d1dfdc;border-radius:5px;overflow:hidden;margin-top:12px}
+#update91 .fill91 {height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#148e8d,#50b6a2 52%,#dfb354)}
+#update91 .meter91[data-full=true] {color:#835b19;background:#fff8e7;border-color:#ebdab5}
+#update91 [data-full=true] .fill91 {background:#c69a44}
+#update91 .error91 {color:#9e3827;background:#ffefea;padding:12px;overflow-wrap:anywhere;max-height:110px;overflow:auto;margin-bottom:14px}
+#update91 .actions91 {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#update91 .actions91 button {font:600 14px var(--font-sans);padding:11px 16px;border:1px solid #cedad6;color:#225659;background:transparent;border-radius:4px;cursor:pointer}
+#update91 .actions91 button.primary91 {background:#0d363e;border-color:#0d363e;color:white;flex:1}
+#update91 .actions91 button:hover {box-shadow:inset 0 0 0 1px #cdab68}
+#update91 .foot91 {display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:14px;border-top:1px solid #deded4;color:#536b6e;font-size:12px}
+#update91 .foot91 input {accent-color:#115459;vertical-align:middle}
+#update91 .foot91 button {margin-left:auto;background:none;color:inherit;border:none;font:inherit;cursor:pointer}
 </style>
 
 
@@ -19755,7 +19678,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "9.0.0";
+const TV_APP_VERSION_86 = "9.1.0";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
@@ -19763,12 +19686,8 @@ const TV_UPD_API_URL_86 = `https://api.github.com/repos/${TV_GITHUB_REPO_86}/rel
 const TV_UPD_CDN_URL_86 = `https://cdn.jsdelivr.net/gh/${TV_GITHUB_REPO_86}@main/version.json`;
 const TV_UPD_RAW_URL_86 = `https://raw.githubusercontent.com/${TV_GITHUB_REPO_86}/main/version.json`;
 const TV_UPD_AUTO_KEY_86 = "tv86_auto_check";
-const TV_UPD_LAST_KEY_86 = "tv86_last_check_ts";
-const TV_UPD_SKIP_KEY_86 = "tv86_skip_version";
 
-let latestRemoteInfo86 = null;
-let updateCheckInFlight86 = false;
-let activeUpdateDlg86 = null;
+const TV_UPD_SKIP_KEY_86 = "tv86_skip_version";
 
 function parseSemver86(raw) {
  const m = String(raw || "").trim().replace(/^v/i, "").match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
@@ -19877,141 +19796,209 @@ async function fetchLatestReleaseInfo86() {
  return best;
 }
 
-function setUpdateIndicator86(hasNew) {
- const dot = document.getElementById("moreUpdDot86");
- const badge = document.getElementById("updBadge86");
- if (dot) dot.hidden = !hasNew;
- if (badge) badge.hidden = !hasNew;
+
+// TV91 updater
+function bridge91(){
+ const inv = window.__TV91_MOCK_UPDATER__ || (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke) || (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke);
+ return typeof inv === 'function' ? inv : null;
 }
-
-function formatAssetLabel86(name) {
- const low = name.toLowerCase();
- if (low.endsWith(".apk")) return `Android APK (${name})`;
- if (low.includes("setup") && low.endsWith(".exe")) return `Windows 安装包 (${name})`;
- if (low.endsWith(".exe")) return `Windows 绿色单文件 (${name})`;
- return name;
+async function invoke91(cmd,args){
+ const inv=bridge91();
+ if(window.__TV91_MOCK_UPDATER__) return await window.__TV91_MOCK_UPDATER__(cmd,args);
+ return await inv(cmd,args);
 }
-
-function renderUpdateDialog86(stateObj) {
- const autoEnabled = read82(TV_UPD_AUTO_KEY_86, true) !== false;
- let bodyHtml = "";
-
- if (stateObj.status === "loading") {
-  bodyHtml = `
-   <div class="upd86-banner">
-    <div>
-     <div class="upd86-ver">当前版本 v${esc82(TV_APP_VERSION_86)}</div>
-     <div class="upd86-meta">正在并行连接 GitHub Releases 与 jsDelivr 镜像检测最新版本…</div>
-    </div>
-   </div>
-  `;
- } else if (stateObj.status === "error") {
-  bodyHtml = `
-   <div class="upd86-banner">
-    <div>
-     <div class="upd86-ver">当前版本 v${esc82(TV_APP_VERSION_86)} · 暂未联网</div>
-     <div class="upd86-meta">${esc82(stateObj.message || "无法连接更新源，离线配卡功能不受任何影响。")}</div>
-    </div>
-   </div>
-   <div class="upd86-actions">
-    <button type="button" class="upd86-btn upd86-btn-primary" id="updRetryBtn86">重新检查</button>
-    <button type="button" class="upd86-btn" id="updOpenRelBtn86">手动打开 GitHub Releases ↗</button>
-   </div>
-  `;
- } else {
-  const info = stateObj.info;
-  const hasNew = compareSemver86(info.version, TV_APP_VERSION_86) > 0;
-  const isSameOrNewer = compareSemver86(info.version, TV_APP_VERSION_86) >= 0;
-  const hlHtml = (isSameOrNewer && info.highlights && info.highlights.length)
-   ? `<h3>${hasNew ? "新版本更新亮点" : "当前版本更新亮点"}</h3><ul class="upd86-list">${info.highlights.map(h => `<li>${esc82(h)}</li>`).join("")}</ul>`
-   : "";
-  const directDownloads = (info.assets || [])
-   .filter(a => /\.(exe|apk|zip|html)$/i.test(a.name) || /^(windows|android|html)/i.test(a.name))
-   .slice(0, 4);
-  const dlBtns = hasNew
-   ? directDownloads.map((a, idx) => `<button type="button" class="upd86-btn${idx === 0 ? " upd86-btn-primary" : ""}" data-upd-dl="${esc82(a.url)}">下载 ${esc82(formatAssetLabel86(a.name))} ↗</button>`).join("")
-   : "";
-
-  bodyHtml = `
-   <div class="upd86-banner${hasNew ? " has-new" : ""}">
-    <div>
-     <div class="upd86-ver">${hasNew ? `发现新版本：v${esc82(TV_APP_VERSION_86)} → v${esc82(info.version)}` : `已是最新版本：v${esc82(TV_APP_VERSION_86)}`}</div>
-     <div class="upd86-meta">远端最新：v${esc82(info.version)}${info.date ? ` · 发布于 ${esc82(info.date)}` : ""} · 数据源：${esc82(info.source)}</div>
-    </div>
-   </div>
-   ${hlHtml}
-   <div class="upd86-actions">
-    ${dlBtns}
-    <button type="button" class="upd86-btn${hasNew && !dlBtns ? " upd86-btn-primary" : ""}" id="updOpenRelBtn86">前往 GitHub Releases 页面 ↗</button>
-    <button type="button" class="upd86-btn" id="updOpenRepoBtn86">查看源码仓库 ↗</button>
-    ${hasNew ? `<button type="button" class="upd86-btn" id="updSkipBtn86">忽略 v${esc82(info.version)}</button>` : `<button type="button" class="upd86-btn" id="updRetryBtn86">再次检查</button>`}
-   </div>
-  `;
+let pending91=null, install91=null, listener91=null;
+const version91=v=>String(v||'').trim().replace(/^v/i,'');
+const mb91=n=>(Number(n)/1048576).toFixed(1)+' MB';
+function indicator91(version){
+ el82('moreUpdDot86').hidden=!version;
+ el82('checkUpdate86').firstElementChild.textContent=version?'发现新版本 v'+version:'检查更新';
+}
+function highlights91(notes){
+ return String(notes||'').replace(/```[\s\S]*?```/g,'').split(/\r?\n/)
+  .map(s=>s.trim().replace(/^(?:[-*+•>]\s*|\d+[.)、]\s*)+(?:\[[ xX]\]\s*)?/,'')
+   .replace(/!?\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/<[^>]*>|[*`~]|__|https?:\/\/\S+/g,'').trim())
+  .filter(s=>s&&!/^[#|]|^[-:=\s]+$|^[a-f0-9]{64}/i.test(s)).slice(0,10);
+}
+function reason91(err){
+ const msg=String(err?.message||err||'未知错误');
+ const hint=/permission|access denied|os error 5|权限|拒绝访问/i.test(msg)?'没有写入权限，请检查安装目录权限。':
+ /sha-?256|checksum|hash|校验/i.test(msg)?'文件完整性校验失败，请重新下载。':
+ /network|fetch|connect|timeout|timed out|网络/i.test(msg)?'网络连接中断，请检查网络后重试。':'操作失败，请重试或手动下载。';
+ return hint+' '+msg;
+}
+window.addEventListener('tv-update-progress',e=>onProgress91(e.detail));
+async function listen91(){
+ const inv=bridge91(), api=window.__TAURI_INTERNALS__;
+ let cbId;
+ try{
+  if(window.__TAURI__?.event?.listen){
+   await window.__TAURI__.event.listen('tv-update-progress',e=>onProgress91(e.payload));
+  }else if(api?.transformCallback && !window.__TV91_MOCK_UPDATER__){
+   cbId=api.transformCallback(e=>onProgress91(e.payload));
+   await inv('plugin:event|listen',{event:'tv-update-progress',target:{kind:'Any'},handler:cbId});
+  }
+ }catch{
+  if(cbId!=null) api.unregisterCallback?.(cbId);
+  listener91=null;
  }
+}
+function onProgress91(p){
+ const job=install91;
+ if(!job||!p)return;
+ const {dlg,info}=job;
+ const meter=dlg.querySelector('.meter91'), track=meter.querySelector('.track91');
+ const total=Number(p.total)||info.assetSize, done=Number(p.downloaded)||0;
+ const pct=Math.min(100,Math.max(0,Math.round(p.percent??(total?100*done/total:0))||0));
+ let label;
+ switch(p.stage){
+  case 'downloading':label='正在下载更新 · '+mb91(done)+' / '+(total?mb91(total):'未知大小')+' ('+pct+'%)';break;
+  case 'verifying':label='正在校验文件完整性 (SHA-256)...';break;
+  case 'restarting':label='校验通过，正在自动替换并重启至 v'+info.version+'...';break;
+  case 'error':{
+   install91=null;
+   meter.hidden=true;
+   const error=dlg.querySelector('.error91');
+   error.textContent=reason91(p.message);
+   error.hidden=false;
+   const btn=dlg.querySelector('#install91');
+   btn.disabled=false;
+   btn.textContent='重试自动更新';
+   dlg.querySelector('#release91').textContent='前往 GitHub 手动下载 ↗';
+   dlg.querySelector('.actions91').hidden=false;
+   dlg.querySelector('.foot91').hidden=false;
+   return;
+  }
+  default:return;
+ }
+ const full=p.stage!=='downloading', value=full?100:pct;
+ meter.hidden=false;
+ meter.dataset.full=String(full);
+ meter.firstElementChild.textContent=label;
+ track.setAttribute('aria-valuenow',value);
+ track.firstElementChild.style.transform='scaleX('+value/100+')';
+}
+async function startInstall91(dlg,info){
+ if(install91)return;
+ const job=install91={dlg,info};
+ dlg.querySelector('#install91').disabled=true;
+ for(const el of dlg.querySelectorAll('.actions91,.error91,.foot91'))el.hidden=true;
+ onProgress91({stage:'downloading',percent:0});
+ try{
+  await (listener91 ??=listen91());
+  const {assetUrl,assetName,sha256Url,assetSize:expectedSize}=info;
+  const result=await invoke91('app_install_update',{assetUrl,assetName,sha256Url,expectedSize});
+  if(install91!==job)return;
+  if(!result?.ok)throw new Error(result?.message||'未收到安装成功确认');
+  onProgress91({stage:'restarting'});
+ }catch(err){
+  if(install91===job)onProgress91({stage:'error',message:err?.message||err});
+ }
+}
 
- bodyHtml += `
-  <div class="upd86-toggle-row">
-   <label><input type="checkbox" id="updAutoCheck86" ${autoEnabled ? "checked" : ""} /> 启动时静默检查更新（每 24 小时最多一次，离线零干扰）</label>
-   <span>${esc82(TV_GITHUB_REPO_86)}</span>
+function renderUpdateDialog86(dlg, info, failure){
+ const body=dlg.querySelector('.diaBody82');
+ const fresh=info?.hasUpdate, desktop=!!bridge91(), canInstall=fresh&&desktop&&info.assetUrl;
+ const current=info?.currentVersion||TV_APP_VERSION_86;
+ const notes=fresh?highlights91(info.notes||info.highlights?.join('\n')):[];
+ const title=failure?'无法检查更新':fresh?'v'+current+' → v'+info.version:'当前已是最新版本 · v'+current;
+ const asset=info?.assetName||info?.assets?.[0]?.name, size=info?.assetSize||info?.assets?.[0]?.size;
+ const detail=fresh&&asset?asset+(size?' · '+mb91(size):''):TV_GITHUB_REPO_86;
+ const primary=canInstall?'⚡ 立即自动更新并重启':fresh?'前往 GitHub 下载 ↗':'再次检查';
+ body.innerHTML=`
+  <div class="hero91">
+   <svg viewBox="0 0 144 144" fill="none" stroke="currentColor" aria-hidden="true">
+    <g opacity=".46"><circle cx="72" cy="72" r="57"/><circle cx="72" cy="72" r="51" stroke-dasharray="1 4"/>
+    <path d="M72 0 130 72 72 144 14 72Z M0 72H144 M72 0V144"/></g>
+    <path d="M72 26 101 72 72 118 43 72Z M72 43 91 72 72 101 53 72Z"/>
+    <path fill="currentColor" d="M72 48Q74 70 88 72Q74 74 72 96Q70 74 56 72Q70 70 72 48"/>
+   </svg>
+   <small>TENNO VAULT　 /　 ${fresh?'NEW RELEASE':'VERSION'}</small>
+   <strong>${esc82(title)}</strong><span>${esc82(detail)}</span>
   </div>
- `;
-
- if (activeUpdateDlg86 && activeUpdateDlg86.isConnected) { try { activeUpdateDlg86.close(); activeUpdateDlg86.remove(); } catch {} }
- const dlg = panel82("检查更新 · TennoVault", bodyHtml);
- activeUpdateDlg86 = dlg;
- dlg.querySelector("#updRetryBtn86")?.addEventListener("click", () => runUpdateCheck86({ silent: false, force: true }));
- dlg.querySelector("#updOpenRelBtn86")?.addEventListener("click", () => host82.open(stateObj.info?.url || TV_RELEASES_URL_86));
- dlg.querySelector("#updOpenRepoBtn86")?.addEventListener("click", () => host82.open(TV_REPO_URL_86));
- dlg.querySelectorAll("[data-upd-dl]").forEach(btn => btn.addEventListener("click", () => host82.open(btn.dataset.updDl)));
- dlg.querySelector("#updSkipBtn86")?.addEventListener("click", () => {
-  if (stateObj.info?.version) write82(TV_UPD_SKIP_KEY_86, stateObj.info.version);
-  setUpdateIndicator86(false);
-  dlg.close();
-  showToast(`已忽略 v${stateObj.info?.version} 更新提醒`);
- });
- dlg.querySelector("#updAutoCheck86")?.addEventListener("change", e => {
-  write82(TV_UPD_AUTO_KEY_86, Boolean(e.target.checked));
-  showToast(e.target.checked ? "已开启启动静默检查更新" : "已关闭自动检查更新（纯离线模式）");
+  <section class="content91">
+   ${notes.length?'<b>版本亮点</b><ul class="notes91">'+notes.map(n=>'<li>'+esc82(n)+'</li>').join('')+'</ul>':''}
+   <div class="error91" role="alert" hidden></div>
+   <div class="meter91" hidden>
+    <div role="status"></div>
+    <div class="track91" role="progressbar" aria-label="更新进度" aria-valuemin="0" aria-valuemax="100"><div class="fill91"></div></div>
+   </div>
+   <div class="actions91">
+    <button class="primary91" id="${canInstall?'install91':fresh?'release91':'updRetryBtn86'}">${primary}</button>
+    ${canInstall||!fresh?'<button id="release91">'+(failure?'前往 GitHub 手动下载 ↗':'手动前往 Release ↗')+'</button>':''}
+   </div>
+   <div class="foot91">
+    ${desktop?'<label><input type="checkbox" id="updAutoCheck86"> 启动时静默检查更新</label>':'桌面客户端支持站内一键自动更新'}
+    <button id="updOpenRepoBtn86">项目主页 ↗</button>
+    ${fresh&&desktop?'<button id="updSkipBtn86">忽略此版本</button>':''}
+   </div>
+  </section>`;
+ if(failure){
+  const error=body.querySelector('.error91');
+  error.hidden=false;
+  error.textContent=reason91(failure);
+ }
+ body.querySelector('#release91').onclick=()=>host82.open(sanitizeHttpUrl(info?.releaseUrl||info?.url||'')||TV_RELEASES_URL_86);
+ body.querySelector('#updOpenRepoBtn86').onclick=()=>host82.open(TV_REPO_URL_86);
+ body.querySelector('#install91')?.addEventListener('click',()=>startInstall91(dlg,info));
+ body.querySelector('#updRetryBtn86')?.addEventListener('click',()=>runUpdateCheck86());
+ const auto=body.querySelector('#updAutoCheck86');
+ if(auto){
+  auto.checked=read82(TV_UPD_AUTO_KEY_86,true)!==false;
+  auto.onchange=()=>write82(TV_UPD_AUTO_KEY_86,auto.checked);
+ }
+ body.querySelector('#updSkipBtn86')?.addEventListener('click',()=>{
+  write82(TV_UPD_SKIP_KEY_86,info.version);
+  indicator91('');
+  closeSheet87(dlg);
  });
 }
-
-async function runUpdateCheck86(options = {}) {
- const { silent = false, force = false } = options;
- if (updateCheckInFlight86 || (silent && navigator.onLine === false)) return;
- if (silent) {
-  if (read82(TV_UPD_AUTO_KEY_86, true) === false) return;
-  const lastTs = Number(read82(TV_UPD_LAST_KEY_86, 0) || 0);
-  if (!force && lastTs && Date.now() - lastTs < 86400000) return;
+async function check91(){
+ if(bridge91()){
+  const data=await invoke91('app_check_update',{});
+  if(typeof data?.hasUpdate!=='boolean'||!data.latestVersion)throw new Error('版本信息不完整');
+  return {...data,currentVersion:version91(data.currentVersion),version:version91(data.latestVersion)};
  }
- updateCheckInFlight86 = true;
- if (!silent) renderUpdateDialog86({ status: "loading" });
- try {
-  const info = await fetchLatestReleaseInfo86();
-  latestRemoteInfo86 = info;
-  write82(TV_UPD_LAST_KEY_86, Date.now());
-  const hasNew = compareSemver86(info.version, TV_APP_VERSION_86) > 0;
-  const skipped = String(read82(TV_UPD_SKIP_KEY_86, "") || "");
-  setUpdateIndicator86(hasNew && skipped !== info.version);
-  if (!silent) {
-   renderUpdateDialog86({ status: "done", info });
-  } else if (hasNew && skipped !== info.version) {
-   showToast(`发现 TennoVault 新版本 v${info.version}，点击右上角设置 → 检查更新查看`, { duration: 4800 });
+ const data=await fetchLatestReleaseInfo86();
+ return {...data,hasUpdate:compareSemver86(data.version,TV_APP_VERSION_86)>0};
+}
+async function runUpdateCheck86({silent=false}={}){
+ if(install91){
+  const {dlg}=install91;
+  if(!silent){
+   if(!dlg.isConnected)document.body.append(dlg);
+   if(!dlg.open||dlg.classList.contains('is-closing87'))openSheet87(dlg);
   }
- } catch (err) {
-  if (!silent) {
-   renderUpdateDialog86({ status: "error", message: "网络连接超时或 GitHub 暂不可达，你仍可正常离线使用全部配卡功能。" });
-  }
- } finally {
-  updateCheckInFlight86 = false;
+  return;
+ }
+ if(silent&&(!bridge91()||read82(TV_UPD_AUTO_KEY_86,true)===false))return;
+ let dlg;
+ if(!silent){
+  dlg=el82('update91');
+  if(!dlg?.open||dlg.classList.contains('is-closing87'))dlg=panel82('检查更新 · TennoVault','');
+  dlg.id='update91';
+  dlg.querySelector('.diaBody82').innerHTML='<div class="content91" role="status">正在检查更新…</div>';
+ }
+ try{
+  const info=await (pending91??=check91().finally(()=>{pending91=null}));
+  indicator91(info.hasUpdate&&info.version!==read82(TV_UPD_SKIP_KEY_86,'')?info.version:'');
+  if(dlg?.open)renderUpdateDialog86(dlg,info);
+ }catch(err){
+  if(dlg?.open)renderUpdateDialog86(dlg,null,err||'检查失败');
  }
 }
-
+window.__TV91_CHECK_SILENT__=()=>runUpdateCheck86({silent:true});
+function schedule91(){
+ setTimeout(()=>{
+  if(!window.__TV91_MOCK_UPDATER__&&bridge91())runUpdateCheck86({silent:true});
+ },3500);
+}
 function init82(){
  document.body.insertAdjacentHTML('beforeend','<span class="sr-only" id="live82" aria-live="polite"></span><input id="backupFile82" hidden type="file" accept=".json">');
- el82('backup82').onclick=()=>host82.download(backup82(),'TennoVault_9.0_Backup.json');
+ el82('backup82').onclick=()=>host82.download(backup82(),'TennoVault_9.1_Backup.json');
  el82('restore82').onclick=()=>el82('backupFile82').click();
- if(el82('checkUpdate86'))el82('checkUpdate86').onclick=()=>{const t=el82('tools');if(t)t.hidden=true;runUpdateCheck86({silent:false,force:true})};
- setTimeout(()=>runUpdateCheck86({silent:true,force:false}),4500);el82('backupFile82').onchange=e=>{restore82(e.target.files[0]);e.target.value=''};
+ if(el82('checkUpdate86'))el82('checkUpdate86').onclick=()=>{const t=el82('tools');if(t)t.hidden=true;el82('more').setAttribute('aria-expanded','false');runUpdateCheck86()};
+ if(document.readyState==='complete')schedule91();else window.addEventListener('load',schedule91,{once:true});el82('backupFile82').onchange=e=>{restore82(e.target.files[0]);e.target.value=''};
  document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]'))return;
  if(e.key==='Escape'&&el82('actMore'))el82('actMore').hidden=true;
