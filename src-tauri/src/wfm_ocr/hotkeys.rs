@@ -47,7 +47,7 @@ fn message_loop(app: tauri::AppHandle) {
         let action = match msg.w_param {
             1 if mini => "wfm-mini",
             2 if capture => {
-                let result = recognize(None);
+                let result = capture_screen();
                 let state = app.state::<PendingOcrState>();
                 *state.0.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), result));
                 "wfm-ocr-capture"

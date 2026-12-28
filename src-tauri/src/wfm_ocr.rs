@@ -3,6 +3,7 @@ use serde_json::{json, Value};
 use std::{
     io::Write,
     os::windows::process::CommandExt,
+    path::{Path, PathBuf},
     process::Command,
     sync::{LazyLock, Mutex},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
@@ -162,11 +163,13 @@ fn parse_page(bytes: &[u8]) -> Reply {
     serde_json::to_value(page).map_err(|e| e.to_string())
 }
 
-fn recognize(file: Option<&std::path::Path>) -> Reply {
-    let exe = std::path::PathBuf::from(std::env::var_os("SystemRoot").ok_or("Missing SystemRoot")?)
+const CREATE_NO_WINDOW: u32 = 0x08000000;
+
+fn powershell(script: &str) -> Result<Command, String> {
+    let exe = PathBuf::from(std::env::var_os("SystemRoot").ok_or("Missing SystemRoot")?)
         .join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
     let mut cmd = Command::new(exe);
-    cmd.creation_flags(0x08000000) // CREATE_NO_WINDOW
+    cmd.creation_flags(CREATE_NO_WINDOW)
         .args([
             "-NoLogo",
             "-NoProfile",
@@ -175,24 +178,43 @@ fn recognize(file: Option<&std::path::Path>) -> Reply {
         ])
         .arg(
             BASE64_STANDARD.encode(
-                SCRIPT
+                script
                     .encode_utf16()
                     .flat_map(u16::to_le_bytes)
                     .collect::<Vec<_>>(),
             ),
-        )
-        .env_remove("TV87_IMAGE");
-    if let Some(path) = file {
-        cmd.env("TV87_IMAGE", path);
-    }
-    let out = cmd.output().map_err(|e| e.to_string())?;
+        );
+    Ok(cmd)
+}
+
+fn image_script(script: &str, path: &Path) -> Result<Vec<u8>, String> {
+    let out = powershell(script)?
+        .env("TV87_IMAGE", path)
+        .output()
+        .map_err(|e| e.to_string())?;
     if !out.status.success() {
         return Err(format!(
-            "WinRT OCR: {}",
+            "OCR PowerShell: {}",
             String::from_utf8_lossy(&out.stderr).trim()
         ));
     }
-    parse_page(&out.stdout)
+    Ok(out.stdout)
+}
+
+fn recognize(path: &Path, bytes: &[u8]) -> Reply {
+    rapidocr::run_ocr(path, bytes).or_else(|_| parse_page(&image_script(script::WINRT, path)?))
+}
+
+fn capture_screen() -> Reply {
+    let path = tempfile::Builder::new()
+        .prefix("tv87-")
+        .suffix(".png")
+        .tempfile()
+        .map_err(|e| e.to_string())?
+        .into_temp_path();
+    image_script(script::CAPTURE, &path)?;
+    let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
+    recognize(&path, &bytes)
 }
 
 fn image_data(input: &str) -> Result<Vec<u8>, String> {
@@ -217,18 +239,26 @@ fn image_data(input: &str) -> Result<Vec<u8>, String> {
     Ok(bytes)
 }
 
+fn image_suffix(bytes: &[u8]) -> &'static str {
+    match bytes {
+        [0xff, 0xd8, ..] => ".jpg",
+        [b'B', b'M', ..] => ".bmp",
+        _ => ".png",
+    }
+}
+
 #[tauri::command]
 pub async fn ocr_image_base64(base64_png: String) -> Reply {
     tauri::async_runtime::spawn_blocking(move || {
         let bytes = image_data(&base64_png)?;
         let mut file = tempfile::Builder::new()
             .prefix("tv87-")
-            .suffix(".png")
+            .suffix(image_suffix(&bytes))
             .tempfile_in(std::env::temp_dir())
             .map_err(|e| e.to_string())?;
         file.write_all(&bytes).map_err(|e| e.to_string())?;
         let path = file.into_temp_path();
-        recognize(Some(&path))
+        recognize(&path, &bytes)
     })
     .await
     .map_err(|e| e.to_string())?
@@ -253,7 +283,7 @@ pub async fn ocr_capture_screen(state: tauri::State<'_, PendingOcrState>) -> Rep
     if let Some(result) = state.take() {
         return result;
     }
-    tauri::async_runtime::spawn_blocking(|| recognize(None))
+    tauri::async_runtime::spawn_blocking(capture_screen)
         .await
         .map_err(|e| e.to_string())?
 }
@@ -270,7 +300,7 @@ mod hotkeys;
 pub use hotkeys::start_hotkeys;
 mod market;
 pub use market::*;
+mod rapidocr;
 mod script;
-use script::SCRIPT;
 #[cfg(test)]
 mod tests;

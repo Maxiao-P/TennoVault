@@ -1,32 +1,37 @@
 // Fixed script only. Image paths travel in the child environment, never as code.
-pub(super) const SCRIPT: &str = r#"
+pub(super) const CAPTURE: &str = r#"
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 try {
-    if ($env:TV87_IMAGE) {
-        $stream=[IO.File]::OpenRead($env:TV87_IMAGE)
-    } else {
-        Add-Type -Name Dpi -Namespace TV -MemberDefinition '
-            [System.Runtime.InteropServices.DllImport("user32.dll")]
-            public static extern bool SetProcessDpiAwarenessContext(System.IntPtr value);
-            [System.Runtime.InteropServices.DllImport("user32.dll")]
-            public static extern System.IntPtr SetThreadDpiAwarenessContext(System.IntPtr value);
-            [System.Runtime.InteropServices.DllImport("user32.dll")]
-            public static extern int GetSystemMetrics(int index);'
-        try {
-            [void][TV.Dpi]::SetProcessDpiAwarenessContext([IntPtr](-4))
-            [void][TV.Dpi]::SetThreadDpiAwarenessContext([IntPtr](-4))
-        } catch {}
-        Add-Type -AssemblyName System.Drawing
-        $bmp=[Drawing.Bitmap]::new([TV.Dpi]::GetSystemMetrics(0),[TV.Dpi]::GetSystemMetrics(1))
-        try {
-            $g=[Drawing.Graphics]::FromImage($bmp)
-            try { $g.CopyFromScreen(0,0,0,0,$bmp.Size) } finally { $g.Dispose() }
-            $stream=[IO.MemoryStream]::new()
-            $bmp.Save($stream,[Drawing.Imaging.ImageFormat]::Bmp)
-            $stream.Position=0
-        } finally { $bmp.Dispose() }
-    }
+    Add-Type -Name Dpi -Namespace TV -MemberDefinition '
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern bool SetProcessDpiAwarenessContext(System.IntPtr value);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern System.IntPtr SetThreadDpiAwarenessContext(System.IntPtr value);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern int GetSystemMetrics(int index);'
+    try {
+        [void][TV.Dpi]::SetProcessDpiAwarenessContext([IntPtr](-4))
+        [void][TV.Dpi]::SetThreadDpiAwarenessContext([IntPtr](-4))
+    } catch {}
+    Add-Type -AssemblyName System.Drawing
+    $bmp=[Drawing.Bitmap]::new([TV.Dpi]::GetSystemMetrics(0),[TV.Dpi]::GetSystemMetrics(1))
+    try {
+        $g=[Drawing.Graphics]::FromImage($bmp)
+        try { $g.CopyFromScreen(0,0,0,0,$bmp.Size) } finally { $g.Dispose() }
+        $bmp.Save($env:TV87_IMAGE,[Drawing.Imaging.ImageFormat]::Png)
+    } finally { $bmp.Dispose() }
+} catch {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
+}
+"#;
+
+pub(super) const WINRT: &str = r#"
+$ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+try {
+    $stream=[IO.File]::OpenRead($env:TV87_IMAGE)
     Add-Type -AssemblyName System.Runtime.WindowsRuntime
     $decoderType=[Windows.Graphics.Imaging.BitmapDecoder,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
     $bitmapType=[Windows.Graphics.Imaging.SoftwareBitmap,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
