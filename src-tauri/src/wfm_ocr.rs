@@ -174,6 +174,7 @@ fn powershell(script: &str) -> Result<Command, String> {
             "-NoLogo",
             "-NoProfile",
             "-NonInteractive",
+            "-STA",
             "-EncodedCommand",
         ])
         .arg(
@@ -192,6 +193,10 @@ fn image_script(script: &str, path: &Path) -> Result<Vec<u8>, String> {
         .env("TV87_IMAGE", path)
         .output()
         .map_err(|e| e.to_string())?;
+    script_output(out)
+}
+
+fn script_output(out: std::process::Output) -> Result<Vec<u8>, String> {
     if !out.status.success() {
         return Err(format!(
             "OCR PowerShell: {}",
@@ -205,13 +210,37 @@ fn recognize(path: &Path, bytes: &[u8]) -> Reply {
     rapidocr::run_ocr(path, bytes).or_else(|_| parse_page(&image_script(script::WINRT, path)?))
 }
 
-fn capture_screen() -> Reply {
-    let path = tempfile::Builder::new()
+fn temp_png() -> Result<tempfile::TempPath, String> {
+    tempfile::Builder::new()
         .prefix("tv87-")
         .suffix(".png")
         .tempfile()
-        .map_err(|e| e.to_string())?
-        .into_temp_path();
+        .map(|file| file.into_temp_path())
+        .map_err(|e| e.to_string())
+}
+
+fn check_clipboard_output(stdout: &[u8]) -> Result<(), String> {
+    match String::from_utf8_lossy(stdout).trim() {
+        "OK" => Ok(()),
+        "NO_CLIPBOARD_IMAGE" => Err("剪贴板里没有图片，请先截图后再按 Ctrl+V 或点击粘贴".into()),
+        _ => Err("剪贴板图片读取结果异常".into()),
+    }
+}
+
+#[tauri::command]
+pub async fn ocr_clipboard_image() -> Reply {
+    tauri::async_runtime::spawn_blocking(|| {
+        let path = temp_png()?;
+        check_clipboard_output(&image_script(script::CLIPBOARD_IMAGE, &path)?)?;
+        let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
+        recognize(&path, &bytes)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+fn capture_screen() -> Reply {
+    let path = temp_png()?;
     image_script(script::CAPTURE, &path)?;
     let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
     recognize(&path, &bytes)
@@ -304,3 +333,38 @@ mod rapidocr;
 mod script;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod clipboard_tests {
+    use super::*;
+    use std::os::windows::process::ExitStatusExt;
+    use std::process::{ExitStatus, Output};
+
+    #[test]
+    fn empty_clipboard_returns_paste_hint() {
+        assert_eq!(
+            check_clipboard_output(b" NO_CLIPBOARD_IMAGE\r\n").unwrap_err(),
+            "剪贴板里没有图片，请先截图后再按 Ctrl+V 或点击粘贴"
+        );
+    }
+
+    #[test]
+    fn clipboard_requires_ok() {
+        assert_eq!(check_clipboard_output(b"OK\r\n"), Ok(()));
+        assert!(check_clipboard_output(b"").is_err());
+        assert!(check_clipboard_output(b"unexpected OK").is_err());
+    }
+
+    #[test]
+    fn failed_script_reports_stderr_before_parsing_stdout() {
+        let out = Output {
+            status: ExitStatus::from_raw(1),
+            stdout: b"NO_CLIPBOARD_IMAGE".to_vec(),
+            stderr: b"Access denied\r\n".to_vec(),
+        };
+        assert_eq!(
+            script_output(out).unwrap_err(),
+            "OCR PowerShell: Access denied"
+        );
+    }
+}

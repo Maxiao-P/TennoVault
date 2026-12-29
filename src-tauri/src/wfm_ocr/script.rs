@@ -1,4 +1,34 @@
 // Fixed script only. Image paths travel in the child environment, never as code.
+pub const CLIPBOARD_IMAGE: &str = r#"
+$ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+try {
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $image = $null
+    if ([System.Windows.Forms.Clipboard]::ContainsImage()) {
+        $image = [System.Windows.Forms.Clipboard]::GetImage()
+    } elseif ([System.Windows.Forms.Clipboard]::ContainsFileDropList()) {
+        foreach ($file in [System.Windows.Forms.Clipboard]::GetFileDropList()) {
+            if ([IO.Path]::GetExtension($file) -in '.png','.jpg','.jpeg','.bmp' -and [IO.File]::Exists($file)) {
+                $image = [System.Drawing.Image]::FromFile($file)
+                break
+            }
+        }
+    }
+    if ($null -eq $image) {
+        [Console]::WriteLine('NO_CLIPBOARD_IMAGE')
+        exit 0
+    }
+    try {
+        $image.Save($env:TV87_IMAGE, [System.Drawing.Imaging.ImageFormat]::Png)
+    } finally { $image.Dispose() }
+    [Console]::WriteLine('OK')
+} catch {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
+}
+"#;
+
 pub(super) const CAPTURE: &str = r#"
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
