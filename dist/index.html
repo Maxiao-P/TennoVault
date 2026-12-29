@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 9.3.0 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 9.4.0 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
 <style id="agendaPalette87">
 #agenda87 button:disabled{opacity:.55;cursor:default}
 #agenda87 :focus-visible,#topbar #btnAgenda87:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -9190,6 +9190,116 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
 }
 }
 </style>
+
+<style id="mrStyle94">
+#wfmView88 .wmHead .tabs810{grid-template-columns:1fr 1.05fr 1.25fr 1.15fr 1.05fr;max-width:840px;font-variant-numeric:tabular-nums}
+#wfmView88 .wmHead .tabs810 button[aria-pressed=true]{background:#16424A;color:white}
+#wfmView88 .wmHead .tabs810 button[aria-pressed=true] :is(small,#wmHits811){color:#F3D58D}
+#wfmView88 .wmHead .tabs810 button:focus-visible{outline:2px solid #16424a;outline-offset:1px}
+#wfmView88 .sky88:has(#wmMrTab94:not([hidden])) #wmFallback{display:none}
+@media(min-width:1351px){
+ #wfmView88 .sky88:has(#wmMrTab94:not([hidden])){padding-top:0}
+}
+#wfmView88 #wmMrTab94{
+ height:calc(100vh - 134px);min-height:540px;display:flex;flex-direction:column;gap:10px;padding-bottom:10px;box-sizing:border-box;
+ color:#16424a;font:13px/1.4 var(--font-sans);font-variant-numeric:tabular-nums;position:relative;
+ &[hidden],& [hidden]{display:none!important}
+ & *{font-variant-numeric:tabular-nums;letter-spacing:normal}
+ & :is(button,select,input){font:inherit;font-weight:600;color:#16424a;border:1px solid #c6d8d7;background:#fff;height:30px;padding:0 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+ & button{transition:none}
+ & button:enabled:hover{background:#e4f1ef;border-color:#8cb1b1}
+ & button:disabled{cursor:default;opacity:1;background:#e5eeed;color:#435d62}
+ & :focus-visible{outline:2px solid #16424a;outline-offset:2px}
+ & .sprint94 :focus-visible{outline-color:#f3dfa8}
+ & .mrSummary94{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:72px;flex:none}
+ & .mrSummary94>div{border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 18px;white-space:nowrap}
+ & .sprint94{background:linear-gradient(108deg,#16424a,#105761);color:#fff}
+ & .pack94{background:linear-gradient(108deg,#f3e6c4,#faf1da);border:1px solid #e7d5ac;color:#6d4a14}
+ & .stat94{display:flex;align-items:center;gap:12px;line-height:30px}
+ & .stat94 strong{font-size:26px;font-weight:700;color:inherit}
+ & .stat94 span{font-size:12px}
+ & .sprint94 label{margin-left:auto;display:flex;align-items:center;gap:9px}
+ & #mrMyRank94{background:#16424a;color:white;border-color:#89aeac}
+ & .track94{flex:1;height:4px;border-radius:8px;overflow:hidden;background:#51797a}
+ & .track94 i{display:block;height:100%;background:#f3d58d}
+ & .sprint94>div{flex:1}
+ & .sprint94>div>div:first-child{display:flex;align-items:center;gap:18px;color:#f3dfa8}
+ & #mrBundle94{margin-left:auto;background:#6d4a14;color:white;height:34px;border:none;padding:0 14px}
+ & #mrBundle94:enabled:hover{background:#50350d}
+ & .mrDock94,& .mrFetchBar94,& .actions94,& .group94,& .find94,& .price94,& .name94,& .title94,& .mrToast94{display:flex;align-items:center;gap:6px}
+ & .mrDock94,& .mrLedger94,& .mrDoneDrawer94{background:#fdfcf9;border:1px solid #d2e0df;border-radius:12px}
+ & .mrDock94{height:44px;padding:0 10px;flex:none;gap:10px;white-space:nowrap}
+ & .find94{flex:1;max-width:230px;min-width:132px;position:relative}
+ & .find94 svg{position:absolute;left:8px;pointer-events:none}
+ & #mrSearch94{width:100%;min-width:0;border-radius:8px;padding:0 26px 0 28px;font-weight:400}
+ & #mrSearch94::placeholder{color:#48646c}
+ & #mrClear94{position:absolute;right:4px;width:24px;height:24px;padding:0;border:none}
+ & #mrClear94 svg{position:static}
+ & .group94{gap:2px}
+ & .group94 button{border:none;background:transparent;border-radius:18px;padding:0 9px}
+ & .group94 button:hover{background:#e1eeec}
+ & .group94 button[aria-pressed=true],& #mrBuild94[aria-pressed=true],& #mrRefresh94,& #mrMore94{background:#16424a;color:white;border:none}
+ & #mrSort94{margin-left:auto;background:#e6eeed;padding:3px;border-radius:10px}
+ & #mrSort94 button{height:26px;border-radius:7px}
+ & #mrSort94 button[aria-pressed=true]{background:white;color:#16424a}
+ & #mrBuild94{border-radius:18px}
+ & .refresh94{display:flex;position:relative}
+ & #mrRefresh94{border-radius:8px 0 0 8px}
+ & #mrMore94{border-radius:0 8px 8px 0;border-left:1px solid #779899;padding:0 5px}
+ & .refresh94 button:enabled:hover{background:#105761;color:white}
+ & #mrMenu94{position:absolute;top:36px;right:0;padding:6px;background:white;border:1px solid #d2e0df;border-radius:10px;z-index:2;box-shadow:0 8px 22px #00000018}
+ & #mrMenu94 button{display:flex;width:100%;justify-content:start;border:none}
+ & .mrFetchBar94{height:28px;gap:14px;padding:0 12px}
+ & .mrFetchBar94 button{height:26px}
+ & .mrFetchBar94 .track94{background:#cee0df}
+ & .mrFetchBar94 i{background:#147775}
+ & .mrLedger94{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ & .mrHead94,& .mrRow94{display:grid;grid-template-columns:46px minmax(0,1fr) 102px 134px 166px 120px 222px;align-items:center;gap:8px;padding:8px 14px}
+ & .mrHead94{color:#405e63;font-weight:600;border-bottom:1px solid #cfdfdc}
+ & .mrList94{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#95b3b1 transparent;overflow-anchor:none}
+ & .mrRow94{height:53px;border-bottom:1px solid #e2ebe8;background:#fff}
+ & .mrRow94:hover,& .mrRow94:focus-within{background:#eff7f5}
+ & .num94{width:28px;text-align:center;color:#49666d}
+ & .podium94{background:#faf1db;color:#6d4a14;border:1px solid #ead7ab;border-radius:7px;font-weight:700}
+ & .name94{gap:11px;min-width:0}
+ & .wmArt{width:34px;height:34px;object-fit:contain;flex:none}
+ & .name94>div,& .title94 b,& .title94+div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ & .title94 b{font-size:14px}
+ & .title94+div{font-size:12px;color:#506970}
+ & .tag94,& .rank94{display:inline-block;color:#405b64;background:#edf2f3;border-radius:5px;padding:1px 5px;font-size:11px;white-space:nowrap}
+ & .rank94{padding:2px 9px;border-radius:16px;font-size:12px}
+ & .locked94{background:#faeae4;color:#923c28}
+ & .live94{background:#e0f3ed;color:#125c50}
+ & .gold94{background:#faf0d9;color:#6d4a14}
+ & .price94 strong{font-size:18px;min-width:52px;text-align:right;color:#105761}
+ & .price94{justify-content:end}
+ & .actions94{justify-content:end;gap:9px}
+ & .actions94 button:first-child{background:#e7f3f1;border-color:#cee4e1;color:#105761}
+ & .actions94 button:first-child:hover{background:#d3ebe7}
+ & .actions94 button:last-child{width:28px;height:28px;border-radius:50%;padding:0;border-color:#91adad}
+ & .actions94 button:last-child:hover{background:#16424a;color:white}
+ & :is(.mrHead94,.mrRow94)>:nth-child(n+4){text-align:right}
+ & :is(.mrHead94,.mrRow94)>:nth-child(3){text-align:center}
+ & .mrHead94>:last-child{text-align:center}
+ & .mrDoneDrawer94{flex:none;margin:0;max-height:190px;overflow:auto;scrollbar-width:thin}
+ & .mrDoneDrawer94 summary{cursor:pointer;padding:9px 18px;font-weight:600}
+ & summary:focus-visible{outline-offset:-3px}
+ & #mrDone94{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 12px}
+ & .mrToast94{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);background:#16424a;color:#fff;border-radius:12px;padding:10px 16px;gap:16px;box-shadow:0 8px 24px #00000022}
+ & .mrToast94 button:focus-visible{outline-color:#f3dfa8}
+ & .no94{text-align:center;padding:40px}
+}
+@media(max-width:1350px){
+ #wfmView88 #wmMrTab94{
+  & .mrDock94{gap:6px;font-size:12px}
+  & .group94 button{padding:0 7px}
+  & .mrSummary94>div{gap:10px;padding:0 14px}
+  & .stat94{gap:8px}
+  & .mrRow94{height:54px;padding-block:7px}
+  & .mrSummary94 #mrBundle94{font-size:12px;padding:0 10px}
+ }
+}
+</style>
 </head>
 <body>
 <!--TV87-P7A-panel-->
@@ -10317,7 +10427,7 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
 <div>
  <h1 id="wmTitle">虚空集市</h1>
  <div id="wmStatus" role="status"></div></div>
-  <div class="tabs810"><button data-tab="1">查价买货</button><button data-tab="2">采购清单<small id="wmBudget"></small></button><button data-tab="3">清仓卖货<small id="wmBill"></small></button><button data-tab="4">盯盘与赚白金<span id="wmHits811"></span></button></div><div class="wmControls">
+  <div class="tabs810"><button data-tab="1">查价买货</button><button data-tab="2">采购清单<small id="wmBudget"></small></button><button data-tab="3">清仓卖货<small id="wmBill"></small></button><button data-tab="5">段位买套<small id="wmMrSub94"></small></button><button data-tab="4">盯盘赚金<span id="wmHits811"></span></button></div><div class="wmControls">
 
    <input type="file" id="wmFile" accept="image/png,image/jpeg" multiple hidden>
 <button id="wmPin" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4zM12 14v7"/></svg> 置顶</button><button id="wmSync"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg> 更新词典</button></div>
@@ -10331,6 +10441,36 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
 <input id="wmSearch" autocomplete="off" placeholder="搜索中文、黑话或英文　如 毒妈 / 镀层 / Blind Rage" aria-label="市场物品搜索"><button data-do="reset" aria-label="清空搜索">×</button><small id="wmCount"></small></div>
 <div id="wmRecent"></div><div id="wmList" hidden></div></div>
 <div class="stage810"><div id="wmQuote"></div><div id="wmSetComp810" class="panel810" hidden></div></div></div>
+
+<div id="wmMrTab94" hidden>
+ <div class="mrSummary94">
+  <div class="sprint94">
+   <div><div>段位冲刺进度<div class="track94"><i id="mrProgress94"></i></div></div>
+    <div class="stat94"><strong id="mrTotal94"></strong><span id="mrRest94"></span></div></div>
+   <label>我的段位<select id="mrMyRank94"><option value="">不限</option></select></label>
+  </div>
+  <div class="pack94">
+   <div><div id="mrPack94"></div><div class="stat94"><strong id="mrCost94"></strong><span id="mrYield94"></span></div></div>
+   <button id="mrBundle94"></button>
+  </div>
+ </div>
+ <div class="mrDock94">
+  <div class="find94"><input id="mrSearch94" placeholder="搜索套装 / 别名" aria-label="搜索套装或别名"><button id="mrClear94" aria-label="清空搜索" hidden></button></div>
+  <div class="group94" id="mrCat94" role="group" aria-label="分类"></div>
+  <div class="group94" id="mrSort94" role="group" aria-label="排序"></div>
+  <button id="mrBuild94" aria-pressed="false">仅看可造</button>
+  <div class="refresh94"><button id="mrRefresh94">刷新实时价</button><button id="mrMore94" aria-label="选择刷新范围" aria-expanded="false" aria-controls="mrMenu94"></button>
+   <div id="mrMenu94" hidden><button></button><button></button></div>
+  </div>
+ </div>
+ <div class="mrFetchBar94" hidden><span id="mrFetching94" role="status"></span><div class="track94"><i id="mrFetched94"></i></div><button id="mrStop94">停止</button></div>
+ <div class="mrLedger94">
+  <div class="mrHead94"><span>#</span><span>Prime 套装</span><span>段位</span><span>段位经验</span><span>最低卖价</span><span>每千经验</span><span>操作</span></div>
+  <div class="mrList94" tabindex="0" aria-label="冲段榜单"></div>
+ </div>
+ <details class="mrDoneDrawer94"><summary></summary><div id="mrDone94"></div></details>
+ <div class="mrToast94" hidden role="status"><span></span><button>撤销 Ctrl+Z</button></div>
+</div>
 <div id="wmGuideTab811" hidden><section id="wmWatch810" class="panel810"></section>
 <section class="panel810"><div class="line810"><div class="title810">高价值 · 高流动性常驻可刷商品实时榜</div><button class="cta810" id="wmPull811" data-do="pull">↻ 拉取实时价与 48h 成交量</button></div>
 <div id="wmGroups811" class="line810 switch810"></div><div id="wmFarm811" class="grid811"></div><div class="legend921"><span>绿框表示高流动性 · 48h 成交 ≥ 100 笔</span><button id="wmExpand921"></button></div></section>
@@ -20082,7 +20222,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "9.3.0";
+const TV_APP_VERSION_86 = "9.4.0";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
@@ -20907,7 +21047,7 @@ function discover(){
  $('Recent').innerHTML=recent.length?'最近查过　'+recent.map(s=>pick(s,undefined,'')).join(''):'';
 }
 function tab(n){
- ['Terminal','BuyTab810','SellTab810','GuideTab811'].forEach((k,j)=>$(k).hidden=j!==n-1);
+ ['Terminal','BuyTab810','SellTab810','GuideTab811','MrTab94'].forEach((k,j)=>$(k).hidden=j!==n-1);mr94(n===5);
  $('Notice921').hidden=true;
  dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tab===n));
  $('List').hidden=true;dlg.scrollTop=0;
@@ -21294,6 +21434,206 @@ addCart(selected,1,rank);drawCart();save();status('已加入采购清单');break
  case 'clear':cart=cart.filter(r=>!r.done);drawCart();save();break
  }
 });
+
+const MR_PRIME_SETS_94 = {"snapshotDate":"2026-12-29","items":[["bronco_prime_set","secondary",4,3000,0,7,4],["burston_prime_set","primary",12,3000,0,7,4],["braton_prime_set","primary",8,3000,0,8,5],["lex_prime_set","secondary",8,3000,0,8,4],["akbronco_prime_set","secondary",10,3000,0,8,3],["orthos_prime_set","melee",12,3000,1,9,4],["paris_prime_set","primary",8,3000,1,10,5],["fang_prime_set","melee",10,3000,0,10,5],["kompressa_prime_set","secondary",13,3000,0,12,3],["venato_prime_set","melee",14,3000,0,12,4],["sarofang_prime_set","melee",16,3000,0,13,2],["kestrel_prime_set","melee",11,3000,0,14,5],["vadarya_prime_set","primary",15,3000,0,14,5],["athodai_prime_set","secondary",14,3000,0,15,4],["daikyu_prime_set","primary",15,3000,0,15,3],["velox_prime_set","secondary",13,3000,0,15,4],["lavos_prime_set","warframe",0,6000,0,19,2],["alternox_prime_set","primary",13,3000,0,19,4],["epitaph_prime_set","secondary",14,3000,0,19,4],["gyre_prime_set","warframe",0,6000,0,20,3],["perigale_prime_set","primary",14,3000,0,20,4],["masseter_prime_set","melee",14,3000,0,20,3],["yareli_prime_set","warframe",0,6000,0,22,3],["vasto_prime_set","secondary",10,3000,1,22,4],["steflos_prime_set","primary",15,3000,0,23,4],["cobra_and_crane_prime_set","melee",14,3000,0,24,5],["cedo_prime_set","primary",15,3000,0,24,4],["caliban_prime_set","warframe",0,6000,0,25,5],["afentis_prime_set","primary",13,3000,0,25,4],["tatsu_prime_set","melee",14,3000,0,25,3],["trumna_prime_set","primary",15,3000,0,25,4],["sevagoth_prime_set","warframe",0,6000,0,28,4],["zylok_prime_set","secondary",13,3000,0,28,5],["xaku_prime_set","warframe",0,6000,0,29,3],["scindo_prime_set","melee",8,3000,1,29,5],["styanax_prime_set","warframe",0,6000,0,30,1],["voruna_prime_set","warframe",0,6000,0,30,5],["dakra_prime_set","melee",10,3000,1,30,4],["reaper_prime_set","melee",10,3000,1,30,4],["fragor_prime_set","melee",12,3000,1,30,5],["dual_zoren_prime_set","melee",13,3000,0,30,4],["quassus_prime_set","melee",13,3000,0,30,4],["knell_prime_set","secondary",14,3000,0,30,5],["pangolin_prime_set","melee",14,3000,1,30,5],["akmagnus_prime_set","secondary",15,3000,0,30,4],["rhino_prime_set","warframe",0,6000,1,33,3],["boltor_prime_set","primary",13,3000,1,33,3],["nyx_prime_set","warframe",0,6000,1,34,2],["odonata_prime_set","archwing",0,6000,1,34,3],["protea_prime_set","warframe",0,6000,0,35,3],["hikou_prime_set","secondary",4,3000,1,35,5],["hystrix_prime_set","secondary",12,3000,0,35,4],["stradavar_prime_set","primary",12,3000,1,35,4],["astilla_prime_set","primary",14,3000,0,35,5],["euphona_prime_set","secondary",14,3000,1,35,4],["volnus_prime_set","melee",14,3000,0,35,4],["gram_prime_set","melee",14,3000,1,36,5],["magnus_prime_set","secondary",14,3000,0,36,5],["ankyros_prime_set","melee",8,3000,1,37,5],["nautilus_prime_set","sentinel",0,9000,0,38,4],["ember_prime_set","warframe",0,6000,1,38,5],["corufell_prime_set","melee",16,3000,0,38,5],["strun_prime_set","primary",14,3000,0,38,2],["aklex_prime_set","secondary",15,3000,1,38,5],["soma_prime_set","primary",7,3000,1,39,5],["redeemer_prime_set","melee",10,3000,1,39,4],["pandero_prime_set","secondary",14,3000,1,39,5],["gauss_prime_set","warframe",0,6000,0,40,3],["mesa_prime_set","warframe",0,6000,1,40,3],["karyst_prime_set","melee",12,3000,1,40,5],["nagantaka_prime_set","primary",12,3000,0,40,4],["nikana_prime_set","melee",12,3000,1,40,2],["rubico_prime_set","primary",12,3000,1,44,5],["zakti_prime_set","secondary",14,3000,1,44,5],["helios_prime_set","sentinel",0,9000,1,45,4],["nova_prime_set","warframe",0,6000,1,45,4],["fulmin_prime_set","primary",12,3000,0,45,5],["acceltra_prime_set","primary",14,3000,0,45,4],["corvas_prime_set","archgun",14,3000,0,45,5],["zhuge_prime_set","primary",14,3000,1,48,5],["ash_prime_set","warframe",0,6000,1,49,5],["baruuk_prime_set","warframe",0,6000,0,49,3],["revenant_prime_set","warframe",0,6000,0,49,3],["trinity_prime_set","warframe",0,6000,1,49,5],["glaive_prime_set","melee",10,3000,1,49,4],["kogake_prime_set","melee",10,3000,1,49,5],["vitrica_prime_set","melee",17,3000,0,49,4],["shade_prime_set","sentinel",0,9000,1,50,4],["hydroid_prime_set","warframe",0,6000,1,50,5],["ivara_prime_set","warframe",0,6000,1,50,2],["mag_prime_set","warframe",0,6000,1,50,5],["volt_prime_set","warframe",0,6000,1,50,3],["bo_prime_set","melee",5,3000,1,50,3],["latron_prime_set","primary",10,3000,1,50,5],["nami_skyla_prime_set","melee",11,3000,1,50,4],["mirage_prime_set","warframe",0,6000,1,54,4],["baza_prime_set","primary",10,3000,1,54,4],["akvasto_prime_set","secondary",12,3000,1,54,5],["sicarus_prime_set","secondary",14,3000,1,54,5],["grendel_prime_set","warframe",0,6000,0,55,4],["nidus_prime_set","warframe",0,6000,0,55,2],["tigris_prime_set","primary",13,3000,1,55,4],["dual_keres_prime_set","melee",14,3000,0,55,5],["harrow_prime_set","warframe",0,6000,0,57,3],["galatine_prime_set","melee",13,3000,1,58,5],["citrine_prime_set","warframe",0,6000,0,59,2],["frost_prime_set","warframe",0,6000,1,59,4],["wisp_prime_set","warframe",0,6000,0,59,4],["gunsen_prime_set","melee",12,3000,0,59,4],["pyrana_prime_set","secondary",13,3000,1,59,4],["venka_prime_set","melee",14,3000,1,59,5],["wyrm_prime_set","sentinel",0,9000,1,60,5],["atlas_prime_set","warframe",0,6000,1,60,3],["gara_prime_set","warframe",0,6000,0,60,4],["saryn_prime_set","warframe",0,6000,1,60,1],["cernos_prime_set","primary",12,3000,1,60,5],["guandao_prime_set","melee",12,3000,1,60,4],["okina_prime_set","melee",12,3000,0,60,4],["silva_and_aegis_prime_set","melee",12,3000,1,60,5],["corinth_prime_set","primary",14,3000,1,60,4],["banshee_prime_set","warframe",0,6000,1,63,4],["equinox_prime_set","warframe",0,6000,1,63,4],["inaros_prime_set","warframe",0,6000,1,63,3],["ninkondi_prime_set","melee",14,3000,1,63,4],["tiberon_prime_set","primary",14,3000,1,63,5],["nezha_prime_set","warframe",0,6000,1,64,3],["titania_prime_set","warframe",0,6000,1,64,2],["hildryn_prime_set","warframe",0,6000,1,65,4],["valkyr_prime_set","warframe",0,6000,1,65,3],["akbolto_prime_set","secondary",13,3000,1,65,5],["panthera_prime_set","primary",14,3000,1,65,5],["loki_prime_set","warframe",0,6000,1,67,4],["wukong_prime_set","warframe",0,6000,1,68,5],["larkspur_prime_set","archgun",8,3000,0,69,5],["rauta_prime_set","primary",14,3000,0,69,3],["phantasma_prime_set","primary",14,3000,0,69,4],["carrier_prime_set","sentinel",0,9000,1,70,5],["dethcube_prime_set","sentinel",0,9000,1,70,5],["zephyr_prime_set","warframe",0,6000,1,70,4],["tipedo_prime_set","melee",10,3000,1,70,4],["ballistica_prime_set","secondary",14,3000,1,70,4],["boar_prime_set","primary",11,3000,1,73,5],["tekko_prime_set","melee",12,3000,1,74,4],["garuda_prime_set","warframe",0,6000,0,75,4],["khora_prime_set","warframe",0,6000,0,75,4],["kullervo_prime_set","warframe",0,6000,0,75,5],["limbo_prime_set","warframe",0,6000,1,75,3],["scourge_prime_set","primary",14,3000,0,75,5],["tenora_prime_set","primary",14,3000,1,75,5],["octavia_prime_set","warframe",0,6000,1,79,3],["chroma_prime_set","warframe",0,6000,1,80,5],["akarius_prime_set","secondary",14,3000,0,83,5],["spira_prime_set","secondary",10,3000,1,84,3],["oberon_prime_set","warframe",0,6000,1,85,3],["dual_kamas_prime_set","melee",8,3000,1,85,3],["aksomati_prime_set","secondary",12,3000,1,85,5],["sybaris_prime_set","primary",12,3000,1,85,4],["nekros_prime_set","warframe",0,6000,1,90,4],["vauban_prime_set","warframe",0,6000,1,90,3],["afuris_prime_set","secondary",12,3000,0,90,3],["akjagara_prime_set","secondary",12,3000,1,90,4],["kronen_prime_set","melee",13,3000,1,94,5],["destreza_prime_set","melee",10,3000,1,99,5],["vectis_prime_set","primary",14,3000,1,100,4],["akstiletto_prime_set","secondary",10,3000,1,110,4]]};
+const mr94=(()=>{
+ const root=$('MrTab94'), el=k=>document.getElementById('mr'+k+'94'), find=s=>root.querySelector(s);
+ const list=find('.mrList94'),drawer=find('details'),toast=find('.mrToast94'),bar=find('.mrFetchBar94');
+ const search=el('Search'),rank=el('MyRank'),menu=el('Menu'),bundle=el('Bundle');
+ const paths={plus:'M12 4v16M4 12h16',check:'M4 12l5 5L20 6',buy:'M6 18L18 6M6 6h12v12',down:'M5 9l7 7 7-7',up:'M12 20V4m-7 7 7-7 7 7',refresh:'M20 11a8 8 0 1 0-2 7M20 4v7h-7',clear:'M5 5l14 14M19 5L5 19',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z'};
+ const icon=k=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+ const coin=renderCurrencyIcon88('platinum',15);
+ search.insertAdjacentHTML('beforebegin',icon('search'));
+ el('Clear').innerHTML=icon('clear');el('More').innerHTML=icon('down');
+ el('Refresh').insertAdjacentHTML('afterbegin',icon('refresh'));
+ const labels={all:'全部',warframe:'战甲',sentinel:'守护+伴武',primary:'主武器',secondary:'副武器',melee:'近战',archwing:'曲翼',archgun:'曲翼枪械'};
+ const data=MR_PRIME_SETS_94.items.map(([slug,cat,mr,xp,vaulted,ref])=>({slug,cat,mr,xp,vaulted,ref}));
+ function read(k,f){try{return JSON.parse(localStorage.getItem('tv94_mr_'+k))??f}catch{return f}}
+ function write(k,v){try{localStorage.setItem('tv94_mr_'+k,JSON.stringify(v))}catch{status('本地存储不可用，段位数据仅本次有效')}}
+ const savedPrices=read('prices',{}),prices=Object.fromEntries(data.map(x=>[x.slug,savedPrices[x.slug]]).filter(([,v])=>Number.isFinite(v?.price)&&v.price>0&&Number.isFinite(v.time)));
+ const old=read('mastered',[]),done=new Set(data.filter(x=>Array.isArray(old)&&old.includes(x.slug)).map(x=>x.slug));
+ for(let n=0;n<=20;n++)rank.add(new Option('MR '+n,n));
+ rank.value=read('rank','');if(rank.selectedIndex<0)rank.value='';
+ let cat='all',sort='value',build=false,pending=[],visible=[],pack=[],job=null,undo,timer,expiry,flash;
+ function notice(msg,restore){
+  clearTimeout(timer);undo=restore;toast.hidden=false;toast.firstElementChild.textContent=msg;toast.lastElementChild.hidden=!restore;
+  timer=setTimeout(dismiss,5000)
+ }
+ function dismiss(){toast.hidden=true;undo=null;clearTimeout(timer)}
+ toast.lastElementChild.onclick=()=>{const f=undo;dismiss();f?.()};
+ function group(id,entries,fn){
+  const g=el(id);
+  for(const [key,title] of Object.entries(entries)){
+   const b=document.createElement('button');b.value=key;b.innerHTML=title;
+   b.onclick=()=>{fn(key);draw(true)};g.append(b)
+  }
+ }
+ group('Cat',{all:'全部',warframe:'战甲 6k',sentinel:'守护 9k',primary:'主武器',secondary:'副武器',melee:'近战',archwing:'曲翼'},k=>cat=k);
+ group('Sort',{value:'性价比',price:'最低价',mr:'段位'},k=>sort=k);
+ for(const b of el('Sort').children)b.insertAdjacentHTML('beforeend',icon('up'));
+ function updatePrices(){
+  const now=Date.now();let next=Infinity;
+  for(const x of data){
+   const v=prices[x.slug],age=now-v?.time;
+   x.live=age>=0&&age<1800000;
+   x.price=x.live?v.price:x.ref;
+   x.unit=x.price*1000/x.xp;
+   if(x.live)next=Math.min(next,1800000-age)
+  }
+  clearTimeout(expiry);if(isFinite(next))expiry=setTimeout(draw,next+1)
+ }
+ const cheap=(a,b)=>a.price-b.price;
+ function summary(){
+  const sum=k=>pack.reduce((s,x)=>s+x[k],0),xp=sum('xp'),cost=sum('price'),n=pack.length;
+  $('MrSub94').textContent=`待水 ${pending.length} 套 · ${pending.length?'起价 '+pending[0].price+'p':'全部完成'}`;
+  el('Total').textContent=`已水满 ${done.size} / ${data.length} 套`;
+  el('Rest').textContent=`剩余可获 ${fmt(pending.reduce((s,x)=>s+x.xp,0))} 段位经验`;
+  el('Progress').style.width=100*done.size/data.length+'%';
+  const topLabel=sort==='value'?'性价比前 ':sort==='mr'?'低段位前 ':'最便宜前 ';
+  el('Pack').textContent=n?'当前筛选'+topLabel+n+' 套':'当前筛选暂无套装';
+  el('Cost').innerHTML=cost+' p '+coin;
+  el('Yield').textContent=`共得 ${fmt(xp)} 经验 · 均价 ${xp?(cost*1000/xp).toFixed(1):'—'} p/1k`;
+  bundle.disabled=!n||!!flash;
+  if(!flash)bundle.innerHTML=icon('plus')+(n?topLabel+n+' 套入采购清单':'暂无可采购套装');
+  menu.children[0].textContent=`刷当前筛选 (${visible.length} 套)`;
+  menu.children[1].textContent=`刷全部未水满 (${pending.length} 套)`;
+  drawer.firstElementChild.textContent='已水满　'+done.size+' 套';
+ }
+ function row(x,j){
+  const {slug,cat,mr,xp,vaulted,price,unit,live}=x,i=items.get(slug),locked=rank.value!==''&&mr>+rank.value;
+  if(!x.node){
+   const r=x.node=document.createElement('div');r.className='mrRow94';r.dataset.slug=slug;
+   const zh=escape(i.zh.replace(/\s*一套$/,'')),en=escape(i.en);
+   r.innerHTML=`<span></span><div class="name94">${art(i)}<div><div class="title94"><b title="${zh}">${zh}</b><span class="tag94">${labels[cat]}</span>${vaulted?'':'<span class="tag94 live94">常驻</span>'}</div><div title="${en}">${en}</div></div></div>
+   <div><span></span></div><div>${xp===9000?'<span class="tag94 gold94">含伴武</span> ':''}${fmt(xp)}</div>
+   <div class="price94"><strong></strong>${coin}<span></span></div><div></div>
+   <div class="actions94"><button>买这套 ${icon('buy')}</button><button>${icon('plus')}采购</button><button title="标记已水满，移入底部已水满抽屉" aria-label="标记 ${zh} 已水满">${icon('circle')}</button></div>`;
+   const [buy,add,mark]=r.lastElementChild.children;
+   buy.onclick=async()=>{
+    stop();collapsed=false;side='sell';filters={};
+    await selectItem(slug);
+    if(selected===slug&&!$('Terminal').hidden&&family().length>1){
+     compare();if(bridge())loadSet()
+    }
+   };
+   add.onclick=()=>purchase([x],add);
+   mark.onclick=()=>{
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const ghost=r.cloneNode(true),box=r.getBoundingClientRect();
+     ghost.inert=true;ghost.removeAttribute('data-slug');Object.assign(ghost.style,{position:'fixed',top:box.top+'px',left:box.left+'px',width:box.width+'px',zIndex:3});
+     root.append(ghost);ghost.animate([{transform:'translateY(0)'},{transform:'translateY('+Math.max(20,drawer.getBoundingClientRect().top-box.bottom)+'px)',opacity:0}],{duration:240,easing:'ease-out'}).finished.then(()=>ghost.remove())
+    }
+    done.add(slug);commit();notice(i.zh+' 已水满',()=>{done.delete(slug);commit()})
+   }
+  }
+  const c=x.node.children;
+  if(x.index!==j||x.sort!==sort){
+   c[0].textContent=String(j+1).padStart(2,'0');c[0].className='num94'+((sort==='value'||sort==='price')&&j<3?' podium94':'');x.index=j;x.sort=sort
+  }
+  if(x.locked!==locked){
+   c[2].firstChild.className='rank94'+(locked?' locked94':'');c[2].firstChild.textContent=(locked?'需 ':'')+'MR '+mr;x.locked=locked
+  }
+  const stamp=live?prices[slug].time:0;
+  if(x.stamp!==stamp||x.shown!==price){
+   c[4].firstChild.textContent=price+' p';const badge=c[4].lastChild;
+   badge.className='tag94'+(live?' live94':'');badge.textContent=live?'实时':'参考';
+   badge.title=live?new Date(stamp).toLocaleString():'参考快照 '+MR_PRIME_SETS_94.snapshotDate;
+   c[5].textContent=unit.toFixed(1)+' p/1k';x.stamp=stamp;x.shown=price
+  }
+  return x.node
+ }
+ function draw(reset=false){
+  updatePrices();
+  pending=data.filter(x=>!done.has(x.slug)).sort(cheap);
+  const tokens=search.value.trim().split(/\s+/).map(expand);
+  visible=pending.filter(x=>(cat==='all'||x.cat===cat||cat==='archwing'&&x.cat==='archgun')&&
+   (!build||rank.value===''||x.mr<=+rank.value)&&tokens.every(t=>items.get(x.slug).names.some(n=>n.includes(t))||clean(x.slug).includes(t)));
+  if(sort==='value')visible.sort((a,b)=>a.unit-b.unit||a.price-b.price);
+  if(sort==='mr')visible.sort((a,b)=>a.mr-b.mr||a.unit-b.unit);
+  pack=visible.slice(0,5);
+  summary();
+  if(root.hidden)return;
+  for(const b of root.querySelectorAll('.group94 button'))b.setAttribute('aria-pressed',b.value===(b.parentNode===el('Cat')?cat:sort));
+  el('Clear').hidden=!search.value;
+  el('Build').setAttribute('aria-pressed',build);
+  const nodes=visible.map(row),keep=new Set(nodes);
+  for(const r of [...list.children])if(!keep.has(r))r.remove();
+  nodes.forEach((r,j)=>{if(list.children[j]!==r)list.insertBefore(r,list.children[j]||null)});
+  if(!nodes.length)list.innerHTML='<div class="no94">'+(pending.length?'没有匹配的套装，请调整搜索或筛选条件':'全部套装已水满，可在下方恢复记录')+'</div>';
+  if(reset)list.scrollTop=0;
+  find('.mrHead94').style.paddingRight=14+list.offsetWidth-list.clientWidth+'px'
+ }
+ function commit(){
+  write('mastered',[...done]);draw();renderDone()
+ }
+ function renderDone(){
+  const box=el('Done');box.replaceChildren();
+  if(!done.size){box.textContent='暂无已水满记录';return}
+  for(const slug of done){
+   const b=document.createElement('button');b.textContent=items.get(slug).zh+' · 恢复';
+   b.onclick=()=>{dismiss();done.delete(slug);commit()};box.append(b)
+  }
+  const clear=document.createElement('button');clear.textContent='清空已水满记录';
+  clear.onclick=()=>{const before=[...done];done.clear();commit();notice('已清空水满记录',()=>{before.forEach(s=>done.add(s));commit()})};box.append(clear)
+ }
+ function purchase(batch,b){
+  if(!batch.length)return;
+  for(const x of batch)addCart(x.slug);
+  save();drawCart();const original=b.innerHTML;b.disabled=true;
+  b.innerHTML=icon('check')+(b===bundle?'已加入 '+batch.length+' 套':'已加');
+  const t=setTimeout(()=>{if(b===bundle){flash=null;summary()}else{b.innerHTML=original;b.disabled=false}},1400);
+  if(b===bundle)flash=t
+ }
+ bundle.onclick=()=>purchase(pack,bundle);
+ rank.onchange=()=>{write('rank',rank.value);draw(true)};
+ search.oninput=()=>draw(true);
+ el('Clear').onclick=()=>{search.value='';draw(true);search.focus()};
+ el('Build').onclick=()=>{build=!build;if(build&&!rank.value)notice('请先选择「我的段位」，当前不限段位');draw(true)};
+ function toggle(open){menu.hidden=!open;el('More').setAttribute('aria-expanded',open)}
+ el('More').onclick=()=>toggle(menu.hidden);
+ document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.refresh94'))toggle(false)});
+ window.addEventListener('keydown',e=>{
+  if(root.hidden||dlg.hidden||e.isComposing||document.querySelector('dialog[open]'))return;
+  const edit=e.target.closest('input,textarea,[contenteditable]');
+  if(e.key==='Escape'&&!menu.hidden)toggle(false);
+  else if(e.key==='Escape'&&search.value)el('Clear').click();
+  else if(e.key==='/'&&!edit)search.focus();
+  else if(e.ctrlKey&&e.key.toLowerCase()==='z'&&undo&&(!edit||!search.value))toast.lastElementChild.click();
+  else return;
+  e.preventDefault();e.stopImmediatePropagation()
+ },true);
+ function stop(){job=null;bar.hidden=true;el('Refresh').disabled=el('More').disabled=false}
+ async function refresh(batch){
+  toggle(false);
+  if(!bridge())return notice('实时拉价需桌面客户端，当前展示内置参考价');
+  if(job||!batch.length)return;
+  const token=job={},queue=batch.slice();
+  bar.hidden=false;el('Refresh').disabled=el('More').disabled=true;
+  let n=0,miss=0;
+  function progress(){el('Fetching').textContent=`正在拉取 WFM 实时最低价 ${n} / ${queue.length}`;el('Fetched').style.width=100*n/queue.length+'%'}
+  progress();
+  for(const {slug} of queue){
+   try{
+    const result=await orders(slug,true);
+    if(job!==token)return;
+    const price=Number(result.sell[0]?.platinum);
+    if(Number.isFinite(price)&&price>0){
+     prices[slug]={price,time:result.time};write('prices',prices);
+     if(!books.has(slug)||books.get(slug).topOnly)books.set(slug,{...result,topOnly:true});
+     draw()
+    }
+    else miss++
+   }catch{if(job!==token)return;miss++}
+   n++;progress()
+  }
+  stop();notice('已更新 '+(n-miss)+' 套'+(miss?' · '+miss+' 套暂无报价，保留原价':''))
+ }
+ el('Stop').onclick=stop;el('Refresh').onclick=menu.firstElementChild.onclick=()=>refresh(visible);
+ menu.lastElementChild.onclick=()=>refresh(pending);
+ new MutationObserver(()=>{if(dlg.hidden)stop()}).observe(dlg,{attributes:true,attributeFilter:['hidden']});
+ renderDone();draw();
+ return active=>{toggle(false);if(active)draw();else{stop();dismiss()}}
+})();
 restore(saved);
 /*end810*/
 $('Rows').onclick=e=>{
