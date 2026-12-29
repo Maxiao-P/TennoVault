@@ -3457,7 +3457,7 @@ dependencies = [
 
 [[package]]
 name = "tenno-build-vault"
-version = "9.5.0"
+version = "9.6.0"
 dependencies = [
  "base64 0.23.1",
  "reqwest",
