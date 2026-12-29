@@ -227,13 +227,41 @@ fn check_clipboard_output(stdout: &[u8]) -> Result<(), String> {
     }
 }
 
+fn read_clipboard_png_bytes() -> Result<(tempfile::TempPath, Vec<u8>), String> {
+    let path = temp_png()?;
+    check_clipboard_output(&image_script(script::CLIPBOARD_IMAGE, &path)?)?;
+    let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
+    Ok((path, bytes))
+}
+
+#[tauri::command]
+pub async fn read_clipboard_image_base64() -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let (_path, bytes) = read_clipboard_png_bytes()?;
+        Ok(format!(
+            "data:image/png;base64,{}",
+            BASE64_STANDARD.encode(&bytes)
+        ))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 pub async fn ocr_clipboard_image() -> Reply {
     tauri::async_runtime::spawn_blocking(|| {
-        let path = temp_png()?;
-        check_clipboard_output(&image_script(script::CLIPBOARD_IMAGE, &path)?)?;
-        let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
-        recognize(&path, &bytes)
+        let (path, bytes) = read_clipboard_png_bytes()?;
+        let mut reply = recognize(&path, &bytes)?;
+        if let Some(obj) = reply.as_object_mut() {
+            obj.insert(
+                "imageBase64".into(),
+                Value::String(format!(
+                    "data:image/png;base64,{}",
+                    BASE64_STANDARD.encode(&bytes)
+                )),
+            );
+        }
+        Ok(reply)
     })
     .await
     .map_err(|e| e.to_string())?

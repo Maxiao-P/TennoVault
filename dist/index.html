@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 9.4.0 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 9.4.1 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
 <style id="agendaPalette87">
 #agenda87 button:disabled{opacity:.55;cursor:default}
 #agenda87 :focus-visible,#topbar #btnAgenda87:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -9201,7 +9201,7 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
  #wfmView88 .sky88:has(#wmMrTab94:not([hidden])){padding-top:0}
 }
 #wfmView88 #wmMrTab94{
- height:calc(100vh - 134px);min-height:540px;display:flex;flex-direction:column;gap:10px;padding-bottom:10px;box-sizing:border-box;
+ height:calc(100vh - 134px);min-height:540px;display:flex;flex-direction:column;gap:10px;padding-bottom:4px;box-sizing:border-box;
  color:#16424a;font:13px/1.4 var(--font-sans);font-variant-numeric:tabular-nums;position:relative;
  &[hidden],& [hidden]{display:none!important}
  & *{font-variant-numeric:tabular-nums;letter-spacing:normal}
@@ -9227,7 +9227,7 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
  & #mrBundle94{margin-left:auto;background:#6d4a14;color:white;height:34px;border:none;padding:0 14px}
  & #mrBundle94:enabled:hover{background:#50350d}
  & .mrDock94,& .mrFetchBar94,& .actions94,& .group94,& .find94,& .price94,& .name94,& .title94,& .mrToast94{display:flex;align-items:center;gap:6px}
- & .mrDock94,& .mrLedger94,& .mrDoneDrawer94{background:#fdfcf9;border:1px solid #d2e0df;border-radius:12px}
+ & .mrDock94,& .mrDoneDrawer94{background:#fdfcf9;border:1px solid #d2e0df;border-radius:12px}
  & .mrDock94{height:44px;padding:0 10px;flex:none;gap:10px;white-space:nowrap}
  & .find94{flex:1;max-width:230px;min-width:132px;position:relative}
  & .find94 svg{position:absolute;left:8px;pointer-events:none}
@@ -9253,34 +9253,44 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
  & .mrFetchBar94 button{height:26px}
  & .mrFetchBar94 .track94{background:#cee0df}
  & .mrFetchBar94 i{background:#147775}
- & .mrLedger94{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
- & .mrHead94,& .mrRow94{display:grid;grid-template-columns:46px minmax(0,1fr) 102px 134px 166px 120px 222px;align-items:center;gap:8px;padding:8px 14px}
- & .mrHead94{color:#405e63;font-weight:600;border-bottom:1px solid #cfdfdc}
- & .mrList94{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#95b3b1 transparent;overflow-anchor:none}
- & .mrRow94{height:53px;border-bottom:1px solid #e2ebe8;background:#fff}
- & .mrRow94:hover,& .mrRow94:focus-within{background:#eff7f5}
- & .num94{width:28px;text-align:center;color:#49666d}
- & .podium94{background:#faf1db;color:#6d4a14;border:1px solid #ead7ab;border-radius:7px;font-weight:700}
- & .name94{gap:11px;min-width:0}
- & .wmArt{width:34px;height:34px;object-fit:contain;flex:none}
- & .name94>div,& .title94 b,& .title94+div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+ & .mrLedger94{flex:1;min-height:0;background:transparent;border:none;border-radius:0}
+ & .mrList94{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#63888a transparent;overflow-anchor:none;scroll-padding:5px}
+ & .mrList94:focus-visible{outline-offset:-2px}
+ & .no94{grid-column:1/-1}
+ & .mrRow94{box-sizing:border-box;height:var(--cardHeight94,87px);background:#fff;border:1px solid #d5e3e1;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;white-space:nowrap;--digits94:Consolas,"Microsoft YaHei UI",monospace}
+ & .mrRow94:hover,& .mrRow94:focus-within{background:#f6fbfa;border-color:#8cb1b1}
+ & .top94,& .foot94,& .source94,& .params94{display:flex;align-items:center;gap:6px;min-width:0}
+ /* Share vertical padding with the artwork and button hit areas. */
+ & .top94{margin-top:-5px;height:38px;flex:none}
+ & .name94{gap:9px;min-width:0;flex:1}
+ & .num94{flex:none;width:26px;text-align:center;color:#49666d;font:600 12px/21px var(--digits94)}
+ & .podium94{background:#faf1db;color:#6d4a14;border:1px solid #ead7ab;border-radius:7px}
+ & .wmArt{width:38px;height:38px;object-fit:contain;flex:none}
+ & .name94>div{min-width:0;flex:1}
+ & .title94 b,& .source94>small{min-width:0;overflow:hidden;text-overflow:ellipsis}
  & .title94 b{font-size:14px}
- & .title94+div{font-size:12px;color:#506970}
- & .tag94,& .rank94{display:inline-block;color:#405b64;background:#edf2f3;border-radius:5px;padding:1px 5px;font-size:11px;white-space:nowrap}
- & .rank94{padding:2px 9px;border-radius:16px;font-size:12px}
- & .locked94{background:#faeae4;color:#923c28}
+ & .tag94{flex:none;color:#405b64;background:#edf2f3;border-radius:5px;padding:1px 5px;font-size:11px}
+ & .params94{gap:4px;font:12px/16px var(--digits94);color:#415f67;margin-top:2px}
+ & .params94 b{color:#16424a}
+ & .params94 .gold94{color:#805517}
+ & .locked94{color:#993b26;font-weight:700}
  & .live94{background:#e0f3ed;color:#125c50}
- & .gold94{background:#faf0d9;color:#6d4a14}
- & .price94 strong{font-size:18px;min-width:52px;text-align:right;color:#105761}
- & .price94{justify-content:end}
- & .actions94{justify-content:end;gap:9px}
+ & .price94{flex:none;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;font:700 11.5px/16px var(--digits94);color:#44636b}
+ & .price94>div{display:flex;align-items:center;gap:4px}
+ & .price94 strong{font-size:18px;line-height:20px;color:#105761}
+ & .deal94{background:#dcf4ef;color:#08605b;padding:0 6px;border-radius:10px}
+ & .foot94{border-top:1px solid #eef4f3;padding-top:6px;justify-content:space-between;margin-bottom:-6px}
+ & .source94{gap:5px;overflow:hidden;font-size:12px;color:#4c666e}
+ & .source94>small{font-size:11.5px;color:#4c666e}
+ & .source94>small.long94{font-size:12px}
+ & .actions94{flex:none;gap:6px}
+ & .actions94 button{height:26px;padding:0 8px;font-size:12px}
+ & .actions94 button:focus-visible{outline-offset:1px}
  & .actions94 button:first-child{background:#e7f3f1;border-color:#cee4e1;color:#105761}
  & .actions94 button:first-child:hover{background:#d3ebe7}
- & .actions94 button:last-child{width:28px;height:28px;border-radius:50%;padding:0;border-color:#91adad}
+ & .actions94 button:last-child{width:26px;border-radius:50%;padding:0;border-color:#91adad}
  & .actions94 button:last-child:hover{background:#16424a;color:white}
- & :is(.mrHead94,.mrRow94)>:nth-child(n+4){text-align:right}
- & :is(.mrHead94,.mrRow94)>:nth-child(3){text-align:center}
- & .mrHead94>:last-child{text-align:center}
  & .mrDoneDrawer94{flex:none;margin:0;max-height:190px;overflow:auto;scrollbar-width:thin}
  & .mrDoneDrawer94 summary{cursor:pointer;padding:9px 18px;font-weight:600}
  & summary:focus-visible{outline-offset:-3px}
@@ -9295,9 +9305,19 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
   & .group94 button{padding:0 7px}
   & .mrSummary94>div{gap:10px;padding:0 14px}
   & .stat94{gap:8px}
-  & .mrRow94{height:54px;padding-block:7px}
+
   & .mrSummary94 #mrBundle94{font-size:12px;padding:0 10px}
  }
+}
+
+@media (min-width:1360px){
+ #wfmView88 #wmMrTab94{--cardHeight94:88px}
+ #wfmView88 #wmMrTab94 .mrList94{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1840px){
+ #wfmView88 .sky88:has(#wmMrTab94:not([hidden])){max-width:1720px}
+ #wfmView88 #wmMrTab94{--cardHeight94:86px}
+ #wfmView88 #wmMrTab94 .mrList94{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -10465,7 +10485,6 @@ body:not([data-view=home],[data-view=vault][data-vault-layout=archive]) #topbar 
  </div>
  <div class="mrFetchBar94" hidden><span id="mrFetching94" role="status"></span><div class="track94"><i id="mrFetched94"></i></div><button id="mrStop94">停止</button></div>
  <div class="mrLedger94">
-  <div class="mrHead94"><span>#</span><span>Prime 套装</span><span>段位</span><span>段位经验</span><span>最低卖价</span><span>每千经验</span><span>操作</span></div>
   <div class="mrList94" tabindex="0" aria-label="冲段榜单"></div>
  </div>
  <details class="mrDoneDrawer94"><summary></summary><div id="mrDone94"></div></details>
@@ -20222,7 +20241,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "9.4.0";
+const TV_APP_VERSION_86 = "9.4.1";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
@@ -20710,13 +20729,16 @@ function inventoryItem911(text){
  }
  return tied?null:best;
 }
+/*TV941-OCR-QUEUE-START*/
 function matchOcrLinesToWfm87(lines,width,height){
  const labels=[],badges=[],cells=[];
  const box=(text,x,y,w,h)=>({text,x,y,w,h,cx:x+w/2,cy:y+h/2,bottom:y+h});
+ const heights=(Array.isArray(lines)?lines:[]).map(l=>Number(l?.h)||0).filter(h=>h>4).sort((a,b)=>a-b);
+ const lh=Math.max(16,Math.min(120,heights.length?heights[Math.floor(heights.length/2)]:44));
  function ingest({text,x,y,w,h}){
   text=String(text||'').trim();
   const primes=[...text.matchAll(/prime/ig)];
-  if(w>340&&primes.length>=2){
+  if(w>lh*6.8&&primes.length>=2){
    const start=primes[0].index+5,mid=text.slice(start,primes[1].index);
    const cut=mid.match(/[·，,、•]/)||mid.match(/(?:机体|头部神经光元|系统)(?:\s*蓝图)?|蓝图|枪[机托管]|握柄|刀刃|外壳|弓弦|连接器|blueprint|stock|receiver|barrel|handle|blade/i)||mid.match(/\S\s+(?=\S)/);
    if(cut){
@@ -20727,18 +20749,19 @@ function matchOcrLinesToWfm87(lines,width,height){
    }
   }
   // NFKC turns circled checkmarks into digits. Parse before normalization.
-  const badge=text.match(/^(?:[①②③④⑤⑥⑦⑧⑨@◎○◯oO✓✔xX×])?\s*(\d{1,2})$/);
+  const badge=text.match(/^(?:[①②③④⑤⑥⑦⑧⑨@◎○◯oOQDVC√✔✓xX×])?\s*(\d{1,2})$/);
   const b=box(text,x,y,w,h);
   if(badge){
-   if(w<120&&h<70&&+badge[1]>=2)badges.push({...b,qty:+badge[1]});
+   if(w<lh*3.2&&h<lh*1.8&&+badge[1]>=2)badges.push({...b,qty:+badge[1]});
    return;
   }
+  if(/^[①②③④⑤⑥⑦⑧⑨@◎○◯oOQDVC√✔✓×]$/.test(text)&&w<lh*2.4&&h<lh*1.6)return;
   const s=clean(text);
   if(!s||/^\d+$/.test(s)||/^(仓库|现金|杜卡德|搜索|排序|出售|全部|物品栏|库存|已拥有|确认|取消|选择|退出|返回|筛选|名称|数量|价格|inventory|sell|search|sort|all|credits|ducats)(?:\d+)?$/.test(s))return;
   if(s.length===1&&!/^[托机管图壳刃柄弦身套链枪]$/.test(s))return;
   labels.push(b);
  }
- lines.forEach(ingest);
+ (Array.isArray(lines)?lines:[]).forEach(ingest);
  function join(a,b){
   const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
   return box(a.text+b.text,x,y,Math.max(a.x+a.w,b.x+b.w)-x,Math.max(a.bottom,b.bottom)-y);
@@ -20747,7 +20770,7 @@ function matchOcrLinesToWfm87(lines,width,height){
  for(const b of labels.sort((a,b)=>a.x-b.x)){
   const i=rows.findIndex(a=>{
    const gap=b.x-a.x-a.w;
-   return Math.abs(a.cy-b.cy)<24&&gap>=-12&&gap<45&&Math.min(a.w,b.w)<125&&
+   return Math.abs(a.cy-b.cy)<lh*0.62&&gap>=-lh*0.45&&gap<lh*1.25&&Math.min(a.w,b.w)<lh*3.5&&
     !(/prime/i.test(a.text)&&/prime/i.test(b.text));
   });
   if(i<0)rows.push(b);else rows[i]=join(rows[i],b);
@@ -20756,21 +20779,21 @@ function matchOcrLinesToWfm87(lines,width,height){
   let index=-1,nearest=Infinity;
   cells.forEach((a,i)=>{
    const gap=b.y-a.bottom,dx=Math.abs(a.cx-b.cx);
-   // Tall OCR boxes can overlap by 17px on neuroptics labels.
-   if(dx>=125||gap>52||gap< -12&&!(dx<35&&gap>=-20)||/prime/i.test(a.text)&&/prime/i.test(b.text))return;
+   // Scale-invariant vertical merge: handles overlapping 2-line boxes (e.g. -21px on 2K screenshots).
+   if(dx>=lh*3.2||gap>lh*1.25||(gap<-lh*0.30&&!(dx<lh*1.2&&gap>=-lh*0.60))||(/prime/i.test(a.text)&&/prime/i.test(b.text)))return;
    if(dx+Math.abs(gap)<nearest){index=i;nearest=dx+Math.abs(gap)}
   });
   if(index<0)cells.push(b);else cells[index]=join(cells[index],b);
  }
  const hits=[];
- for(const {text,x,y,cx} of cells){
+ for(const {text,x,y,w,h,cx,bottom} of cells){
   const item=inventoryItem911(text);
-  if(item)hits.push({...item,text,x,y,cx,qty:1});
+  if(item)hits.push({...item,text,x,y,w,h,cx,bottom,qty:1});
  }
  const pairs=[];
  for(const b of badges)for(const hit of hits){
   const dx=hit.cx-b.cx,dy=hit.y-b.y;
-  if(dx>=-30&&dx<=230&&dy>=80&&dy<=320)pairs.push({b,hit,cost:Math.hypot(dx,dy)});
+  if(dx>=-lh*0.8&&dx<=lh*5.5&&dy>=lh*1.6&&dy<=lh*7.8)pairs.push({b,hit,cost:Math.hypot(dx,dy)});
  }
  const used=new Set();
  for(const {b,hit} of pairs.sort((a,b)=>a.cost-b.cost)){
@@ -20780,6 +20803,7 @@ function matchOcrLinesToWfm87(lines,width,height){
  return hits;
 }
 window.matchOcrLinesToWfm87=matchOcrLinesToWfm87;
+/*TV941-OCR-QUEUE-END*/
 
 const key='tenno_build_vault_v8_7_wfm';
 let saved={};
@@ -21504,11 +21528,17 @@ const mr94=(()=>{
   if(!x.node){
    const r=x.node=document.createElement('div');r.className='mrRow94';r.dataset.slug=slug;
    const zh=escape(i.zh.replace(/\s*一套$/,'')),en=escape(i.en);
-   r.innerHTML=`<span></span><div class="name94">${art(i)}<div><div class="title94"><b title="${zh}">${zh}</b><span class="tag94">${labels[cat]}</span>${vaulted?'':'<span class="tag94 live94">常驻</span>'}</div><div title="${en}">${en}</div></div></div>
-   <div><span></span></div><div>${xp===9000?'<span class="tag94 gold94">含伴武</span> ':''}${fmt(xp)}</div>
-   <div class="price94"><strong></strong>${coin}<span></span></div><div></div>
-   <div class="actions94"><button>买这套 ${icon('buy')}</button><button>${icon('plus')}采购</button><button title="标记已水满，移入底部已水满抽屉" aria-label="标记 ${zh} 已水满">${icon('circle')}</button></div>`;
-   const [buy,add,mark]=r.lastElementChild.children;
+   r.innerHTML=`<div class="top94">
+    <div class="name94"><span class="num94"></span>${art(i)}<div>
+     <div class="title94"><b title="${zh}">${zh}</b><span class="tag94">${labels[cat]}</span></div>
+     <div class="params94"><span class="rank94"></span> · <b class="${xp===9000?'gold94':''}">${fmt(xp)} 经验${xp===9000?'·含伴武':''}</b>${vaulted?'':' · <span class="tag94 live94">常驻</span>'}</div>
+    </div></div>
+    <div class="price94"><div><strong></strong>${coin}</div><span class="unit94"></span></div>
+   </div>
+   <div class="foot94"><div class="source94"><small lang="en" class="${i.en.length>=22?'long94':''}" title="${en}">${en}</small><span class="tag94"></span></div>
+   <div class="actions94"><button>买这套 ${icon('buy')}</button><button>${icon('plus')}采购</button><button title="标记已水满，移入底部已水满抽屉" aria-label="标记 ${zh} 已水满">${icon('circle')}</button></div></div>`;
+   x.fields={num:r.querySelector('.num94'),rank:r.querySelector('.rank94'),price:r.querySelector('.price94 strong'),badge:r.querySelector('.source94 .tag94'),unit:r.querySelector('.unit94')};
+   const [buy,add,mark]=r.querySelector('.actions94').children;
    buy.onclick=async()=>{
     stop();collapsed=false;side='sell';filters={};
     await selectItem(slug);
@@ -21526,19 +21556,19 @@ const mr94=(()=>{
     done.add(slug);commit();notice(i.zh+' 已水满',()=>{done.delete(slug);commit()})
    }
   }
-  const c=x.node.children;
+  const c=x.fields;
   if(x.index!==j||x.sort!==sort){
-   c[0].textContent=String(j+1).padStart(2,'0');c[0].className='num94'+((sort==='value'||sort==='price')&&j<3?' podium94':'');x.index=j;x.sort=sort
+   c.num.textContent=String(j+1).padStart(2,'0');c.num.className='num94'+((sort==='value'||sort==='price')&&j<3?' podium94':'');x.index=j;x.sort=sort
   }
   if(x.locked!==locked){
-   c[2].firstChild.className='rank94'+(locked?' locked94':'');c[2].firstChild.textContent=(locked?'需 ':'')+'MR '+mr;x.locked=locked
+   c.rank.className='rank94'+(locked?' locked94':'');c.rank.textContent=(locked?'需 ':'')+'MR '+mr;x.locked=locked
   }
   const stamp=live?prices[slug].time:0;
   if(x.stamp!==stamp||x.shown!==price){
-   c[4].firstChild.textContent=price+' p';const badge=c[4].lastChild;
+   c.price.textContent=price+' p';const badge=c.badge;
    badge.className='tag94'+(live?' live94':'');badge.textContent=live?'实时':'参考';
    badge.title=live?new Date(stamp).toLocaleString():'参考快照 '+MR_PRIME_SETS_94.snapshotDate;
-   c[5].textContent=unit.toFixed(1)+' p/1k';x.stamp=stamp;x.shown=price
+   c.unit.classList.toggle('deal94',unit<=3.5);c.unit.textContent=unit.toFixed(1)+' p/1k';x.stamp=stamp;x.shown=price
   }
   return x.node
  }
@@ -21561,7 +21591,7 @@ const mr94=(()=>{
   nodes.forEach((r,j)=>{if(list.children[j]!==r)list.insertBefore(r,list.children[j]||null)});
   if(!nodes.length)list.innerHTML='<div class="no94">'+(pending.length?'没有匹配的套装，请调整搜索或筛选条件':'全部套装已水满，可在下方恢复记录')+'</div>';
   if(reset)list.scrollTop=0;
-  find('.mrHead94').style.paddingRight=14+list.offsetWidth-list.clientWidth+'px'
+
  }
  function commit(){
   write('mastered',[...done]);draw();renderDone()
@@ -21769,39 +21799,297 @@ $('Pin').onclick=async()=>{
   $('Pin').setAttribute('aria-pressed',!!pinned);$('Pin').innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4zM12 14v7"/></svg> '+(pinned?'已置顶':'置顶');
  }catch{status('置顶失败')}
 };
-async function png(file){
- const img=await createImageBitmap(file),canvas=document.createElement('canvas');
- canvas.width=img.width;canvas.height=img.height;
- canvas.getContext('2d').drawImage(img,0,0);img.close();
+/*TV941-PASTE-QUEUE-START*/
+function median941(arr){
+ if(!arr.length)return 0;
+ const s=[...arr].sort((a,b)=>a-b),m=Math.floor(s.length/2);
+ return s.length%2?s[m]:(s[m-1]+s[m])/2;
+}
+async function bitmapFromInput941(src){
+ if(src instanceof Blob)return createImageBitmap(src);
+ if(typeof src==='string'&&src){
+  const url=src.startsWith('data:')?src:'data:image/png;base64,'+src;
+  const blob=await (await fetch(url)).blob();
+  return createImageBitmap(blob);
+ }
+ return null;
+}
+function bitmapToPngBase64_941(bitmap){
+ const canvas=document.createElement('canvas');
+ canvas.width=bitmap.width;canvas.height=bitmap.height;
+ canvas.getContext('2d').drawImage(bitmap,0,0);
  return canvas.toDataURL('image/png').split(',')[1];
 }
+function extractDigitCanvas941(srcCanvas,hit,tileW,tileH,W,H){
+ const fx0=Math.round(hit._cx-0.50*tileW),fx1=Math.round(hit._cx-0.05*tileW);
+ const fy0=Math.round(hit._rb-0.97*tileH),fy1=Math.round(hit._rb-0.67*tileH);
+ const cw=fx1-fx0,ch=fy1-fy0;
+ if(cw<20||ch<16)return null;
+ const sx0=Math.max(0,fx0),sy0=Math.max(0,fy0),sx1=Math.min(W,fx1),sy1=Math.min(H,fy1);
+ if(sx1<=sx0||sy1<=sy0)return null;
+ const c=document.createElement('canvas');
+ c.width=cw;c.height=ch;
+ const ctx=c.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='rgb(20,30,42)';
+ ctx.fillRect(0,0,cw,ch);
+ ctx.drawImage(srcCanvas,sx0,sy0,sx1-sx0,sy1-sy0,sx0-fx0,sy0-fy0,sx1-sx0,sy1-sy0);
+ const imgData=ctx.getImageData(0,0,cw,ch).data;
+ const n=cw*ch,luma=new Float32Array(n),sorted=new Float32Array(n);
+ for(let i=0;i<n;i++){
+  const o=i*4,l=0.299*imgData[o]+0.587*imgData[o+1]+0.114*imgData[o+2];
+  luma[i]=l;sorted[i]=l;
+ }
+ sorted.sort();
+ const bg=sorted[Math.floor(n*0.35)],thr=Math.max(115,bg+75);
+ const mask=new Uint8Array(n),vis=new Uint8Array(n),stack=new Int32Array(n);
+ for(let i=0;i<n;i++)if(luma[i]>=thr)mask[i]=1;
+ const minArea=Math.max(12,Math.round(n*0.0014));
+ const comps=[];
+ for(let i=0;i<n;i++){
+  if(!mask[i]||vis[i])continue;
+  let sp=0;stack[sp++]=i;vis[i]=1;
+  let x0=cw,x1=0,y0=ch,y1=0,area=0;
+  while(sp>0){
+   const cur=stack[--sp],cy=Math.floor(cur/cw),cx=cur-cy*cw;
+   area++;
+   if(cx<x0)x0=cx;if(cx>x1)x1=cx;if(cy<y0)y0=cy;if(cy>y1)y1=cy;
+   if(cx>0&&mask[cur-1]&&!vis[cur-1]){vis[cur-1]=1;stack[sp++]=cur-1}
+   if(cx+1<cw&&mask[cur+1]&&!vis[cur+1]){vis[cur+1]=1;stack[sp++]=cur+1}
+   if(cy>0&&mask[cur-cw]&&!vis[cur-cw]){vis[cur-cw]=1;stack[sp++]=cur-cw}
+   if(cy+1<ch&&mask[cur+cw]&&!vis[cur+cw]){vis[cur+cw]=1;stack[sp++]=cur+cw}
+  }
+  const bw=x1-x0+1,bh=y1-y0+1;
+  if(area<minArea||bh<ch*0.20||bh>ch*0.78)continue;
+  if(y1>=ch-2&&x0>cw*0.45)continue;
+  comps.push({x0,y0,x1,y1,w:bw,h:bh,area,cy:(y0+y1)/2});
+ }
+ comps.sort((a,b)=>b.w*b.h-a.w*a.h);
+ const merged=[];
+ for(const comp of comps){
+  if(merged.some(m=>comp.x0>=m.x0-3&&comp.x1<=m.x1+3&&comp.y0>=m.y0-3&&comp.y1<=m.y1+3))continue;
+  merged.push(comp);
+ }
+ merged.sort((a,b)=>a.x0-b.x0);
+ let digits=null;
+ for(let i=0;i<merged.length;i++){
+  const m=merged[i],aspect=m.w/m.h;
+  if(m.x0<cw*0.45&&aspect>=0.72&&aspect<=1.35&&m.h>=ch*0.24&&m.h<=ch*0.68){
+   const cand=[];let curR=m.x1;
+   for(let j=i+1;j<merged.length;j++){
+    const nxt=merged[j],gap=nxt.x0-curR;
+    if(gap<-2||gap>m.h*0.9)continue;
+    if(Math.abs(nxt.cy-m.cy)>m.h*0.30)continue;
+    if(nxt.h<m.h*0.55||nxt.h>m.h*1.15||nxt.w>m.h*0.95)continue;
+    cand.push(nxt);curR=nxt.x1;
+    if(cand.length===2)break;
+   }
+   if(cand.length){digits=cand;break}
+  }
+ }
+ if(!digits)return null;
+ const dx0=Math.max(0,Math.min(...digits.map(d=>d.x0))-4);
+ const dy0=Math.max(0,Math.min(...digits.map(d=>d.y0))-4);
+ const dx1=Math.min(cw,Math.max(...digits.map(d=>d.x1))+5);
+ const dy1=Math.min(ch,Math.max(...digits.map(d=>d.y1))+5);
+ const dw=dx1-dx0,dh=dy1-dy0;
+ if(dw<4||dh<6)return null;
+ const out=document.createElement('canvas');
+ out.width=dw;out.height=dh;
+ const octx=out.getContext('2d'),od=octx.createImageData(dw,dh),dpx=od.data;
+ const denom=Math.max(40,(thr+40)-(bg+25));
+ for(let y=0;y<dh;y++){
+  for(let x=0;x<dw;x++){
+   const l=luma[(dy0+y)*cw+(dx0+x)];
+   const t=Math.max(0,Math.min(1,(l-(bg+25))/denom));
+   const v=Math.round((1-t)*255),p=(y*dw+x)*4;
+   dpx[p]=v;dpx[p+1]=v;dpx[p+2]=v;dpx[p+3]=255;
+  }
+ }
+ octx.putImageData(od,0,0);
+ return out;
+}
+async function refineBadgeQuantities941(bitmap,hits,ocrW,ocrH){
+ if(!bitmap||!hits.length||!bridge())return hits;
+ try{
+  const W=bitmap.width,H=bitmap.height;
+  const sx=ocrW>0?W/ocrW:1,sy=ocrH>0?H/ocrH:1;
+  const srcCanvas=document.createElement('canvas');
+  srcCanvas.width=W;srcCanvas.height=H;
+  srcCanvas.getContext('2d').drawImage(bitmap,0,0);
+  const items941=hits.map(h=>({
+   hit:h,
+   _cx:(Number(h.cx)||0)*sx,
+   _w:Math.max(40,(Number(h.w)||180)*sx),
+   _bottom:(Number(h.bottom)||((Number(h.y)||0)+(Number(h.h)||44)))*sy
+  }));
+  const rowTol=Math.max(45,H*0.08),rowGroups=[];
+  for(const it of [...items941].sort((a,b)=>a._bottom-b._bottom)){
+   const last=rowGroups[rowGroups.length-1];
+   if(last&&Math.abs(it._bottom-last[0]._bottom)<rowTol)last.push(it);
+   else rowGroups.push([it]);
+  }
+  const dxs=[],dys=[];
+  const minStepX=Math.max(90,W*0.06),minStepY=Math.max(100,H*0.10);
+  for(const rg of rowGroups){
+   const xs=rg.map(z=>z._cx).sort((a,b)=>a-b);
+   for(let i=1;i<xs.length;i++)if(xs[i]-xs[i-1]>minStepX)dxs.push(xs[i]-xs[i-1]);
+   const rb=Math.max(...rg.map(z=>z._bottom));
+   rg.forEach(z=>{z._rb=rb});
+  }
+  const rowYs=rowGroups.map(rg=>median941(rg.map(z=>z._bottom)));
+  for(let i=1;i<rowYs.length;i++)if(rowYs[i]-rowYs[i-1]>minStepY)dys.push(rowYs[i]-rowYs[i-1]);
+  let tileW=Math.min(W,Math.max(...items941.map(z=>z._w))*1.4);
+  if(dxs.length){const mn=Math.min(...dxs);tileW=median941(dxs.filter(d=>d<mn*1.35))}
+  let tileH=items941.length>1?tileW*1.02:H;
+  if(dys.length){const mn=Math.min(...dys);tileH=median941(dys.filter(d=>d<mn*1.35))}
+  const cands=[];
+  for(const it of items941){
+   const dc=extractDigitCanvas941(srcCanvas,it,tileW,tileH,W,H);
+   if(dc)cands.push({hit:it.hit,dc});
+  }
+  if(!cands.length)return hits;
+  const rowH=64,sheet=document.createElement('canvas');
+  sheet.width=360;sheet.height=cands.length*rowH+40;
+  const sctx=sheet.getContext('2d');
+  sctx.fillStyle='#ffffff';sctx.fillRect(0,0,sheet.width,sheet.height);
+  sctx.fillStyle='#0a0a0a';sctx.font='700 38px Arial, sans-serif';sctx.textBaseline='top';
+  cands.forEach(({dc},idx)=>{
+   const y=20+idx*rowH,tag=`R${String(idx).padStart(2,'0')}x`;
+   sctx.fillText(tag,24,y+10);
+   const tw=sctx.measureText(tag).width;
+   const dw=Math.max(12,Math.round(dc.width*(42/dc.height)));
+   sctx.drawImage(dc,0,0,dc.width,dc.height,Math.round(24+tw+4),y+10,dw,42);
+  });
+  const sheetB64=sheet.toDataURL('image/png').split(',')[1];
+  const res=await invokeTauri87('ocr_image_base64',{base64Png:sheetB64});
+  if(Array.isArray(res?.lines)){
+   for(const ln of res.lines){
+    const raw=String(ln?.text||'').trim();
+    const m=raw.match(/^R([0-9Oo]{2})[xX×]\s*(\d{1,2})$/);
+    if(!m)continue;
+    const idx=Number(m[1].replace(/[Oo]/g,'0')),qty=Number(m[2]);
+    if(idx>=0&&idx<cands.length&&qty>=2&&qty<=99)cands[idx].hit.qty=qty;
+   }
+  }
+ }catch{}
+ return hits;
+}
+
+const ocrQueue941=[];
+let ocrRunning941=false,ocrBatchPages941=0,ocrBatchHits941=0,ocrBatchMulti941=0;
+let ocrBatchAdded941=new Set();
+
+async function drainOcrQueue941(){
+ if(ocrRunning941)return;
+ const zone=$('Drop92');
+ ocrRunning941=true;busy=true;
+ ocrBatchPages941=0;ocrBatchHits941=0;ocrBatchMulti941=0;ocrBatchAdded941=new Set();
+ zone.setAttribute('aria-busy','true');
+ let lastErr=null;
+ try{
+  while(ocrQueue941.length){
+   const job=ocrQueue941.shift();
+   const rem=ocrQueue941.length;
+   status(rem?`PP-OCRv4 正在识别（后续待处理 ${rem} 张）…`:'PP-OCRv4 正在识别整页…');
+   let bitmap=null;
+   try{
+    let data=null;
+    if(job.clipboardDirect){
+     data=await invokeTauri87('ocr_clipboard_image',{});
+     if(data?.imageBase64)bitmap=await bitmapFromInput941(data.imageBase64);
+    }else{
+     bitmap=await bitmapFromInput941(job.src);
+     if(!bitmap)throw Error('无法解析图片数据');
+     data=await invokeTauri87('ocr_image_base64',{base64Png:bitmapToPngBase64_941(bitmap)});
+    }
+    if(!Array.isArray(data?.lines)||(!data.lines.length&&(data.message||data.error))){
+     throw Error(data?.message||data?.error||(typeof data==='string'&&data)||'剪贴板中没有图片，请先截图');
+    }
+    const hits=matchOcrLinesToWfm87(data.lines,data.width,data.height);
+    if(hits.length&&bitmap){
+     await refineBadgeQuantities941(bitmap,hits,data.width,data.height);
+    }
+    if(hits.length){
+     expire921();
+     if(job.replaceAllowed)clearBill();
+     const added=new Set(hits.map(h=>add(h.slug,h.qty,h.confidence)));
+     added.forEach(slug=>ocrBatchAdded941.add(slug));
+     ocrBatchPages941++;
+     ocrBatchHits941+=hits.length;
+     ocrBatchMulti941+=hits.filter(h=>h.qty>1).length;
+     render();
+     refresh([...added]);
+     if(ocrQueue941.length){
+      status(`已识别 ${ocrBatchPages941} 页（${ocrBatchHits941} 格）· 继续处理剩余 ${ocrQueue941.length} 张…`);
+     }
+    }else if(!ocrBatchPages941&&!ocrQueue941.length){
+     status('未识别到物品，保留原账单');
+    }
+   }catch(err){
+    lastErr={err,fromClipboard:!!job.fromClipboard};
+   }finally{
+    if(bitmap)try{bitmap.close()}catch{}
+   }
+  }
+  if(ocrBatchPages941){
+   const multiNote=ocrBatchMulti941?`（含 ${ocrBatchMulti941} 格多件）`:'';
+   status(ocrBatchPages941>1
+    ?`连续识别 ${ocrBatchPages941} 页 · 共 ${ocrBatchHits941} 格 · ${ocrBatchAdded941.size} 项${multiNote}`
+    :`识别 ${ocrBatchHits941} 格 · ${ocrBatchAdded941.size} 项${multiNote}`);
+  }else if(lastErr){
+   const msg=String(lastErr.err?.message||lastErr.err);
+   status(lastErr.fromClipboard&&/clipboard|no image|剪贴板|无图|没有图片/i.test(msg)
+    ?'剪贴板中没有可用图片，请先截图再粘贴'
+    :'识别失败 · '+msg);
+  }
+ }finally{
+  ocrRunning941=false;busy=false;zone.removeAttribute('aria-busy');
+ }
+}
+
 async function recognize(files=[null]){
  tab(3);
  const zone=$('Drop92');
  zone.classList.add('pulse92');clearTimeout(zone.timer92);
  zone.timer92=setTimeout(()=>zone.classList.remove('pulse92'),800);
  if(!bridge())return status('粘贴截图或选图识别需桌面客户端');
- if(busy)return status('正在识别，请稍候');
- const replace=mode==='replace',hits=[];
- busy=true;status('PP-OCRv4 正在识别整页…');
-zone.setAttribute('aria-busy','true');
- try{
-  for(const file of files){
-   const data=file?await invokeTauri87('ocr_image_base64',{base64Png:await png(file)}):await invokeTauri87('ocr_clipboard_image',{});
-if(!Array.isArray(data?.lines)||(!data.lines.length&&(data.message||data.error)))throw Error(data?.message||data?.error||(typeof data==='string'&&data)||'剪贴板中没有图片，请先截图');   hits.push(...matchOcrLinesToWfm87(data.lines,data.width,data.height));
+ const freshStart=!ocrRunning941&&ocrQueue941.length===0;
+ const replaceMode=mode==='replace';
+ const list=Array.isArray(files)&&files.length?files:[null];
+ if(list[0]===null){
+  // Snapshot clipboard PNG immediately so rapid consecutive pastes never overwrite each other.
+  let dataUrl=null,fallbackDirect=false;
+  try{
+   dataUrl=await invokeTauri87('read_clipboard_image_base64',{});
+  }catch(err){
+   const msg=String(err?.message||err);
+   if(/unknown command|not found|not allowed/i.test(msg)){
+    fallbackDirect=true;
+   }else{
+    if(!ocrRunning941)status(/clipboard|no image|剪贴板|无图|没有图片/i.test(msg)?'剪贴板中没有可用图片，请先截图再粘贴':'识别失败 · '+msg);
+    return;
+   }
   }
-  if(!hits.length)return status('未识别到物品，保留原账单');
-  expire921();if(replace)clearBill();
-  const added=new Set(hits.map(h=>add(h.slug,h.qty,h.confidence)));
-  render();status(`识别 ${hits.length} 格 · ${added.size} 项`);
-  refresh([...added]);
-
- }catch(err){
- const msg=String(err?.message||err);
- status(files[0]===null&&/clipboard|no image|剪贴板|无图|没有图片/i.test(msg)?'剪贴板中没有可用图片，请先截图再粘贴':'识别失败 · '+msg)
- }finally{busy=false;zone.removeAttribute('aria-busy');}
-
+  if(fallbackDirect){
+   ocrQueue941.push({clipboardDirect:true,fromClipboard:true,replaceAllowed:freshStart&&replaceMode});
+  }else if(dataUrl){
+   ocrQueue941.push({src:dataUrl,fromClipboard:true,replaceAllowed:freshStart&&replaceMode});
+  }else{
+   if(!ocrRunning941)status('剪贴板中没有可用图片，请先截图再粘贴');
+   return;
+  }
+ }else{
+  list.forEach((file,idx)=>{
+   ocrQueue941.push({src:file,fromClipboard:false,replaceAllowed:freshStart&&replaceMode&&idx===0});
+  });
+ }
+ if(ocrRunning941){
+  status(`PP-OCRv4 正在识别（后续已排队 +${ocrQueue941.length} 张）…`);
+ }
+ drainOcrQueue941();
 }
+window.refineBadgeQuantities941=refineBadgeQuantities941;
+/*TV941-PASTE-QUEUE-END*/
 function images(files){
  const valid=Array.from(files).filter(f=>/^image\//.test(f.type));
  if(valid.length){recognize(valid);return true}

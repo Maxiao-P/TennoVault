@@ -66,6 +66,7 @@ pub fn run() {
             wfm_ocr::wfm_fetch_item_detail,
             wfm_ocr::wfm_fetch_items,
             wfm_ocr::ocr_image_base64,
+            wfm_ocr::read_clipboard_image_base64,
             wfm_ocr::ocr_clipboard_image,
             wfm_ocr::ocr_capture_screen,
             wfm_ocr::set_window_pinned,
