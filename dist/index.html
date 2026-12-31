@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 9.6.2 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 9.6.3 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
 <style id="agendaPalette87">
 #agenda87 button:disabled{opacity:.55;cursor:default}
 #agenda87 :focus-visible,#topbar #btnAgenda87:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -20787,7 +20787,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "9.6.2";
+const TV_APP_VERSION_86 = "9.6.3";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
@@ -22445,12 +22445,22 @@ window.tvBuildCost95=(()=>{
  async function refresh(){
   if(job){reset();message='已取消查价';render();return}
   if(!bridge()){message='实价查询需桌面客户端，当前保留参考价。';render();return}
-  const token=job={},list=[...new Set(calculate().rows.filter(x=>x.qty&&!x.locked&&x.slug).map(x=>x.slug))];
+  const activeRows=calculate().rows.filter(x=>x.qty&&!x.locked&&x.slug);
+  const directSlugs=new Set(activeRows.filter(x=>x.buyRank>0).map(x=>x.slug));
+  const token=job={},list=[...new Set(activeRows.map(x=>x.slug))];
   let done=0,failed=0;
   for(const slug of list){
    message='查询卖单 '+done+' / '+list.length;render();
    try{
-    const book=await orders(slug,true);
+    let book;
+    if(directSlugs.has(slug)){
+     if(done)await new Promise(r=>setTimeout(r,350));
+     if(job!==token)return;
+     await fetchBook(slug,true);
+     const b=books.get(slug);
+     if(b)book={...b,time:b.live95||Date.now()};
+    }
+    if(!book)book=await orders(slug,true);
     if(job!==token)return;
     quotes.set(slug,book);
     if(!books.has(slug)||books.get(slug).topOnly)books.set(slug,{...book,topOnly:true});
