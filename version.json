@@ -1,12 +1,11 @@
 {
-  "version": "9.6.1",
-  "tag": "v9.6.1",
+  "version": "9.6.2",
+  "tag": "v9.6.2",
   "date": "2026-12-31",
-  "title": "TennoVault v9.6.1 · 全站升级「卡拉卡塔象牙白玉大理石微金脉」高定极净背景",
+  "title": "TennoVault v9.6.2 · 象牙白玉大理石底纹回调至 1.0x 原图极致轻柔通透质感",
   "releasesUrl": "https://github.com/Maxiao-P/TennoVault/releases",
   "latestReleaseUrl": "https://github.com/Maxiao-P/TennoVault/releases/latest",
   "highlights": [
-    "【全站底纹升级为「象牙白玉大理石微金脉」高定石材画布】彻底替换此前密集的莲花压纹，改用 GPT Astra 原生绘制并精细居中提显的无缝卡拉卡塔白玉云石与极淡香槟金脉（640px 大板尺度、仅 13 KB WebP），在 2560 宽屏上长久浏览极度干净、温润耐看零杂乱",
-    "【完整保留 v9.6.0 全部 6 幅手绘圣殿画作与三段式联动台】继续保持 Baro 3D 星盘圣殿、双衍王境浮岛与拱门、军械库/联动台深青舞台、科研穹顶与祭坛，以及 impeccable 全站 0 告警与集市 5 页 0.0px 零跳变"
+    "【象牙白玉大理石底纹回调为 1.0× 原图轻柔质感】去掉 v9.6.1 的对比度提显，采用 GPT Astra 原生绘制的无拉伸白玉云石微金脉（640px 大板无缝铺展），在 2560 宽屏上呈现美术馆石膏墙般的极致干净、通透与耐看"
   ]
 }
