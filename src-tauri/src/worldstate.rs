@@ -121,7 +121,7 @@ pub async fn worldstate_fetch(
 
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(12))
-        .user_agent("TennoBuildVault/8.8.5")
+        .user_agent(concat!("TennoBuildVault/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|e| e.to_string())?;
     let de = tauri::async_runtime::spawn(fetch(

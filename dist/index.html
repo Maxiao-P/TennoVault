@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="theme-color" content="#f2f2ee" />
-<title>TENNO VAULT 9.7.1 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
+<title>TENNO VAULT 9.7.2 · 天诺军械典藏 | @马小屁 × Gemini Neon</title>
 <style id="agendaPalette87">
 #agenda87 button:disabled{opacity:.55;cursor:default}
 #agenda87 :focus-visible,#topbar #btnAgenda87:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -7483,6 +7483,13 @@ button.read82[data-info82]:focus-visible{outline:2px solid #bc8935;outline-offse
 </style>
 <style id="v86MultiConfigStyles">
 /* ===================== v8.6 ARSENAL MULTI-CONFIG TABS (CONFIG A / B / C / +) ===================== */
+#topbar #jumpBtn972{display:inline-flex;align-items:center;gap:6px;border:1px solid #c7b78f;background:#fffaf0;color:#624916;border-radius:16px;height:30px;padding:0 10px;font:600 12px var(--font-mono)}
+#topbar #jumpBtn972:is(:hover,:focus-visible){background:#f4e6c4;border-color:#937338}
+@media(max-width:1100px){#jumpBtn972 span{display:none}#topbar #jumpBtn972{padding:0 7px}}
+#wmRows .guard972{display:inline-block;flex:none;color:#754608;background:#fff1cf;border:1px solid #dec28b;border-radius:5px;padding:0 5px;font-size:12px;font-weight:600;line-height:17px;white-space:nowrap;cursor:help}
+#guardCopy972{width:min(440px,90vw)}
+#guardCopy972 p{margin:0 0 14px;line-height:1.6}
+#guardCopy972 button[data-safe]{background:#165e57;color:white;border-color:#165e57}
 #jump971{width:min(600px,92vw)}
 #jump971 input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #81979f;border-radius:5px;font:inherit;color:#183847;background:#fff}
 #jump971 input:focus{outline:2px solid #91651f;outline-offset:1px}
@@ -10695,6 +10702,7 @@ body,#appShell,#mainStage,#loadoutDeckView.soloDeck,#homeView,#agendaView88,#eda
  </div>
 
  <div class="top-actions">
+<button type="button" id="jumpBtn972" aria-label="快速跳转 Ctrl K" aria-keyshortcuts="Control+k" title="快速跳转 (Ctrl+K)"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5 5"/></svg><span>Ctrl K</span></button>
 <button id="more" title="工具与更新菜单" aria-label="工具与更新菜单" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h9"/><circle cx="18.5" cy="19" r="2.5"/></svg><span class="more-upd-dot86" id="moreUpdDot86" hidden aria-hidden="true"></span></button><div id="tools" hidden><button id="imp">导入配卡与收藏</button><button id="btnImportShareCode87">粘贴分享码导入</button>
  <button type="button" class="tool-btn tool-btn-art" id="btnToggleArt" aria-pressed="true" title="切换真图模式与线框模式">
  <span class="tool-btn-dot" aria-hidden="true"></span>
@@ -10831,7 +10839,7 @@ body,#appShell,#mainStage,#loadoutDeckView.soloDeck,#homeView,#agendaView88,#eda
 <div class="wmDock921">
 <button data-paste92>＋ 贴图 <kbd>Ctrl+V</kbd></button><button data-file92><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V5h7l3 3h9v11zM3 12h17"/></svg> 选图</button>
 <div class="find921"><input id="wmBillFilter92" aria-label="搜索账单" placeholder="/ 搜索账单"><button id="wmReset92" aria-label="清空搜索" hidden>×</button></div>
-<div id="wmQuickFilter92"><button>全部</button><button>≥15p</button><button title="币/p ≥ 15">高拆币</button><button>多件 ×2+</button><button hidden>待核对</button></div>
+<div id="wmQuickFilter92"><button>全部</button><button>≥15p</button><button title="币/p ≥ 15">高拆币</button><button>多件 ×2+</button><button hidden>待核对</button><button title="只看尚未水满的 Prime 套装部件">仅看段位需留</button></div>
 <button data-rules aria-expanded="false"></button>
 <div id="wmView"><button data-view="board">双栏</button><button data-view="table">表格</button></div>
 <button id="wmGroupToggle92" aria-pressed="false">系列聚合</button>
@@ -20884,7 +20892,7 @@ function deleteActiveConfig86(buildId, btnEl) {
 
 
 /* ===================== v8.6 GITHUB / JSDELIVR UPDATE CHECKER ===================== */
-const TV_APP_VERSION_86 = "9.7.1";
+const TV_APP_VERSION_86 = "9.7.2";
 const TV_GITHUB_REPO_86 = "Maxiao-P/TennoVault";
 const TV_RELEASES_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}/releases`;
 const TV_REPO_URL_86 = `https://github.com/${TV_GITHUB_REPO_86}`;
@@ -21517,7 +21525,7 @@ if(r.done)continue;
  const low=$('Low').value,rate=$('Ratio').value;
  for(const b of dlg.querySelectorAll('[data-rules]'))b.textContent=b.closest('.wmDock921')?`规则 ≤${low}p·≥${rate} ▾`:`${+low===4&&+rate===10?'默认':''}分流：卖价 ≤ ${low}p 或 ≥ ${rate} 币/p · 修改 ▾`;
  const review=[...rows.values()].some(needsReview);
- $('QuickFilter92').lastElementChild.hidden=!review;
+ $('QuickFilter92').children[4].hidden=!review;
  if(!review&&quick92===4)quick92=0;
  if(empty){quick92=0;$('BillFilter92').value='';drawer92=''}
  $('Reset92').hidden=!$('BillFilter92').value;
@@ -21537,6 +21545,8 @@ function ticket(r,detail){
  const price=`<input type="number" min="1" placeholder="—" value="${r.price??''}" aria-label="${escape(i.zh)} 单价" title="${r.manual?'手动价，刷新时保留':'最低卖价 · 可手填'}">`;
  const coin=renderCurrencyIcon88('ducat')+' '+i.d,plat=renderCurrencyIcon88('platinum');
  const rate=r.price?ratio(r).toFixed(1):'—',conf=r.confidence&&r.confidence<.9?Math.round(r.confidence*100)+'%':'';
+ const set972=needed972(i);
+ const guard972=set972?`<span class="guard972" title="${escape(set972.zh+' · '+set972.en)} 尚未水满，建议保留">段位未水</span>`:'';
  const name=`<div title="${escape(i.zh+' / '+i.en)}"><b>${escape(i.zh)}</b><small>${escape(i.en)}</small>${ps?'<small class="setNote88">'+setNote88+'</small>':''}</div>`;
  const remove='<button data-act="remove" title="移除">×</button>';
  const wrap=(cls,html)=>`<div class="wmRow ${cls} ${k}" data-id="${i.slug}">${html}</div>`;
@@ -21545,12 +21555,12 @@ function ticket(r,detail){
  const verify=conf?button('review','待核对 '+conf,'verify921'):'';
  if(detail){
   const switches=['sell','melt','hold'].map((a,j)=>`<button data-act="${a}" data-suggest="${k===a}" aria-pressed="${r.lock===a}" ${a==='melt'&&!canMelt(i)?'disabled':''}>${'卖拆留'[j]}</button>`).join('');
-  return wrap('detail92',`<div>${art(i)}${name}${verify}</div>${qty}${price}<span>${coin}</span><span>${rate}</span><div class="switch921" title="${r.lock?'已锁定':'自动 · '+names[k]}">${switches}</div><div>${link(i)}↗</a>${remove}${check}</div>`)
+  return wrap('detail92',`<div>${art(i)}${name}${guard972}${verify}</div>${qty}${price}<span>${coin}</span><span>${rate}</span><div class="switch921" title="${r.lock?'已锁定':'自动 · '+names[k]}">${switches}</div><div>${link(i)}↗</a>${remove}${check}</div>`)
  }
  const heat=`<b class="rate92">${coin} · ${rate} 币/p <meter min="0" max="${Math.max(1,+$('Ratio').value)*2}" value="${ratio(r)}"></meter></b>`;
  const move=k==='melt'?button('sell','← 卖白金','wmMove sell'):k==='sell'&&canMelt(i)?button('melt','拆币 →','wmMove melt'):'';
  return wrap(k==='sell'&&r.price*r.qty>=50?'wmTicket premium95':'wmTicket',`${art(i)}
- <div class="line92"><strong title="${escape(i.zh)}">${escape(i.zh)}</strong>${verify}${ps?'<em>套装</em>':''}
+ <div class="line92"><strong title="${escape(i.zh)}">${escape(i.zh)}</strong>${guard972}${verify}${ps?'<em>套装</em>':''}
  ${k==='melt'?heat:'<b>'+(r.price?fmt(r.price*r.qty)+' p':'待定价')+'</b>'}</div>
  <div class="line92">${qty}${price} p <small title="${escape(i.en)}">${escape(i.en)}</small>
  ${move}${r.lock?button('auto','自动'):''}${k==='sell'?button('copy','复制')+link(i)+'WFM↗</a>':''}${k==='hold'?'':button('hold','暂留')}${remove}</div>${check}`);
@@ -21575,7 +21585,7 @@ function render(){
  const sorted=[...rows.values()].sort((a,b)=>sort==='price'?b.price-a.price:sort==='group'?locks.indexOf(decision(a))-locks.indexOf(decision(b)):ratio(b)-ratio(a));
  const visible=sorted.filter(r=>{
   const i=items.get(r.slug);
-  return !r.done&&(!q||(i.zh+' '+i.en).toLowerCase().includes(q))&&[true,r.price>=15,ratio(r)>=15,r.qty>=2,needsReview(r)][quick92]
+  return !r.done&&(!q||(i.zh+' '+i.en).toLowerCase().includes(q))&&[true,r.price>=15,ratio(r)>=15,r.qty>=2,needsReview(r),needed972(i)][quick92]
  });
  function amount(list){
   let p=0,d=0;
@@ -22184,6 +22194,7 @@ const d=details.get(selected);
 });
 
 const MR_PRIME_SETS_94 = {"snapshotDate":"2026-12-29","items":[["bronco_prime_set","secondary",4,3000,0,7,4],["burston_prime_set","primary",12,3000,0,7,4],["braton_prime_set","primary",8,3000,0,8,5],["lex_prime_set","secondary",8,3000,0,8,4],["akbronco_prime_set","secondary",10,3000,0,8,3],["orthos_prime_set","melee",12,3000,1,9,4],["paris_prime_set","primary",8,3000,1,10,5],["fang_prime_set","melee",10,3000,0,10,5],["kompressa_prime_set","secondary",13,3000,0,12,3],["venato_prime_set","melee",14,3000,0,12,4],["sarofang_prime_set","melee",16,3000,0,13,2],["kestrel_prime_set","melee",11,3000,0,14,5],["vadarya_prime_set","primary",15,3000,0,14,5],["athodai_prime_set","secondary",14,3000,0,15,4],["daikyu_prime_set","primary",15,3000,0,15,3],["velox_prime_set","secondary",13,3000,0,15,4],["lavos_prime_set","warframe",0,6000,0,19,2],["alternox_prime_set","primary",13,3000,0,19,4],["epitaph_prime_set","secondary",14,3000,0,19,4],["gyre_prime_set","warframe",0,6000,0,20,3],["perigale_prime_set","primary",14,3000,0,20,4],["masseter_prime_set","melee",14,3000,0,20,3],["yareli_prime_set","warframe",0,6000,0,22,3],["vasto_prime_set","secondary",10,3000,1,22,4],["steflos_prime_set","primary",15,3000,0,23,4],["cobra_and_crane_prime_set","melee",14,3000,0,24,5],["cedo_prime_set","primary",15,3000,0,24,4],["caliban_prime_set","warframe",0,6000,0,25,5],["afentis_prime_set","primary",13,3000,0,25,4],["tatsu_prime_set","melee",14,3000,0,25,3],["trumna_prime_set","primary",15,3000,0,25,4],["sevagoth_prime_set","warframe",0,6000,0,28,4],["zylok_prime_set","secondary",13,3000,0,28,5],["xaku_prime_set","warframe",0,6000,0,29,3],["scindo_prime_set","melee",8,3000,1,29,5],["styanax_prime_set","warframe",0,6000,0,30,1],["voruna_prime_set","warframe",0,6000,0,30,5],["dakra_prime_set","melee",10,3000,1,30,4],["reaper_prime_set","melee",10,3000,1,30,4],["fragor_prime_set","melee",12,3000,1,30,5],["dual_zoren_prime_set","melee",13,3000,0,30,4],["quassus_prime_set","melee",13,3000,0,30,4],["knell_prime_set","secondary",14,3000,0,30,5],["pangolin_prime_set","melee",14,3000,1,30,5],["akmagnus_prime_set","secondary",15,3000,0,30,4],["rhino_prime_set","warframe",0,6000,1,33,3],["boltor_prime_set","primary",13,3000,1,33,3],["nyx_prime_set","warframe",0,6000,1,34,2],["odonata_prime_set","archwing",0,6000,1,34,3],["protea_prime_set","warframe",0,6000,0,35,3],["hikou_prime_set","secondary",4,3000,1,35,5],["hystrix_prime_set","secondary",12,3000,0,35,4],["stradavar_prime_set","primary",12,3000,1,35,4],["astilla_prime_set","primary",14,3000,0,35,5],["euphona_prime_set","secondary",14,3000,1,35,4],["volnus_prime_set","melee",14,3000,0,35,4],["gram_prime_set","melee",14,3000,1,36,5],["magnus_prime_set","secondary",14,3000,0,36,5],["ankyros_prime_set","melee",8,3000,1,37,5],["nautilus_prime_set","sentinel",0,9000,0,38,4],["ember_prime_set","warframe",0,6000,1,38,5],["corufell_prime_set","melee",16,3000,0,38,5],["strun_prime_set","primary",14,3000,0,38,2],["aklex_prime_set","secondary",15,3000,1,38,5],["soma_prime_set","primary",7,3000,1,39,5],["redeemer_prime_set","melee",10,3000,1,39,4],["pandero_prime_set","secondary",14,3000,1,39,5],["gauss_prime_set","warframe",0,6000,0,40,3],["mesa_prime_set","warframe",0,6000,1,40,3],["karyst_prime_set","melee",12,3000,1,40,5],["nagantaka_prime_set","primary",12,3000,0,40,4],["nikana_prime_set","melee",12,3000,1,40,2],["rubico_prime_set","primary",12,3000,1,44,5],["zakti_prime_set","secondary",14,3000,1,44,5],["helios_prime_set","sentinel",0,9000,1,45,4],["nova_prime_set","warframe",0,6000,1,45,4],["fulmin_prime_set","primary",12,3000,0,45,5],["acceltra_prime_set","primary",14,3000,0,45,4],["corvas_prime_set","archgun",14,3000,0,45,5],["zhuge_prime_set","primary",14,3000,1,48,5],["ash_prime_set","warframe",0,6000,1,49,5],["baruuk_prime_set","warframe",0,6000,0,49,3],["revenant_prime_set","warframe",0,6000,0,49,3],["trinity_prime_set","warframe",0,6000,1,49,5],["glaive_prime_set","melee",10,3000,1,49,4],["kogake_prime_set","melee",10,3000,1,49,5],["vitrica_prime_set","melee",17,3000,0,49,4],["shade_prime_set","sentinel",0,9000,1,50,4],["hydroid_prime_set","warframe",0,6000,1,50,5],["ivara_prime_set","warframe",0,6000,1,50,2],["mag_prime_set","warframe",0,6000,1,50,5],["volt_prime_set","warframe",0,6000,1,50,3],["bo_prime_set","melee",5,3000,1,50,3],["latron_prime_set","primary",10,3000,1,50,5],["nami_skyla_prime_set","melee",11,3000,1,50,4],["mirage_prime_set","warframe",0,6000,1,54,4],["baza_prime_set","primary",10,3000,1,54,4],["akvasto_prime_set","secondary",12,3000,1,54,5],["sicarus_prime_set","secondary",14,3000,1,54,5],["grendel_prime_set","warframe",0,6000,0,55,4],["nidus_prime_set","warframe",0,6000,0,55,2],["tigris_prime_set","primary",13,3000,1,55,4],["dual_keres_prime_set","melee",14,3000,0,55,5],["harrow_prime_set","warframe",0,6000,0,57,3],["galatine_prime_set","melee",13,3000,1,58,5],["citrine_prime_set","warframe",0,6000,0,59,2],["frost_prime_set","warframe",0,6000,1,59,4],["wisp_prime_set","warframe",0,6000,0,59,4],["gunsen_prime_set","melee",12,3000,0,59,4],["pyrana_prime_set","secondary",13,3000,1,59,4],["venka_prime_set","melee",14,3000,1,59,5],["wyrm_prime_set","sentinel",0,9000,1,60,5],["atlas_prime_set","warframe",0,6000,1,60,3],["gara_prime_set","warframe",0,6000,0,60,4],["saryn_prime_set","warframe",0,6000,1,60,1],["cernos_prime_set","primary",12,3000,1,60,5],["guandao_prime_set","melee",12,3000,1,60,4],["okina_prime_set","melee",12,3000,0,60,4],["silva_and_aegis_prime_set","melee",12,3000,1,60,5],["corinth_prime_set","primary",14,3000,1,60,4],["banshee_prime_set","warframe",0,6000,1,63,4],["equinox_prime_set","warframe",0,6000,1,63,4],["inaros_prime_set","warframe",0,6000,1,63,3],["ninkondi_prime_set","melee",14,3000,1,63,4],["tiberon_prime_set","primary",14,3000,1,63,5],["nezha_prime_set","warframe",0,6000,1,64,3],["titania_prime_set","warframe",0,6000,1,64,2],["hildryn_prime_set","warframe",0,6000,1,65,4],["valkyr_prime_set","warframe",0,6000,1,65,3],["akbolto_prime_set","secondary",13,3000,1,65,5],["panthera_prime_set","primary",14,3000,1,65,5],["loki_prime_set","warframe",0,6000,1,67,4],["wukong_prime_set","warframe",0,6000,1,68,5],["larkspur_prime_set","archgun",8,3000,0,69,5],["rauta_prime_set","primary",14,3000,0,69,3],["phantasma_prime_set","primary",14,3000,0,69,4],["carrier_prime_set","sentinel",0,9000,1,70,5],["dethcube_prime_set","sentinel",0,9000,1,70,5],["zephyr_prime_set","warframe",0,6000,1,70,4],["tipedo_prime_set","melee",10,3000,1,70,4],["ballistica_prime_set","secondary",14,3000,1,70,4],["boar_prime_set","primary",11,3000,1,73,5],["tekko_prime_set","melee",12,3000,1,74,4],["garuda_prime_set","warframe",0,6000,0,75,4],["khora_prime_set","warframe",0,6000,0,75,4],["kullervo_prime_set","warframe",0,6000,0,75,5],["limbo_prime_set","warframe",0,6000,1,75,3],["scourge_prime_set","primary",14,3000,0,75,5],["tenora_prime_set","primary",14,3000,1,75,5],["octavia_prime_set","warframe",0,6000,1,79,3],["chroma_prime_set","warframe",0,6000,1,80,5],["akarius_prime_set","secondary",14,3000,0,83,5],["spira_prime_set","secondary",10,3000,1,84,3],["oberon_prime_set","warframe",0,6000,1,85,3],["dual_kamas_prime_set","melee",8,3000,1,85,3],["aksomati_prime_set","secondary",12,3000,1,85,5],["sybaris_prime_set","primary",12,3000,1,85,4],["nekros_prime_set","warframe",0,6000,1,90,4],["vauban_prime_set","warframe",0,6000,1,90,3],["afuris_prime_set","secondary",12,3000,0,90,3],["akjagara_prime_set","secondary",12,3000,1,90,4],["kronen_prime_set","melee",13,3000,1,94,5],["destreza_prime_set","melee",10,3000,1,99,5],["vectis_prime_set","primary",14,3000,1,100,4],["akstiletto_prime_set","secondary",10,3000,1,110,4]]};
+let needed972;
 const mr94=(()=>{
  const root=$('MrTab94'), el=k=>document.getElementById('mr'+k+'94'), find=s=>root.querySelector(s);
  const list=find('.mrList94'),drawer=find('details'),toast=find('.mrToast94'),bar=find('.mrFetchBar94');
@@ -22200,6 +22211,12 @@ const mr94=(()=>{
  function write(k,v){try{localStorage.setItem('tv94_mr_'+k,JSON.stringify(v))}catch{status('本地存储不可用，段位数据仅本次有效')}}
  const savedPrices=read('prices',{}),prices=Object.fromEntries(data.map(x=>[x.slug,savedPrices[x.slug]]).filter(([,v])=>Number.isFinite(v?.price)&&v.price>0&&Number.isFinite(v.time)));
  const old=read('mastered',[]),done=new Set(data.filter(x=>Array.isArray(old)&&old.includes(x.slug)).map(x=>x.slug));
+ const sets972=new Set(data.map(x=>x.slug));
+ needed972=i=>{
+  if(i.cat==='PS'||!i.slug.includes('_prime_'))return null;
+  const slug=i.slug.replace(/_prime_.+$/,'_prime_set');
+  return sets972.has(slug)&&!done.has(slug)?items.get(slug):null
+ };
  for(let n=0;n<=20;n++)rank.add(new Option('MR '+n,n));
  rank.value=read('rank','');if(rank.selectedIndex<0)rank.value='';
  let cat='all',sort='value',build=false,pending=[],visible=[],pack=[],job=null,undo,timer,expiry,flash;
@@ -22318,7 +22335,7 @@ const mr94=(()=>{
 
  }
  function commit(){
-  write('mastered',[...done]);draw();renderDone()
+  write('mastered',[...done]);draw();renderDone();render()
  }
  function renderDone(){
   const box=el('Done');box.replaceChildren();
@@ -22685,11 +22702,27 @@ async function flash921(b,text){
 function copyList921(b,k){
  const lane=b.closest('.wmLane');
  const list=(lane?laneLists921[k]:[...rows.values()]).filter(r=>!r.done&&decision(r)===k);
- const text=list.map(r=>{
+ if(k==='melt'){
+  const safe=list.filter(r=>!needed972(items.get(r.slug)));
+  if(safe.length<list.length){
+   const d=dialog87('拆币前核对',`<p>有 ${list.length-safe.length} 项属于尚未水满的 Prime 套装。${safe.length?'建议跳过这些部件。':'本次没有可安全复制的其他部件。'}</p>
+   ${safe.length?' <button data-safe>跳过并复制其余 '+safe.length+' 项</button>':'<button data-back>返回核对</button>'}
+   <button data-all>仍复制全部 ${list.length} 项</button>`);
+   d.id='guardCopy972';
+   const first=d.querySelector('[data-safe],[data-back]');
+   first.onclick=()=>{closeSheet87(d);if(safe.length)send(safe)};
+   d.querySelector('[data-all]').onclick=()=>{closeSheet87(d);send(list)};
+   first.focus();return
+  }
+ }
+ send(list);
+ function send(batch){
+ const text=batch.map(r=>{
   const i=items.get(r.slug);
   return `${i.zh} / ${i.en} × ${r.qty} · ${k==='sell'?(r.price?r.price+' p/件':'待定价'):i.d*r.qty+' 币'}`
  }).join('\n');
  if(text)flash921(b,text)
+ }
 }
 $('Copy').onclick=e=>copyList921(e.currentTarget,'sell');
 function correct921(el,r){
@@ -23085,7 +23118,11 @@ window.addEventListener('keydown',e=>{
  if(!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.isComposing||e.key.toLowerCase()!=='k')return;
  if(document.querySelector('dialog[open],.modal-backdrop.open')||ldPickerState.open)return;
  e.preventDefault();e.stopImmediatePropagation();
- if(e.repeat)return;
+ if(!e.repeat)openJump972();
+},true);
+document.getElementById('jumpBtn972').onclick=openJump972;
+function openJump972(){
+ if(document.querySelector('dialog[open],.modal-backdrop.open')||ldPickerState.open)return;
  const d=dialog87('快速跳转','<input type="search" role="combobox" aria-label="搜索配装、卡名或集市物品" aria-expanded="true" aria-controls="list971" placeholder="输入装备、Mod 或赋能的中英文名称"><div id="list971" role="listbox" aria-label="跳转结果"></div><footer>↑ ↓ 选择　Enter 打开　Esc 返回</footer>');
  d.id='jump971';
  const input=d.querySelector('input'),list=d.querySelector('#list971');
@@ -23132,7 +23169,7 @@ window.addEventListener('keydown',e=>{
   }
  };
  draw();input.focus();
-},true);
+}
 window.openWfmLookup811=function(queryText){
  if(innerWidth<1280)return;
  const raw=String(queryText??'').trim(), q=clean(raw);
