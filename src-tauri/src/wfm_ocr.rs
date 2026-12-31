@@ -67,6 +67,12 @@ fn orders(response: &Value) -> Reply {
                 let row = json!({
                     "platinum": price,
                     "quantity": qty,
+                    "rank": r["rank"],
+                    "perTrade": r["perTrade"].as_u64().unwrap_or(1),
+                    "amberStars": r["amberStars"],
+                    "cyanStars": r["cyanStars"],
+                    "locale": user["locale"].as_str().unwrap_or_default(),
+                    "reputation": user["reputation"].as_i64().unwrap_or_default(),
                     "user": user["ingameName"].as_str().unwrap_or_default(),
                     "status": user["status"].as_str().unwrap_or("offline")
                 });

@@ -123,32 +123,16 @@ fn market_orders(slug: &str, response: &Value) -> Reply {
             "locale":user["locale"].as_str().unwrap_or_default(),
             "reputation":user["reputation"].as_i64().unwrap_or_default()
         });
-        let bucket = (rank, amber, cyan, ingame);
-        side.push((bucket, (key, !ingame, Reverse(updated)), order));
+        side.push(((key, !ingame, Reverse(updated)), order));
     }
-    let online_sell = sell.len(); // Includes in-game sellers.
-    let top = |rows: Vec<(
-        (Option<u32>, Option<u32>, Option<u32>, bool),
-        (u32, bool, Reverse<&str>),
-        Value,
-    )>,
-               ingame_limit: usize,
-               online_limit: usize| {
-        let mut grouped: BTreeMap<_, Vec<_>> = BTreeMap::new();
-        for (bucket, sort_key, order) in rows {
-            grouped.entry(bucket).or_default().push((sort_key, order));
-        }
-        let mut kept = Vec::new();
-        for ((_, _, _, ingame), mut bucket_rows) in grouped {
-            bucket_rows.sort_by_key(|r| r.0);
-            let limit = if ingame { ingame_limit } else { online_limit };
-            kept.extend(bucket_rows.into_iter().take(limit));
-        }
-        kept.sort_by_key(|r| r.0);
-        kept.into_iter().map(|(_, order)| order).collect::<Vec<_>>()
+    let online_sell = sell.len();
+    // Filter by locale, stars and reputation on the client before paging.
+    let sorted = |mut rows: Vec<((u32, bool, Reverse<&str>), Value)>| {
+        rows.sort_by_key(|r| r.0);
+        rows.into_iter().map(|(_, order)| order).collect::<Vec<_>>()
     };
     Ok(json!({
-        "slug":slug, "sell":top(sell, 40, 20), "buy":top(buy, 25, 15),
+        "slug":slug, "sell":sorted(sell), "buy":sorted(buy),
         "ranks":ranks, "hasStars":has_stars, "ingameSellCount":ingame_sell,
         "onlineSellCount":online_sell, "ingameBuyCount":ingame_buy
     }))
@@ -337,15 +321,15 @@ mod tests {
     }
 
     #[test]
-    fn aggregates_before_truncation() {
+    fn keeps_all_online_orders_for_client_filters() {
         let mut rows = Vec::new();
         for i in 1..=50 {
             rows.push(order("sell", i, "ingame", ""));
             rows.push(order("buy", i, "ingame", ""));
         }
         let v = market_orders("test", &json!({"data":rows})).unwrap();
-        assert_eq!(v["sell"].as_array().unwrap().len(), 40);
-        assert_eq!(v["buy"].as_array().unwrap().len(), 25);
+        assert_eq!(v["sell"].as_array().unwrap().len(), 50);
+        assert_eq!(v["buy"].as_array().unwrap().len(), 50);
         assert_eq!(v["sell"][39]["platinum"], 40);
         assert_eq!(v["buy"][24]["platinum"], 26);
         assert_eq!(v["ingameSellCount"], 50);
@@ -384,11 +368,11 @@ mod tests {
         let r5_sells: Vec<_> = sells.iter().filter(|o| o["rank"] == 5).collect();
         let r0_buys: Vec<_> = buys.iter().filter(|o| o["rank"] == 0).collect();
         let r5_buys: Vec<_> = buys.iter().filter(|o| o["rank"] == 5).collect();
-        assert_eq!(r0_sells.len(), 40);
-        assert_eq!(r5_sells.len(), 40);
+        assert_eq!(r0_sells.len(), 55);
+        assert_eq!(r5_sells.len(), 45);
         assert_eq!(r0_sells[0]["platinum"], 11);
         assert_eq!(r5_sells[0]["platinum"], 221);
-        assert_eq!(r5_buys.len(), 25);
+        assert_eq!(r5_buys.len(), 30);
         assert_eq!(r0_buys.len(), 10);
         assert_eq!(r5_buys[0]["platinum"], 230);
         assert_eq!(r0_buys[0]["platinum"], 15);
@@ -423,7 +407,7 @@ mod tests {
             .iter()
             .filter(|o| o["status"] == "ingame" && o["amberStars"] == 2)
             .collect();
-        assert_eq!(online_empty.len(), 20);
+        assert_eq!(online_empty.len(), 45);
         assert_eq!(ingame_full.len(), 10);
         assert_eq!(v["hasStars"], true);
     }

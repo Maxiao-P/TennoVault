@@ -18,33 +18,69 @@ const LATEST: &str = "https://api.github.com/repos/Maxiao-P/TennoVault/releases/
 const MIN_BYTES: u64 = 5 * 1024 * 1024;
 static INSTALLING: AtomicBool = AtomicBool::new(false);
 
-fn is_allowed_update_url(url: &str) -> bool {
-    let Ok(u) = Url::parse(url) else { return false };
-    if u.scheme() != "https"
-        || u.port().is_some()
-        || !u.username().is_empty()
-        || u.password().is_some()
-    {
+const DOWNLOAD: &str = "https://github.com/Maxiao-P/TennoVault/releases/download/v";
+const MIRRORS: [&str; 3] = [
+    "https://hk.gh-proxy.com/",
+    "https://gh-proxy.org/",
+    "https://gh-proxy.com/",
+];
+
+fn official(url: &str) -> bool {
+    if url == LATEST {
+        return true;
+    }
+    let Some((version, name)) = url.strip_prefix(DOWNLOAD).and_then(|v| v.split_once('/')) else {
         return false;
+    };
+    version.split('.').count() == 3
+        && version.split('.').all(|v| {
+            !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit()) && v.parse::<u32>().is_ok()
+        })
+        && (name == "SHA256SUMS.txt" || name == format!("TennoVault-V{version}.exe"))
+}
+fn sources(url: &str) -> Vec<String> {
+    if !official(url) {
+        return vec![];
     }
-    match u.host_str() {
-        Some("github.com") => u.path().starts_with("/Maxiao-P/TennoVault/"),
-        Some("api.github.com") => u.path().starts_with("/repos/Maxiao-P/TennoVault/"),
-        Some(
-            "objects.githubusercontent.com"
-            | "release-assets.githubusercontent.com"
-            | "github-releases.githubusercontent.com",
-        ) => true,
-        _ => false,
-    }
+    std::iter::once(url.to_owned())
+        .chain(
+            MIRRORS
+                .iter()
+                .take(if url.ends_with(".exe") { 2 } else { 3 })
+                .map(|m| format!("{m}{url}")),
+        )
+        .collect()
+}
+fn is_allowed_update_url(url: &str) -> bool {
+    official(url)
+        || MIRRORS
+            .iter()
+            .any(|m| url.strip_prefix(m).is_some_and(official))
+}
+fn redirect_allowed(url: &Url) -> bool {
+    is_allowed_update_url(url.as_str())
+        || (url.scheme() == "https"
+            && url.port().is_none()
+            && url.username().is_empty()
+            && url.password().is_none()
+            && matches!(
+                url.host_str(),
+                Some(
+                    "objects.githubusercontent.com"
+                        | "release-assets.githubusercontent.com"
+                        | "github-releases.githubusercontent.com"
+                )
+            ))
 }
 
 fn client() -> Result<Client, String> {
     let mut builder = Client::builder()
         .user_agent(format!("TennoVault/{CURRENT}"))
+        .connect_timeout(Duration::from_secs(5))
+        .read_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(15))
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
-            if attempt.previous().len() > 6 || !is_allowed_update_url(attempt.url().as_str()) {
+            if attempt.previous().len() > 6 || !redirect_allowed(attempt.url()) {
                 attempt.error("更新地址不可信或重定向超过 6 次")
             } else {
                 attempt.follow()
@@ -264,28 +300,128 @@ fn asset_url(asset: &Value) -> Result<&str, String> {
         .ok_or_else(|| "发布附件地址无效或不在白名单内".into())
 }
 
-async fn latest(client: &Client) -> Result<Value, String> {
-    let release = fetch(client, LATEST, 15)
-        .await?
-        .json::<Value>()
-        .await
-        .map_err(network_error)?;
+fn parse_release(release: Value) -> Result<Value, String> {
     let tag = release["tag_name"]
         .as_str()
         .filter(|s| version_parts(s).is_some())
         .ok_or("无法识别发布版本号")?;
     let version = tag.trim().trim_start_matches(['v', 'V']);
     let (exe, sums) = pick_release_assets(&release);
+    let expected_name = format!("TennoVault-V{version}.exe");
+    let base = format!("{DOWNLOAD}{version}/");
+    if release["draft"] == true
+        || release["prerelease"] == true
+        || tag != format!("v{version}")
+        || exe.is_none_or(|x| {
+            x["name"] != expected_name
+                || x["browser_download_url"] != format!("{base}{expected_name}")
+                || x["size"].as_u64().is_none_or(|v| v < MIN_BYTES)
+        })
+        || sums.is_none_or(|x| x["browser_download_url"] != format!("{base}SHA256SUMS.txt"))
+        || !official(&format!("{base}{expected_name}"))
+    {
+        return Err("正式发布附件不完整".into());
+    }
     Ok(json!({
         "currentVersion":CURRENT, "latestVersion":version, "tag":tag,
         "hasUpdate":compare_semver(version,CURRENT)==Ordering::Greater,
         "title":release["name"].as_str().unwrap_or(tag),
         "notes":release["body"].as_str().unwrap_or_default(),
-        "publishedAt":release["published_at"], "releaseUrl":release["html_url"],
+        "publishedAt":release["published_at"], "releaseUrl":format!("https://github.com/Maxiao-P/TennoVault/releases/tag/{tag}"),
         "assetName":exe.map(|a|&a["name"]), "assetUrl":exe.map(asset_url).transpose()?,
         "assetSize":exe.and_then(|a|a["size"].as_u64()), "sha256Url":sums.map(asset_url).transpose()?,
         "digest":exe.and_then(|a|a["digest"].as_str())
     }))
+}
+
+fn digest(info: &Value) -> Option<&str> {
+    info["digest"]
+        .as_str()?
+        .strip_prefix("sha256:")
+        .filter(|d| d.len() == 64 && d.bytes().all(|c| c.is_ascii_hexdigit()))
+}
+// The two .com routes represent a single trust domain.
+fn corroborated(a: &Value, b: &Value) -> bool {
+    digest(a).is_some()
+        && digest(a) == digest(b)
+        && a["assetUrl"] == b["assetUrl"]
+        && a["assetSize"] == b["assetSize"]
+}
+// Group mirrors by domain, never count two routes to one operator as two votes.
+#[derive(Default)]
+struct ReleaseCandidates {
+    org: Option<Value>,
+    com: Vec<Value>,
+}
+impl ReleaseCandidates {
+    fn consider(&mut self, source: &str, info: Value) -> Option<Value> {
+        if source == LATEST {
+            return Some(info);
+        }
+        if digest(&info).is_none() || !is_allowed_update_url(source) || !source.ends_with(LATEST) {
+            return None;
+        }
+        if source.starts_with("https://gh-proxy.org/") {
+            if self.com.iter().any(|other| corroborated(other, &info)) {
+                return Some(info);
+            }
+            self.org = Some(info);
+        } else {
+            if self
+                .org
+                .as_ref()
+                .is_some_and(|other| corroborated(other, &info))
+            {
+                return Some(info);
+            }
+            self.com.push(info);
+        }
+        None
+    }
+}
+async fn latest(client: &Client) -> Result<Value, String> {
+    let mut seen = ReleaseCandidates::default();
+    for url in sources(LATEST) {
+        let Ok(response) = fetch(client, &url, 6).await else {
+            continue;
+        };
+        let Ok(data) = response.json::<Value>().await else {
+            continue;
+        };
+        let Ok(info) = parse_release(data) else {
+            continue;
+        };
+        if let Some(mut value) = seen.consider(&url, info) {
+            value["checkSource"] = Value::from(if url == LATEST { "github" } else { "mirrors" });
+            return Ok(value);
+        }
+    }
+    Err("无法从 GitHub 或两个不同域名的镜像确认发布版本与摘要".into())
+}
+fn verified(expected: &str, actual: &str) -> bool {
+    expected.len() == 64
+        && expected.bytes().all(|v| v.is_ascii_hexdigit())
+        && expected.eq_ignore_ascii_case(actual)
+}
+async fn checksum(client: &Client, info: &Value, name: &str) -> Result<String, String> {
+    let url = info["sha256Url"].as_str().ok_or("缺少校验清单")?;
+    for (index, src) in sources(url).iter().enumerate() {
+        let Ok(response) = fetch(client, src, 8).await else {
+            continue;
+        };
+        let Ok(text) = response.text().await else {
+            continue;
+        };
+        let Some(hash) = parse_sha256_sums(&text, name) else {
+            continue;
+        };
+        if digest(info).map_or(index == 0 && info["digest"].is_null(), |d| {
+            verified(d, &hash)
+        }) {
+            return Ok(hash);
+        }
+    }
+    Err("缺少可信且匹配的 SHA-256 校验清单".into())
 }
 
 #[tauri::command]
@@ -526,28 +662,24 @@ pub async fn app_install_update(
     }
     let mut tmp = exe.as_os_str().to_owned();
     tmp.push(".update.tmp");
-    let (pending, file) = PendingFile::create(tmp.into())?;
-    let (bytes, sha) = download(&client, &asset_url, size.or(expected_size), file, &window).await?;
-    if let Some(digest) = info["digest"]
-        .as_str()
-        .and_then(|s| s.strip_prefix("sha256:"))
-    {
-        if !digest.eq_ignore_ascii_case(&sha) {
-            return Err("更新文件与 GitHub SHA-256 摘要不符".into());
+    let expected = checksum(&client, &info, name).await?;
+    let mut result = None;
+    let mut error = String::from("更新文件 SHA-256 校验失败");
+    // Prefer the two measured binary routes when GitHub is slow.
+    let mut routes = sources(&asset_url);
+    routes.rotate_left(1);
+    for source in routes {
+        let (pending, file) = PendingFile::create(PathBuf::from(&tmp))?;
+        match download(&client, &source, size.or(expected_size), file, &window).await {
+            Ok((bytes, sha)) if verified(&expected, &sha) => {
+                result = Some((pending, bytes, sha));
+                break;
+            }
+            Ok(_) => error = "更新文件 SHA-256 校验失败".into(),
+            Err(e) => error = e,
         }
     }
-    if let Some(url) = sums {
-        let content = fetch(&client, url, 15)
-            .await?
-            .text()
-            .await
-            .map_err(network_error)?;
-        let expected =
-            parse_sha256_sums(&content, name).ok_or("SHA256SUMS.txt 中缺少唯一有效的文件摘要")?;
-        if expected != sha {
-            return Err("更新文件 SHA-256 校验失败".into());
-        }
-    }
+    let (pending, bytes, sha) = result.ok_or(error)?;
     progress(&window, "restarting", bytes, bytes, "校验完成，正在重启");
     restart(&exe, &sha)?;
     std::mem::forget(pending);
@@ -633,10 +765,7 @@ mod tests {
     fn update_url_scope() {
         for url in [
             LATEST,
-            "https://github.com/Maxiao-P/TennoVault/releases/download/v9/a.exe",
-            "https://objects.githubusercontent.com/x",
-            "https://release-assets.githubusercontent.com/x?sig=abc",
-            "https://github-releases.githubusercontent.com/x",
+            "https://github.com/Maxiao-P/TennoVault/releases/download/v9.7.0/TennoVault-V9.7.0.exe",
         ] {
             assert!(is_allowed_update_url(url), "{url}");
         }
@@ -670,5 +799,69 @@ mod tests {
         assert!(InstallGuard::acquire().is_err());
         drop(guard);
         assert!(InstallGuard::acquire().is_ok());
+    }
+
+    #[test]
+    fn mirror_scope() {
+        for raw in [
+            LATEST,
+            &format!("{DOWNLOAD}9.6.3/SHA256SUMS.txt"),
+            &format!("{DOWNLOAD}9.6.3/TennoVault-V9.6.3.exe"),
+        ] {
+            let urls = sources(raw);
+            assert_eq!(urls.len(), if raw.ends_with(".exe") { 3 } else { 4 });
+            assert_eq!(urls[0], raw);
+            for (i, u) in urls.iter().enumerate() {
+                if i > 0 {
+                    assert_eq!(u, &format!("{}{raw}", MIRRORS[i - 1]));
+                }
+                assert!(is_allowed_update_url(u));
+                for bad in ["?url=evil", "/../evil", "#x", "%2F"] {
+                    assert!(!is_allowed_update_url(&format!("{u}{bad}")))
+                }
+            }
+        }
+        for url in ["https://hk.gh-proxy.com/https://evil.test","https://gh-proxy.org/https://github.com/Maxiao-P/TennoVault/releases/download/v9.7.0/TennoVault-V9.8.0.exe","https://github.com/Maxiao-P/TennoVault/releases/download/v../SHA256SUMS.txt","https://release-assets.githubusercontent.com/x"]{
+ assert!(!is_allowed_update_url(url)); assert!(sources(url).is_empty());
+ }
+        assert!(redirect_allowed(
+            &Url::parse("https://release-assets.githubusercontent.com/x?sig=abc").unwrap()
+        ));
+    }
+    #[test]
+    fn fallback_requires_agreement() {
+        let hash = "a".repeat(64);
+        let mut release = json!({"tag_name":"v9.7.0","assets":[{"name":"TennoVault-V9.7.0.exe","size":MIN_BYTES,"browser_download_url":format!("{DOWNLOAD}9.7.0/TennoVault-V9.7.0.exe"),"digest":format!("sha256:{hash}")},{"name":"SHA256SUMS.txt","browser_download_url":format!("{DOWNLOAD}9.7.0/SHA256SUMS.txt")}]});
+        let good = parse_release(release.clone()).unwrap();
+        assert!(corroborated(&good, &good));
+        let urls = sources(LATEST);
+        let mut votes = ReleaseCandidates::default();
+        assert!(votes.consider(&urls[1], good.clone()).is_none());
+        assert!(votes.consider(&urls[3], good.clone()).is_none());
+        let mut stale = good.clone();
+        stale["assetSize"] = json!(MIN_BYTES + 1);
+        assert!(votes.consider(&urls[2], stale).is_none());
+        assert_eq!(votes.consider(&urls[2], good.clone()), Some(good.clone()));
+        assert_eq!(votes.consider(LATEST, good.clone()), Some(good.clone()));
+        for d in [
+            Value::Null,
+            json!("sha256:bad"),
+            json!(format!("sha256:{}", "b".repeat(64))),
+        ] {
+            let mut other = good.clone();
+            other["digest"] = d;
+            assert!(!corroborated(&good, &other));
+        }
+        release["assets"][1]["browser_download_url"] = json!(LATEST);
+        assert!(parse_release(release).is_err());
+    }
+    #[test]
+    fn verification_is_mandatory() {
+        let good = "f".repeat(64);
+        assert!(verified(&good, &good.to_uppercase()));
+        assert!(!verified(&good, &"0".repeat(64)));
+        for bad in ["", "123", &"g".repeat(64)] {
+            assert!(!verified(bad, bad))
+        }
     }
 }
