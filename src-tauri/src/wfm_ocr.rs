@@ -14,7 +14,7 @@ type Reply = Result<Value, String>;
 
 static CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|| {
     let mut builder = reqwest::Client::builder()
-        .user_agent("TennoVault/8.7")
+        .user_agent(concat!("TennoVault/", env!("CARGO_PKG_VERSION")))
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(12));
     // Some Windows proxy launchers only export HTTP_PROXY for both protocols.
@@ -64,11 +64,19 @@ fn orders(response: &Value) -> Reply {
                 let price = u32::try_from(r["platinum"].as_u64()?).ok()?;
                 let qty = u32::try_from(r["quantity"].as_u64()?).ok()?;
                 let user = &r["user"];
+                let lot = u32::try_from(r["perTrade"].as_u64().unwrap_or(1)).ok()?;
+                if !matches!(user["status"].as_str(), Some("online" | "ingame"))
+                    || price == 0
+                    || lot == 0
+                    || qty < lot
+                {
+                    return None;
+                }
                 let row = json!({
                     "platinum": price,
                     "quantity": qty,
                     "rank": r["rank"],
-                    "perTrade": r["perTrade"].as_u64().unwrap_or(1),
+                    "perTrade": lot,
                     "amberStars": r["amberStars"],
                     "cyanStars": r["cyanStars"],
                     "locale": user["locale"].as_str().unwrap_or_default(),
@@ -76,17 +84,39 @@ fn orders(response: &Value) -> Reply {
                     "user": user["ingameName"].as_str().unwrap_or_default(),
                     "status": user["status"].as_str().unwrap_or("offline")
                 });
-                Some((price, row))
+                Some((price, lot, row))
             })
             .collect();
-        list.sort_by_key(|(p, _)| if name == "sell" { *p } else { u32::MAX - *p });
-        Ok(list.into_iter().take(5).map(|(_, row)| row).collect())
+        // Rank by unit price before truncating, keeping the original lot for whispers.
+        list.sort_by(|a, b| {
+            let cmp = (u64::from(a.0) * u64::from(b.1)).cmp(&(u64::from(b.0) * u64::from(a.1)));
+            if name == "sell" {
+                cmp
+            } else {
+                cmp.reverse()
+            }
+        });
+        Ok(list.into_iter().take(5).map(|(_, _, row)| row).collect())
     };
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis() as u64;
     Ok(json!({"sell":side("sell")?,"buy":side("buy")?,"fetchedAt":now}))
+}
+
+#[test]
+fn top_orders_rank_executable_lots_before_truncation() {
+    let mut rows: Vec<_> = (2..=6)
+        .map(|p| json!({"platinum":p,"quantity":1,"user":{"status":"online"}}))
+        .collect();
+    rows.push(json!({"platinum":10,"quantity":10,"perTrade":10,"user":{"status":"ingame"}}));
+    rows.push(json!({"platinum":1,"quantity":1,"perTrade":2,"user":{"status":"online"}}));
+    rows.push(json!({"platinum":99,"quantity":1,"user":{"status":"offline"}}));
+    let book = orders(&json!({"data":{"sell":rows,"buy":rows}})).unwrap();
+    assert_eq!(book["sell"][0]["platinum"], 10);
+    assert_eq!(book["buy"][0]["platinum"], 6);
+    assert_eq!(book["sell"].as_array().unwrap().len(), 5);
 }
 
 #[tauri::command]
