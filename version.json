@@ -1,11 +1,14 @@
 {
-  "version": "9.6.2",
-  "tag": "v9.6.2",
-  "date": "2026-12-31",
-  "title": "TennoVault v9.6.2 · 象牙白玉大理石底纹回调至 1.0x 原图极致轻柔通透质感",
+  "version": "9.10.0",
+  "tag": "v9.10.0",
+  "date": "2027-01-01",
+  "title": "天诺军械典藏 v9.10.0 · 配卡攻略联动与大屏适配",
   "releasesUrl": "https://github.com/Maxiao-P/TennoVault/releases",
   "latestReleaseUrl": "https://github.com/Maxiao-P/TennoVault/releases/latest",
   "highlights": [
-    "【象牙白玉大理石底纹回调为 1.0× 原图轻柔质感】去掉 v9.6.1 的对比度提显，采用 GPT Astra 原生绘制的无拉伸白玉云石微金脉（640px 大板无缝铺展），在 2560 宽屏上呈现美术馆石膏墙般的极致干净、通透与耐看"
+    "新增 23 条配卡记录，内置配卡共 137 条，Mod 图鉴共 356 张。部分视频来源的细节仍待核对。",
+    "移除配卡梯度评级，保留 Mod 稀有度。双列目录按战甲收纳不同配置。",
+    "优化 2K 和 4K 军械库布局。集中展示卡组和玩法，移植、专精、赋能、源力石及完整攻略可展开查看。",
+    "单击 Mod 固定说明，再次单击或按 Esc 取消。右上角箭头打开 Wiki。缺少本套备注时显示图鉴效果。"
   ]
 }
