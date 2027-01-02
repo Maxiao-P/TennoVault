@@ -1,6 +1,6 @@
 [package]
 name = "tenno-build-vault"
-version = "9.17.1"
+version = "9.17.2"
 description = "Tenno Build Vault — Warframe U45 Tau 离线战甲与武器配卡技术档案"
 authors = ["Tenno Build Vault"]
 edition = "2021"
