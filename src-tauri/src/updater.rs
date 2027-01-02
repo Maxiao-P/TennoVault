@@ -4,12 +4,12 @@ use serde_json::{json, Value};
 use std::{
     cmp::Ordering,
     env, fs,
-    io::Write,
-    os::windows::{fs::OpenOptionsExt, process::CommandExt},
+    io::{Read, Write},
+    os::windows::{ffi::OsStrExt, fs::OpenOptionsExt, process::CommandExt},
     path::{Path, PathBuf},
     process::Command,
     sync::atomic::{AtomicBool, Ordering::SeqCst},
-    time::{Duration, Instant},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use tauri::Emitter;
 
@@ -539,82 +539,319 @@ async fn download(
     Ok((bytes, hash.finalize_hex()))
 }
 
-const REPLACE_SCRIPT: &str = r#"
-$ErrorActionPreference = 'Stop'
-$exe = $env:TV_UPDATE_EXE
-$tmp = $exe + '.update.tmp'
-$bak = $exe + '.bak'
-function Start-Vault {
-    Start-Process -FilePath $exe -WorkingDirectory ([IO.Path]::GetDirectoryName($exe)) -ErrorAction Stop
-}
-try {
-    $old = Get-Process -Id ([int]$env:TV_UPDATE_PID) -ErrorAction SilentlyContinue
-    if ($old -and !$old.WaitForExit(20000)) { throw 'Exit timeout' }
-    if ([IO.File]::Exists($bak)) { throw 'Backup already exists' }
-    if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne $env:TV_UPDATE_HASH) {
-        throw 'Staged file changed'
-    }
-    # File.Replace keeps the destination present and creates the backup in the same operation.
-    try {
-        for ($i = 0; $i -lt 40; $i++) {
-            try {
-                [IO.File]::Replace($tmp, $exe, $bak)
-                break
-            } catch {
-                if ($i -eq 39 -or [IO.File]::Exists($bak)) { throw }
-                Start-Sleep -Milliseconds 250
-            }
-        }
-        Start-Vault
-    } catch {
-        if ([IO.File]::Exists($bak)) {
-            if ([IO.File]::Exists($exe)) {
-                [IO.File]::Replace($bak, $exe, [NullString]::Value)
-            } else {
-                Move-Item -LiteralPath $bak -Destination $exe -Force
-            }
-        }
-        throw
-    }
-    Remove-Item -LiteralPath $bak -Force -ErrorAction SilentlyContinue
-} catch {
-    if ((!$old -or $old.HasExited) -and [IO.File]::Exists($exe)) { Start-Vault }
-} finally {
-    Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-    Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
-}
-"#;
+const APPLY_ARG: &str = "--tv-apply-update";
+const CLEANUP_ARG: &str = "--tv-cleanup-update";
+const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
+const DETACHED_PROCESS: u32 = 0x0000_0008;
+const SYNCHRONIZE: u32 = 0x0010_0000;
+const WAIT_OBJECT_0: u32 = 0x0000_0000;
+const MB_OK: u32 = 0x0000_0000;
+const MB_ICONERROR: u32 = 0x0000_0010;
 
-fn restart(exe: &Path, sha: &str) -> Result<(), String> {
-    const CREATE_NO_WINDOW: u32 = 0x08000000;
+#[link(name = "kernel32")]
+extern "system" {
+    fn OpenProcess(desired_access: u32, inherit_handle: i32, process_id: u32) -> isize;
+    fn WaitForSingleObject(handle: isize, milliseconds: u32) -> u32;
+    fn CloseHandle(handle: isize) -> i32;
+}
+
+#[link(name = "user32")]
+extern "system" {
+    fn MessageBoxW(hwnd: isize, text: *const u16, caption: *const u16, utype: u32) -> i32;
+}
+
+fn update_log_path() -> PathBuf {
+    env::var_os("LOCALAPPDATA")
+        .filter(|p| !p.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(env::temp_dir)
+        .join("TennoBuildVault")
+        .join("update.log")
+}
+
+fn log_update(msg: &str) {
+    let path = update_log_path();
+    if let Some(dir) = path.parent() {
+        let _ = fs::create_dir_all(dir);
+    }
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(&path) {
+        let _ = writeln!(f, "[{ts}] {msg}");
+    }
+}
+
+fn show_update_error_box(msg: &str) {
+    let text: Vec<u16> = std::ffi::OsStr::new(msg)
+        .encode_wide()
+        .chain(std::iter::once(0))
+        .collect();
+    let title: Vec<u16> = std::ffi::OsStr::new("天诺军械典藏 · 自动更新失败")
+        .encode_wide()
+        .chain(std::iter::once(0))
+        .collect();
+    unsafe {
+        MessageBoxW(0, text.as_ptr(), title.as_ptr(), MB_OK | MB_ICONERROR);
+    }
+}
+
+fn sha256_file(path: &Path) -> Result<String, String> {
+    let mut f = fs::File::open(path).map_err(|e| format!("无法读取 {}: {e}", path.display()))?;
+    let mut hasher = Sha256::new();
+    let mut buf = [0u8; 64 * 1024];
+    loop {
+        let n = f
+            .read(&mut buf)
+            .map_err(|e| format!("读取 {} 失败: {e}", path.display()))?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buf[..n]);
+    }
+    Ok(hasher.finalize_hex())
+}
+
+fn clear_readonly(path: &Path) {
+    if let Ok(meta) = fs::metadata(path) {
+        let mut perms = meta.permissions();
+        if perms.readonly() {
+            perms.set_readonly(false);
+            let _ = fs::set_permissions(path, perms);
+        }
+    }
+}
+
+fn is_temp_archive_dir(exe: &Path) -> bool {
+    let lower = exe.to_string_lossy().to_ascii_lowercase();
+    let in_temp = env::temp_dir()
+        .to_str()
+        .map(|t| lower.starts_with(&t.to_ascii_lowercase()))
+        .unwrap_or(false);
+    in_temp
+        || lower.contains("\\rar$")
+        || lower.contains("\\7zo")
+        || lower.contains("\\bandizip")
+        || lower.contains("\\temp\\wz")
+}
+
+fn is_safe_cleanup_target(current_exe: &Path, candidate: &Path) -> bool {
+    let Some(cur_dir) = current_exe.parent() else {
+        return false;
+    };
+    let Some(cand_dir) = candidate.parent() else {
+        return false;
+    };
+    if !cur_dir
+        .to_string_lossy()
+        .eq_ignore_ascii_case(&cand_dir.to_string_lossy())
+    {
+        return false;
+    }
+    let name = candidate
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    name.ends_with(".update.exe") || name.ends_with(".bak")
+}
+
+fn wait_pid_exit(pid: u32, timeout_ms: u32) -> bool {
+    if pid == 0 {
+        return true;
+    }
+    unsafe {
+        let h = OpenProcess(SYNCHRONIZE, 0, pid);
+        if h == 0 {
+            return true; // Process already exited
+        }
+        let waited = WaitForSingleObject(h, timeout_ms);
+        CloseHandle(h);
+        waited == WAIT_OBJECT_0
+    }
+}
+
+fn replace_exe_file(staged: &Path, target: &Path, expected_sha: &str) -> Result<PathBuf, String> {
+    if !verified(expected_sha, &sha256_file(staged)?) {
+        return Err("待替换更新包 SHA-256 校验不一致".into());
+    }
+    let mut bak_os = target.as_os_str().to_owned();
+    bak_os.push(".bak");
+    let bak = PathBuf::from(bak_os);
+
+    clear_readonly(target);
+    if bak.exists() {
+        clear_readonly(&bak);
+        let _ = fs::remove_file(&bak);
+    }
+
+    let mut last_err = String::new();
+    let mut moved_old = false;
+    for _ in 0..40 {
+        clear_readonly(target);
+        match fs::rename(target, &bak) {
+            Ok(()) => {
+                moved_old = true;
+                break;
+            }
+            Err(e) => {
+                last_err = format!("移出旧程序失败：{e}");
+                std::thread::sleep(Duration::from_millis(250));
+            }
+        }
+    }
+    if !moved_old {
+        return Err(last_err);
+    }
+
+    let mut copied = false;
+    for _ in 0..20 {
+        match fs::copy(staged, target) {
+            Ok(_) => {
+                copied = true;
+                break;
+            }
+            Err(e) => {
+                last_err = format!("写入新程序失败：{e}");
+                std::thread::sleep(Duration::from_millis(250));
+            }
+        }
+    }
+    if !copied {
+        let _ = fs::remove_file(target);
+        let _ = fs::rename(&bak, target);
+        return Err(last_err);
+    }
+
+    clear_readonly(target);
+    match sha256_file(target) {
+        Ok(actual) if verified(expected_sha, &actual) => Ok(bak),
+        Ok(_) => {
+            let _ = fs::remove_file(target);
+            let _ = fs::rename(&bak, target);
+            Err("替换后目标程序 SHA-256 校验不一致，已自动回滚".into())
+        }
+        Err(e) => {
+            let _ = fs::remove_file(target);
+            let _ = fs::rename(&bak, target);
+            Err(format!("校验新程序失败，已自动回滚：{e}"))
+        }
+    }
+}
+
+/// Handles native self-update helper modes before Tauri/WebView2 initializes.
+/// Returns `true` if the current process is a short-lived updater helper and should exit immediately.
+pub fn maybe_handle_update_cli() -> bool {
+    let args: Vec<std::ffi::OsString> = env::args_os().collect();
+    if args.len() >= 5 && args[1] == APPLY_ARG {
+        let pid: u32 = args[2].to_string_lossy().parse().unwrap_or(0);
+        let target = PathBuf::from(&args[3]);
+        let expected_sha = args[4].to_string_lossy().to_string();
+        let staged = match env::current_exe() {
+            Ok(p) => p,
+            Err(e) => {
+                log_update(&format!("apply failed: current_exe error: {e}"));
+                return true;
+            }
+        };
+        log_update(&format!(
+            "apply start: pid={pid} staged={} target={}",
+            staged.display(),
+            target.display()
+        ));
+        if !wait_pid_exit(pid, 30_000) {
+            let err = "等待旧版本退出超时（30秒），请手动关闭所有 TennoVault 窗口后重试";
+            log_update(err);
+            show_update_error_box(&format!(
+                "{err}\n\n日志位置：{}",
+                update_log_path().display()
+            ));
+            return true;
+        }
+        // Let Windows/WebView2 finish releasing file handles cleanly.
+        std::thread::sleep(Duration::from_millis(350));
+        match replace_exe_file(&staged, &target, &expected_sha) {
+            Ok(bak) => {
+                log_update(&format!("apply success -> launching {}", target.display()));
+                let mut cmd = Command::new(&target);
+                cmd.arg(CLEANUP_ARG).arg(&staged).arg(&bak);
+                if let Some(dir) = target.parent() {
+                    cmd.current_dir(dir);
+                }
+                cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS);
+                if let Err(e) = cmd.spawn() {
+                    let msg = format!(
+                        "新版本已替换成功，但自动重启失败：{e}\n请手动重新打开 {}",
+                        target.display()
+                    );
+                    log_update(&msg);
+                    show_update_error_box(&msg);
+                }
+            }
+            Err(err) => {
+                log_update(&format!("apply failed: {err}"));
+                show_update_error_box(&format!(
+                    "自动替换新版本失败：{err}\n\n旧版本已保留。若软件位于微信/QQ 接收目录或系统保护目录，请先复制到普通文件夹（如 D:\\TennoVault\\）再更新。\n\n日志：{}",
+                    update_log_path().display()
+                ));
+                if target.exists() {
+                    let mut cmd = Command::new(&target);
+                    if let Some(dir) = target.parent() {
+                        cmd.current_dir(dir);
+                    }
+                    cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS);
+                    let _ = cmd.spawn();
+                }
+            }
+        }
+        return true;
+    }
+
+    if args.len() >= 4 && args[1] == CLEANUP_ARG {
+        if let Ok(cur) = env::current_exe() {
+            let paths: Vec<PathBuf> = args[2..]
+                .iter()
+                .map(PathBuf::from)
+                .filter(|p| is_safe_cleanup_target(&cur, p))
+                .collect();
+            if !paths.is_empty() {
+                std::thread::spawn(move || {
+                    for _ in 0..24 {
+                        let mut remaining = false;
+                        for p in &paths {
+                            if p.exists() {
+                                clear_readonly(p);
+                                if fs::remove_file(p).is_err() {
+                                    remaining = true;
+                                }
+                            }
+                        }
+                        if !remaining {
+                            break;
+                        }
+                        std::thread::sleep(Duration::from_millis(250));
+                    }
+                });
+            }
+        }
+    }
+    false
+}
+
+fn restart(staged: &Path, exe: &Path, sha: &str) -> Result<(), String> {
     let pid = std::process::id();
-    let (script, mut file) =
-        PendingFile::create(env::temp_dir().join(format!("tv_self_update_{pid}.ps1")))?;
-    file.write_all(REPLACE_SCRIPT.as_bytes())
-        .and_then(|_| file.sync_all())
-        .map_err(|e| format!("写入更新脚本失败：{e}"))?;
-    drop(file);
-    let shell = PathBuf::from(env::var_os("SystemRoot").ok_or("未找到 Windows 系统目录")?)
-        .join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
-    Command::new(shell)
-        .args([
-            "-NoLogo",
-            "-NoProfile",
-            "-NonInteractive",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-WindowStyle",
-            "Hidden",
-            "-File",
-        ])
-        .arg(&script.0)
-        .env("TV_UPDATE_PID", pid.to_string())
-        .env("TV_UPDATE_EXE", exe)
-        .env("TV_UPDATE_HASH", sha)
-        .creation_flags(CREATE_NO_WINDOW)
-        .spawn()
-        .map_err(|e| format!("启动更新脚本失败：{e}"))?;
-    std::mem::forget(script); // Cleanup now belongs to the child.
+    let mut cmd = Command::new(staged);
+    cmd.arg(APPLY_ARG)
+        .arg(pid.to_string())
+        .arg(exe)
+        .arg(sha)
+        .creation_flags(CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS);
+    if let Some(dir) = exe.parent() {
+        cmd.current_dir(dir);
+    }
+    cmd.spawn()
+        .map_err(|e| format!("无法启动新版本更新程序（可能被杀毒软件拦截）：{e}"))?;
     Ok(())
 }
 
@@ -655,13 +892,27 @@ pub async fn app_install_update(
     if exe.to_str().is_none() {
         return Err("程序路径不是有效的 Unicode".into());
     }
+    if is_temp_archive_dir(&exe) {
+        return Err(
+            "检测到程序正从压缩包或系统临时目录运行，无法原地更新。请先复制到普通文件夹（如 D:\\TennoVault\\）后再打开更新。"
+                .into(),
+        );
+    }
+    // Strip ReadOnly (e.g. WeChat/QQ received files) and remove stale leftovers safely.
+    clear_readonly(&exe);
     let mut backup = exe.as_os_str().to_owned();
     backup.push(".bak");
     if Path::new(&backup).exists() {
-        return Err("程序目录已有同名 .bak 备份，请先移走备份".into());
+        clear_readonly(Path::new(&backup));
+        let _ = fs::remove_file(&backup);
     }
     let mut tmp = exe.as_os_str().to_owned();
-    tmp.push(".update.tmp");
+    tmp.push(".update.exe");
+    let staged_path = PathBuf::from(&tmp);
+    if staged_path.exists() {
+        clear_readonly(&staged_path);
+        let _ = fs::remove_file(&staged_path);
+    }
     let expected = checksum(&client, &info, name).await?;
     let mut result = None;
     let mut error = String::from("更新文件 SHA-256 校验失败");
@@ -669,7 +920,7 @@ pub async fn app_install_update(
     let mut routes = sources(&asset_url);
     routes.rotate_left(1);
     for source in routes {
-        let (pending, file) = PendingFile::create(PathBuf::from(&tmp))?;
+        let (pending, file) = PendingFile::create(staged_path.clone())?;
         match download(&client, &source, size.or(expected_size), file, &window).await {
             Ok((bytes, sha)) if verified(&expected, &sha) => {
                 result = Some((pending, bytes, sha));
@@ -681,10 +932,10 @@ pub async fn app_install_update(
     }
     let (pending, bytes, sha) = result.ok_or(error)?;
     progress(&window, "restarting", bytes, bytes, "校验完成，正在重启");
-    restart(&exe, &sha)?;
+    restart(&staged_path, &exe, &sha)?;
     std::mem::forget(pending);
     std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_millis(450));
+        std::thread::sleep(Duration::from_millis(350));
         app.exit(0);
         drop(guard);
     });
@@ -863,5 +1114,57 @@ mod tests {
         for bad in ["", "123", &"g".repeat(64)] {
             assert!(!verified(bad, bad))
         }
+    }
+
+    #[test]
+    fn replace_handles_readonly_target_and_verifies_sha256() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("TennoVault-V9.10.0.exe");
+        let staged = dir.path().join("TennoVault-V9.10.0.exe.update.exe");
+        fs::write(&target, b"OLD_BINARY_DATA").unwrap();
+        fs::write(&staged, b"NEW_BINARY_DATA_V9111").unwrap();
+        // Simulate WeChat/QQ received file read-only attribute
+        let mut perms = fs::metadata(&target).unwrap().permissions();
+        perms.set_readonly(true);
+        fs::set_permissions(&target, perms).unwrap();
+        let expected_sha = sha256_file(&staged).unwrap();
+
+        let bak = replace_exe_file(&staged, &target, &expected_sha).unwrap();
+        assert_eq!(fs::read(&target).unwrap(), b"NEW_BINARY_DATA_V9111");
+        assert_eq!(fs::read(&bak).unwrap(), b"OLD_BINARY_DATA");
+        assert!(!fs::metadata(&target).unwrap().permissions().readonly());
+    }
+
+    #[test]
+    fn replace_rejects_mismatched_sha_without_touching_target() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("TennoVault.exe");
+        let staged = dir.path().join("TennoVault.exe.update.exe");
+        fs::write(&target, b"ORIGINAL_OK").unwrap();
+        fs::write(&staged, b"TAMPERED_DATA").unwrap();
+        let wrong_sha = "0".repeat(64);
+        assert!(replace_exe_file(&staged, &target, &wrong_sha).is_err());
+        assert_eq!(fs::read(&target).unwrap(), b"ORIGINAL_OK");
+    }
+
+    #[test]
+    fn cleanup_scope_is_strictly_same_dir_update_and_bak() {
+        let cur = Path::new(r"D:\TennoVault\TennoVault.exe");
+        assert!(is_safe_cleanup_target(
+            cur,
+            Path::new(r"D:\TennoVault\TennoVault.exe.update.exe")
+        ));
+        assert!(is_safe_cleanup_target(
+            cur,
+            Path::new(r"D:\TennoVault\TennoVault.exe.bak")
+        ));
+        assert!(!is_safe_cleanup_target(
+            cur,
+            Path::new(r"D:\TennoVault\TennoVault.exe")
+        ));
+        assert!(!is_safe_cleanup_target(
+            cur,
+            Path::new(r"C:\Windows\System32\evil.bak")
+        ));
     }
 }

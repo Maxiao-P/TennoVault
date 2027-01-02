@@ -54,6 +54,10 @@ fn save_text_download(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(all(desktop, target_os = "windows"))]
+    if updater::maybe_handle_update_cli() {
+        return;
+    }
     let app = tauri::Builder::default().plugin(tauri_plugin_opener::init());
     #[cfg(all(desktop, target_os = "windows"))]
     let app = app
